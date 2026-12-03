@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "entry_format": ["id", "entry_relative_to_skill", "description"],
+  "default_integration": "pending",
+  "default_verification": "local_documented_not_run",
+  "sources_lock": "config/skills-lock.json",
+  "skills": [
+    {
+      "id": "consulting-deck-expert", "input": "主题、商业问题、现稿、证据、受众和决策目标", "output": "决策简报、论证树、逐页内容地图和展图建议",
+      "prerequisites": ["可追溯证据", "适合咨询表达的受众"], "permissions": ["local_read"], "fallback": "输出假设与资料缺口，等待补证据",
+      "overlap": ["ppt-master", "presentation-qa"],
+      "capabilities": [
+        ["new-deck", "SKILL.md", "新稿简报与内容策划"],
+        ["restructure", "references/storyline.md", "提取故事线、诊断和重组"],
+        ["executive-polish", "SKILL.md", "保留叙事并优化层级与密度"],
+        ["proposal", "SKILL.md", "提案与商业下一步"],
+        ["answer-tree", "references/storyline.md", "SCQA、金字塔、问题树和MECE"],
+        ["exhibit-selection", "references/exhibit-patterns.md", "图表、矩阵、流程和架构表达选择"],
+        ["red-team", "references/qa-checklist.md", "论据、备选方案和数字一致性检查"]
+      ]
+    },
+    {
+      "id": "pptx-generator", "input": "确认内容、设计参数、数据或已有PPTX", "output": "生成源文件、原生PPTX或编辑副本",
+      "prerequisites": ["Node与PptxGenJS", "读取时按需核验markitdown"], "permissions": ["local_read", "task_workspace_write"], "fallback": "定位缺失依赖，保留已确认内容",
+      "overlap": ["ppt-master", "presentation-qa"],
+      "capabilities": [
+        ["read", "SKILL.md", "读取与分析PPTX文本"],
+        ["native-generate", "references/pptxgenjs.md", "原生文字、形状、图片、表格、图表和母版"],
+        ["slide-modules", "SKILL.md", "逐页模块与主题编译"],
+        ["slide-patterns", "references/slide-types.md", "页面类型和附加版式参考"],
+        ["design-recipes", "references/design-system.md", "配色、字体和样式参考"],
+        ["template-xml-edit", "references/editing.md", "XML编辑、页面操作和重新封装"],
+        ["qa", "references/pitfalls.md", "生成与编辑风险检查"]
+      ]
+    },
+    {
+      "id": "frontend-slides", "input": "主题、内容、图片、PPTX或HTML", "output": "HTML样张、网页演示、提取素材或静态PDF",
+      "prerequisites": ["浏览器", "PPTX提取依赖python-pptx"], "permissions": ["local_read", "task_workspace_write", "optional_network_assets"], "fallback": "保留本地HTML，单独说明导出失败",
+      "overlap": ["guizang-ppt-skill", "ppt-master", "presentation-qa"],
+      "conditional_status": {"pdf-export": "environment_pending", "vercel-deploy": "deferred_permission"},
+      "capabilities": [
+        ["new-html", "SKILL.md", "单HTML、固定舞台、阅读或演讲密度"],
+        ["three-preview-selection", "SKILL.md", "默认三候选选样，可由项目覆盖数量"],
+        ["safe-style-catalog", "STYLE_PRESETS.md", "基础视觉预设"],
+        ["bold-selection", "bold-template-pack/selection-index.json", "轻量索引、预览和选定设计"],
+        ["image-evaluation", "SKILL.md", "逐图评估和内容规划"],
+        ["html-enhancement", "SKILL.md", "已有HTML增强与视口检查"],
+        ["pptx-extract", "scripts/extract-pptx.py", "提取文字、图片、顺序和备注"],
+        ["pptx-to-html", "SKILL.md", "依据内容重新设计HTML"],
+        ["navigation-motion", "html-template.md", "导航、触屏和动效"],
+        ["inline-edit-save", "html-template.md", "内联编辑、本地保存与导出"],
+        ["pdf-export", "scripts/export-pdf.sh", "逐页截图合成静态PDF"],
+        ["vercel-deploy", "scripts/deploy.sh", "需单独授权的外部发布"]
+      ]
+    },
+    {
+      "id": "guizang-ppt-skill", "input": "内容、图片、品牌色和演讲安排", "output": "横向翻页HTML、演讲备注和控制界面",
+      "prerequisites": ["浏览器", "Node校验工具", "按需核验WebGL与字体"], "permissions": ["local_read", "task_workspace_write", "optional_network_assets"], "fallback": "无动画可读降级或低功耗模式",
+      "overlap": ["frontend-slides", "ppt-master", "presentation-qa"],
+      "conditional_status": {"optional-image-redesign": "deferred_permission", "swiss-map": "environment_pending", "audience-sync-recovery": "environment_pending"},
+      "limitations": ["窗口同步不代表跨设备手机遥控", "物理投影连接不可由页面同步证明", "无默认AI演讲评分或云端问答"],
+      "capabilities": [
+        ["magazine-html", "assets/template.html", "电子杂志、电子墨水和WebGL背景"],
+        ["swiss-html", "assets/template-swiss.html", "瑞士网格、点阵及低功耗模式"],
+        ["magazine-layouts", "references/layouts.md", "页面骨架和节奏"],
+        ["swiss-layouts", "references/swiss-layout-lock.md", "登记版式及结构约束"],
+        ["theme-presets", "references/themes.md", "杂志主题配色"],
+        ["swiss-theme-presets", "references/themes-swiss.md", "瑞士主题配色"],
+        ["brand-theme", "scripts/gz-theme.mjs", "从品牌色生成受约束主题"],
+        ["screenshot-framing", "references/screenshot-framing.md", "保真截图画布适配"],
+        ["optional-image-redesign", "references/image-prompts.md", "可选配图和截图再设计"],
+        ["swiss-map", "references/swiss-map-component.md", "地图地点、路线和点位卡片"],
+        ["navigation-overview", "SKILL.md", "键盘、滚轮、触屏和总览"],
+        ["speaker-notes", "references/presenter-mode.md", "页面ID绑定备注与建议时长"],
+        ["presenter-preview", "references/presenter-mode.md", "当前、下一页和宫格预览"],
+        ["notes-edit-save", "references/presenter-mode.md", "备注编辑和本地保存"],
+        ["timing-rehearsal", "references/presenter-mode.md", "分组计时和排练记录"],
+        ["auto-advance", "references/presenter-mode.md", "自动翻页与暂停恢复"],
+        ["pointer-annotations", "references/presenter-mode.md", "激光笔与圈选"],
+        ["audience-controls", "references/presenter-mode.md", "黑白屏与冻结"],
+        ["audience-sync-recovery", "references/presenter-mode.md", "窗口同步、心跳与断线恢复"],
+        ["preflight", "references/presenter-mode.md", "字体、媒体、弹窗和同步演前检查"],
+        ["presenter-validation", "scripts/validate-presenter-mode.mjs", "备注、ID、时长和控制结构校验"],
+        ["runtime-parity", "scripts/check-presenter-runtime-sync.mjs", "两套模板运行时一致性检查"],
+        ["swiss-validation", "scripts/validate-swiss-deck.mjs", "版式、图片槽位、溢出和安全区检查"]
+      ]
+    },
+    {
+      "id": "ppt-master", "input": "主题、文档、图像、PPTX、模板工作区及增强需求", "output": "PPTX、原稿副本、模板工作区、备注和可选音视频",
+      "prerequisites": ["完整性检查", "唯一主路由", "项目内engine-workspace", "逐子功能核验依赖"], "permissions": ["local_read", "task_workspace_write", "optional_network_and_provider_permission"], "fallback": "保留受支持原生对象与代理，按阶段反馈失败",
+      "overlap": ["pptx-generator", "frontend-slides", "consulting-deck-expert", "ppt-pixel-restore", "presentation-qa"],
+      "conditional_status": {"image-to-pptx": "environment_pending", "topic-research": "deferred_permission", "narration": "deferred_permission", "narration-sync": "environment_pending", "native-video": "environment_pending", "video-sound-mix": "environment_pending", "slideshow-capture-handoff": "deferred_permission", "image-toolset": "deferred_permission"},
+      "limitations": ["原子代理保留不代表内部可编辑", "原生图表表格需显式开启支持标记", "Qwen和OpenAI audio-only不生成逐页SRT", "需要时间戳才能声明旁白字幕同步"],
+      "capabilities": [
+        ["routing", "workflows/routing.md", "Generate、Create Template、Edit Native三主路由"],
+        ["generate-default", "workflows/generate-pptx.md", "策略、确认、SVG和原生导出"],
+        ["generate-quick", "workflows/profiles/quick-generate.md", "显式快速路线与质量检查"],
+        ["image-to-pptx", "workflows/profiles/image-to-pptx.md", "页面图片分层重建，强制Quick"],
+        ["beautify", "workflows/profiles/beautify-pptx.md", "保持措辞页数顺序的视觉重建"],
+        ["source-conversion", "scripts/README.md", "文档、PPT和网页内容转换"],
+        ["topic-research", "workflows/stages/topic-research.md", "针对事实缺口研究"],
+        ["create-template", "workflows/create-template.md", "创建独立模板工作区"],
+        ["create-brand", "workflows/create-template/create-brand.md", "品牌身份规范"],
+        ["create-style", "workflows/create-template/create-style.md", "表达方法与视觉方向"],
+        ["create-layout", "workflows/create-template/create-layout.md", "中立结构与SVG页册"],
+        ["create-deck", "workflows/create-template/create-deck.md", "应用场景、品牌与结构整合"],
+        ["template-import-strategies", "workflows/create-template.md", "standard、fidelity、mirror内部策略"],
+        ["apply-template", "workflows/stages/apply-template-workspace.md", "校验和应用模板工作区"],
+        ["edit-native", "workflows/edit-native-pptx.md", "原生稿roundtrip与局部对象重建"],
+        ["native-page-plan", "workflows/edit-native-pptx.md", "选页、重排、重复、删除和映射"],
+        ["native-object-edit", "workflows/edit-native-pptx.md", "文字颜色图片、表格和图表数据编辑"],
+        ["native-proxy-preserve", "workflows/edit-native-pptx.md", "复杂SmartArt、媒体与效果代理保留"],
+        ["speaker-notes", "workflows/generate-pptx.md", "基于最终页生成和嵌入备注"],
+        ["chart-verify", "workflows/stages/verify-charts.md", "数据与公式核验收据"],
+        ["native-charts-tables", "scripts/README.md", "标记驱动Office原生数据图表与表格"],
+        ["native-formulas", "scripts/README.md", "受支持LaTeX和mhchem转OMML"],
+        ["native-shapes-effects", "scripts/README.md", "预设形状、几何、连接线与效果"],
+        ["transitions-auto-advance", "references/animations.md", "切换、时长和自动推进"],
+        ["object-animation", "workflows/stages/customize-animations.md", "分组、触发、时序与Morph"],
+        ["sound-cues", "references/animations.md", "动画和转场音效"],
+        ["narration", "workflows/stages/generate-audio.md", "多provider逐页备注旁白"],
+        ["narration-sync", "workflows/stages/generate-audio.md", "支持时间戳时的SRT与动画同步"],
+        ["native-video", "workflows/stages/generate-audio.md", "Windows PowerPoint原生MP4"],
+        ["video-sound-mix", "workflows/stages/generate-audio.md", "基于trace和cue混合音轨"],
+        ["video-subtitles", "workflows/stages/generate-audio.md", "外置字幕汇总与视频对齐"],
+        ["slideshow-capture-handoff", "workflows/stages/generate-audio.md", "显式实时录制或交接可录制稿"],
+        ["video-first-design", "references/video-design.md", "视频与自运行演示规划"],
+        ["live-preview-edit", "workflows/stages/live-preview.md", "本地编辑、批注和重新导出"],
+        ["spec-review", "workflows/stages/refine-spec.md", "设计规范细化"],
+        ["visual-review", "workflows/stages/visual-review.md", "逐页视觉复查"],
+        ["resume", "workflows/stages/resume-execute.md", "新上下文恢复"],
+        ["image-toolset", "scripts/README.md", "图像生成、分析、OCR和处理工具目录"],
+        ["failure-recovery", "workflows/governance/failure-recovery.md", "按阶段证据定位和恢复执行"],
+        ["web-image-review", "workflows/stages/web-image-review.md", "网页图片来源与使用核对"]
+      ]
+    },
+    {
+      "id": "ppt-pixel-restore", "input": "参考截图、现稿、页面映射和保护对象", "output": "工作副本、图像比较、DOM检查与回归证据",
+      "prerequisites": ["确认参考方向", "一致渲染条件", "Pillow", "DOM检查需Playwright"], "permissions": ["local_read", "task_workspace_write"], "fallback": "标注保护冲突和未收敛差异",
+      "overlap": ["ppt-master", "presentation-qa"],
+      "capabilities": [
+        ["inventory-lock", "references/qa-contract.md", "页面与保护对象基线"],
+        ["image-comparison", "scripts/compare_images.py", "并排、叠加、热图与指标"],
+        ["iterative-restore", "references/iteration-playbook.md", "按区域修复与迭代停止条件"],
+        ["html-dom-qa", "scripts/deck_dom_qa.mjs", "文字越界、重叠、字体图片和导航检查"],
+        ["pptx-restore", "SKILL.md", "可编辑对象恢复与真实渲染对照"],
+        ["protection-regression", "SKILL.md", "保护元素、未改页、链接与交互回归"]
+      ]
+    },
+    {
+      "id": "presentation-qa", "input": "文稿与已确认约束", "output": "严重度问题单、逐页结论与交付判定",
+      "prerequisites": ["实际渲染产物", "对应运行环境"], "permissions": ["local_read", "qa_report_write"], "fallback": "将未执行检查分别标为待验证",
+      "overlap": ["consulting-deck-expert", "ppt-pixel-restore"],
+      "capabilities": [
+        ["inventory-render", "SKILL.md", "字体、隐藏页、媒体、备注及全稿渲染清单"],
+        ["storyline-evidence", "SKILL.md", "受众、论证、数据和证据"],
+        ["layout-typography", "SKILL.md", "层级、密度、字体、图片及遮挡越界"],
+        ["delivery-behavior", "SKILL.md", "链接媒体、动效、导航和可移植性"],
+        ["severity-readiness", "references/qa-rubric.md", "严重度与交付判断"],
+        ["post-fix-regression", "SKILL.md", "变更、相邻和保护页回归"]
+      ]
+    },
+    {
+      "id": "ui-ux-pro-max", "input": "受众、平台、技术栈和聚焦视觉问题", "output": "字体配色、设计规则与可选设计系统文件",
+      "prerequisites": ["项目Python", "本地CSV数据", "明确使用场景"], "permissions": ["local_read", "optional_project_design_write"], "fallback": "空结果收窄一次，再标记通用建议",
+      "overlap": ["pptx-generator", "frontend-slides", "presentation-qa"],
+      "capabilities": [
+        ["design-system", "scripts/search.py", "聚合风格产品配色字体与推理规则"],
+        ["domain-search", "scripts/search.py", "各设计和体验分域检索"],
+        ["stack-guidance", "scripts/search.py", "按实际技术栈检索"],
+        ["rtl-guidance", "scripts/search.py", "RTL兼容性提示"],
+        ["design-dials", "scripts/search.py", "变化、动效与密度参数"],
+        ["persist-overrides", "scripts/search.py", "显式输出MASTER和页面覆盖"],
+        ["ux-accessibility-review", "references/quick-reference.md", "可访问性、布局和性能规则"],
+        ["delivery-check", "references/pro-rules.md", "按平台交付检查"]
+      ]
+    }
+  ],
+  "conflicts": [
+    {"id": "updates", "upstream": "归藏启动检查更新及上游更新工具", "resolution": "固定锁定版本，更新作为独立维护任务"},
+    {"id": "publish", "upstream": "frontend外部发布路线", "resolution": "默认暂缓，单独确认上传范围和账号"},
+    {"id": "install", "upstream": "全局安装或自动浏览器下载示例", "resolution": "项目依赖优先，缺失时定位，按授权安装"},
+    {"id": "style-canvas", "upstream": "固定画幅、五类页面、页码徽章和咨询标题", "resolution": "按用户确认的受众、画幅、模板和内容覆盖"},
+    {"id": "responsive", "upstream": "幻灯片固定舞台与应用响应式重排", "resolution": "舞台整幅缩放，外围界面响应式重排"},
+    {"id": "upstream-write", "upstream": "模板注册和修改上游样式", "resolution": "上游包只读，新资产写项目工作区"},
+    {"id": "source-write", "upstream": "源文件旁转换输出和cwd示例", "resolution": "显式任务输出，源文件前后哈希核验"},
+    {"id": "qa", "upstream": "上游可选视觉复查阶段", "resolution": "统一交付仍要求逐页渲染和视觉核对"},
+    {"id": "network-provider", "upstream": "TTS、图像、地图、研究可能外传和找密钥", "resolution": "登记具体前提，扫描不读密钥、不调用网络"},
+    {"id": "local-server", "upstream": "预览和确认服务的远程访问路线", "resolution": "默认本机、限定路径，远程暴露另行授权"},
+    {"id": "confirmation", "upstream": "各工具重复确认与Quick省略交互", "resolution": "复用已确认成果，记录用户委托，工具不扩大授权"},
+    {"id": "licensing", "upstream": "不同组件与资产许可证", "resolution": "逐来源保留许可，不能统一再许可为MIT"}
+  ]
+}

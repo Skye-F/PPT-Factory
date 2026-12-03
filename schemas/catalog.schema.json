@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "resources", "issues", "summary"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "resources": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "name", "source", "path", "fingerprint", "availability", "verification", "license", "engines"], "properties": {
+      "id": {"type": "string", "minLength": 1},
+      "kind": {"enum": ["style", "method", "brand", "layout_set", "layout", "deck", "chart", "table", "icon_collection", "sound_collection", "icon", "sound", "enterprise_template"]},
+      "name": {"type": "string"}, "source": {"type": "object", "required": ["skill", "repo", "commit"]},
+      "path": {"type": "string"}, "fingerprint": {"type": ["string", "null"]},
+      "availability": {"enum": ["local", "missing"]},
+      "verification": {"enum": ["discovered", "missing"]},
+      "license": {"type": "string"}, "engines": {"type": "array", "items": {"type": "string"}}
+    }}},
+    "issues": {"type": "array", "items": {"type": "object", "required": ["code", "path", "detail"]}},
+    "summary": {"type": "object"}
+  }
+}

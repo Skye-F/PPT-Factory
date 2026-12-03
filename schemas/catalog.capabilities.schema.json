@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "sources_lock", "default_integration", "default_verification", "skills", "conflicts"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "sources_lock": {"type": "string"},
+    "default_integration": {"const": "pending"},
+    "default_verification": {"const": "local_documented_not_run"},
+    "skills": {"type": "array", "items": {
+      "type": "object",
+      "required": ["id", "input", "output", "prerequisites", "permissions", "fallback", "overlap", "capabilities"],
+      "properties": {
+        "id": {"type": "string"}, "input": {"type": "string"}, "output": {"type": "string"},
+        "prerequisites": {"type": "array", "items": {"type": "string"}},
+        "permissions": {"type": "array", "items": {"type": "string"}},
+        "fallback": {"type": "string"}, "overlap": {"type": "array", "items": {"type": "string"}},
+        "capabilities": {"type": "array", "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}}},
+        "conditional_status": {"type": "object", "additionalProperties": {"enum": ["environment_pending", "deferred_permission"]}}
+      }
+    }},
+    "conflicts": {"type": "array", "items": {"type": "object", "required": ["id", "upstream", "resolution"]}}
+  }
+}

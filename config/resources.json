@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skills_root": ".agents/skills",
+  "sources_lock": "config/skills-lock.json",
+  "sources": [
+    {"skill": "frontend-slides", "parser": "frontend", "presets": "STYLE_PRESETS.md", "index": "bold-template-pack/selection-index.json"},
+    {"skill": "guizang-ppt-skill", "parser": "html_styles", "styles": [
+      {"id": "magazine", "name": "电子杂志 × 电子墨水", "path": "assets/template.html"},
+      {"id": "swiss", "name": "瑞士国际主义", "path": "assets/template-swiss.html"}
+    ]},
+    {"skill": "ppt-master", "parser": "master", "templates": "templates"}
+  ],
+  "asset_expansion": "collections_by_default_expand_with_flag"
+}
