@@ -10,3 +10,4 @@ __pycache__/
 .env.*
 node_modules/
 /install-test.log
+/tests/e2e/output/

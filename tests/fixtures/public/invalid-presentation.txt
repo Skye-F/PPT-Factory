@@ -1,0 +1,1 @@
+This is intentionally not a PowerPoint archive. It is a public failure-case fixture.

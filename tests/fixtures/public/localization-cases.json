@@ -1,0 +1,8 @@
+{
+  "purpose": "公开回归夹具，示例译文只用于空间和数据校验测试",
+  "cases": [
+    {"id": "long-title", "source": "持续推进安全与环境管理体系优化", "en": "Continuous improvement of the safety and environmental management system", "ko": "안전 및 환경 관리체계의 지속적인 개선"},
+    {"id": "number-unit", "source": "目标为120件，完成率100%，日期2026-12-03。", "en": "Target: 120 units. Completion: 100%. Date: 2026-12-03.", "ko": "목표 120개, 달성률 100%, 일자 2026-12-03."},
+    {"id": "protected-meaning", "source": "未经批准不得排放。", "en": "Discharge without approval is prohibited.", "ko": "승인 없는 배출은 금지됩니다."}
+  ]
+}
