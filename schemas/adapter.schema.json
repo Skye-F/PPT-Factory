@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["run_id", "capability", "input_hash", "status", "outputs"],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1}, "capability": {"type": "string", "minLength": 1},
+    "input_hash": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "status": {"enum": ["running", "passed", "failed"]},
+    "gate": {"enum": ["execution", "qa"]},
+    "outputs": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": {
+      "path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+    }}},
+    "error": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "failed"}}}, "then": {"required": ["error"], "properties": {"error": {"type": "string", "minLength": 1}}}},
+    {"if": {"required": ["gate"], "properties": {"status": {"const": "passed"}, "gate": {"const": "qa"}}}, "then": {"properties": {"outputs": {"minItems": 1}}}}
+  ]
+}
