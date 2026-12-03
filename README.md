@@ -9,4 +9,6 @@
 
 阅读 [项目规则](AGENTS.md)、[工作流](config/workflow-rules.md) 和 [技能清单](config/skills-registry.md)。
 
+升级规划见 [PPT-Factory 2.0 项目计划书](20261203_1923_PPT-Factory_项目计划书.md) 与 [S00 交接记录](docs/implementation/20261203_1923_PPT-Factory_S00交接.md)。
+
 本仓库原创内容采用 MIT 许可证。安装器独立下载的第三方组件适用各自的许可证，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。
