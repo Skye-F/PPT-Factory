@@ -1,0 +1,116 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('node:assert/strict');
+const {pathToFileURL} = require('url');
+const [library, executable, html, output] = process.argv.slice(2);
+const {chromium} = require(library);
+
+(async () => {
+  const browser = await chromium.launch({executablePath:executable,headless:true});
+  const context = await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
+  const page = await context.newPage();
+  const errors=[],requests=[],checks=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('request',request=>{if(/^https?:/.test(request.url()))requests.push(request.url());});
+  const check = (condition,message) => {assert.ok(condition,message);checks.push(message);};
+  const url = pathToFileURL(html).href;
+  try {
+    await page.goto(url);
+    check(await page.locator('.card').count()===6,'initial six recommendations');
+    const initial=await page.locator('.card').evaluateAll(cards=>cards.map(card=>card.dataset.resourceId));
+    await page.locator('#batch').click();
+    const batch=await page.locator('.card').evaluateAll(cards=>cards.map(card=>card.dataset.resourceId));
+    check(!initial.some(id=>batch.includes(id)),'next batch reveals different resources');
+    await page.locator('#all').click();
+    const summary=await page.evaluate(()=>window.CATALOG.summary);
+    check((await page.locator('#count').innerText()).includes(`匹配 ${summary.resource_count} 项`),'full count matches scanner');
+    for (const [kind,count] of Object.entries(summary.by_kind)) {
+      await page.locator('#kind').selectOption(kind);
+      check((await page.locator('#count').innerText()).includes(`匹配 ${count} 项`),'category count '+kind);
+    }
+    await page.locator('#reset').click();
+    const ids=[];
+    do {
+      ids.push(...await page.locator('.card').evaluateAll(cards=>cards.map(card=>card.dataset.resourceId)));
+      if(await page.locator('#next').isDisabled())break;
+      await page.locator('#next').click();
+    } while(ids.length<=summary.resource_count);
+    check(new Set(ids).size===summary.resource_count,'all resources reachable through pagination');
+    await page.locator('#reset').click();
+    await page.locator('#kind').selectOption('style');
+    await page.locator('#format').selectOption('html');
+    check((await page.locator('#count').innerText()).includes('匹配 48 项'),'style and HTML candidate filter');
+    await page.locator('#language').selectOption('ko');
+    check(await page.locator('#empty').isVisible(),'unknown languages not claimed as Korean verified');
+    await page.screenshot({path:path.join(output,'empty-language.png')});
+    await page.locator('#empty-reset').click();
+    await page.locator('#search').fill('paper');
+    check(await page.locator('.card').count()>0,'search reaches matching named resource');
+    await page.locator('.card button').first().click();
+    const selected=await page.locator('#detail-id').inputValue();
+    await page.locator('#save').click();
+    check(await page.locator('#save').getAttribute('aria-pressed')==='true','favorite reflects selected state');
+    const downloadPromise=page.waitForEvent('download');
+    await page.locator('#export').click();
+    const download=await downloadPromise;
+    await download.saveAs(path.join(output,'selection.json'));
+    check(JSON.parse(fs.readFileSync(path.join(output,'selection.json'),'utf8')).resource_id===selected,'download carries selected stable ID');
+    await page.keyboard.press('Escape');
+    check(await page.evaluate(()=>document.activeElement?.tagName==='BUTTON'),'detail closes with focus returned to card');
+    await page.reload();
+    check((await page.locator('#search').inputValue())==='paper','filters survive refresh');
+    await page.locator('#reset').click();
+    await page.locator('#favorites').click();
+    check(await page.locator('.card').count()===1,'favorite survives refresh');
+    await page.locator('#reset').click();
+    await page.locator('#search').fill('not-a-real-resource-9876');
+    check(await page.locator('#empty').isVisible(),'empty search has recovery');
+    await page.locator('#empty-reset').click();
+    await page.locator('#kind').selectOption('layout');
+    await page.waitForFunction(()=>document.querySelector('.preview img')?.naturalWidth>0);
+    await page.screenshot({path:path.join(output,'source-svg.png')});
+    check(await page.locator('.preview-label').first().innerText()==='源版式预览（非成品稿）','source SVG is rendered and labeled');
+    await page.locator('.preview img').first().evaluate(image=>image.src='data:image/png;base64,broken');
+    await page.waitForFunction(()=>[...document.querySelectorAll('.placeholder')].some(item=>item.textContent.includes('预览不可用')));
+    check(await page.locator('.card button').first().isEnabled(),'missing thumbnail preserves detail access');
+    await page.locator('#reset').click();
+    await page.locator('#recommend').click();
+    for(const [name,width,height] of [['desktop',1440,1000],['tablet',900,1000],['mobile',390,844]]) {
+      await page.setViewportSize({width,height});
+      await page.waitForTimeout(200);
+      await page.screenshot({path:path.join(output,name+'.png'),fullPage:true});
+      check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'no horizontal overflow '+name);
+      await page.locator('.card button').first().click();
+      await page.screenshot({path:path.join(output,name+'-detail.png')});
+      check(await page.locator('#detail').evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}),'dialog fits '+name);
+      await page.keyboard.press('Escape');
+    }
+    await page.setViewportSize({width:1440,height:1000});
+    await page.evaluate(()=>{
+      const sizes=[...document.querySelectorAll('body *')].map(el=>[el,parseFloat(getComputedStyle(el).fontSize)]);
+      for(const [el,size] of sizes)el.style.fontSize=(size*2)+'px';
+    });
+    check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'text zoom does not cause document overflow');
+    await page.screenshot({path:path.join(output,'desktop-text-200.png'),fullPage:true});
+    await page.reload();
+    await page.locator('.card button').first().focus();
+    await page.keyboard.press('Enter');
+    check(await page.locator('#detail').isVisible(),'keyboard Enter opens detail');
+    await page.keyboard.press('Escape');
+    const corrupt=await context.newPage();
+    await corrupt.addInitScript(()=>localStorage.setItem('ppt-factory.catalog.favorites.v1','{broken'));
+    await corrupt.goto(url);
+    check((await corrupt.locator('#feedback').innerText()).includes('无法读取'),'corrupt favorites have explicit feedback');
+    await corrupt.close();
+    const blocked=await context.newPage();
+    await blocked.addInitScript(()=>{Storage.prototype.setItem=function(){throw new Error('test storage disabled');};});
+    await blocked.goto(url);
+    await blocked.locator('.card button').first().click();
+    await blocked.locator('#save').click();
+    check((await blocked.locator('#detail-feedback').innerText()).includes('不允许保存'),'storage failure keeps session state and explains persistence');
+    await blocked.close();
+    check(errors.length===0,'no browser script errors');
+    check(requests.length===0,'offline browsing makes no external requests');
+    fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({passed:true,checks,browser:browser.version(),errors,requests},null,2));
+  } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exit(1);});
