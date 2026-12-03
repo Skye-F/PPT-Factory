@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "intents": {
+    "theme": {"route": "coauthor", "questions": ["purpose", "audience", "evidence", "desired_action"]},
+    "materials": {"route": "content_review", "questions": ["purpose", "audience", "desired_action"]},
+    "edit": {"route": "native_inspect", "questions": ["reuse_mode", "change_scope"]},
+    "translate": {"route": "localization", "questions": ["target_languages", "terminology"]}
+  },
+  "questions": {
+    "purpose": "这次汇报要解决哪个具体问题？",
+    "audience": "主要听众是谁，他们目前最关心什么？",
+    "desired_action": "希望听众听完后理解什么，或采取什么行动？",
+    "evidence": "已有何种资料或证据？最关键、仍待核实的判断是什么？",
+    "reuse_mode": "旧稿选哪种处理：原版更新、继承品牌重新排版，还是重新设计？",
+    "change_scope": "哪些页和内容要改，哪些 Logo、角标、格式和对象必须保留？",
+    "target_languages": "需要英语、韩语，还是分别生成两种版本？",
+    "terminology": "是否有必须采用的企业术语或译名？没有也可以先标为待确认。"
+  },
+  "features": {
+    "brainstorm": {"title": "一起梳理思路", "intents": ["theme", "materials"], "stages": ["intake", "content"], "next_action": "比较不同结构并讨论依据、反例和素材缺口", "availability": "agent_workflow"},
+    "gallery": {"title": "浏览全部设计风格", "intents": ["theme", "materials", "edit"], "stages": ["intake", "content", "design", "preview"], "next_action": "列出完整目录；先看六组仍可继续换批和查看全库", "availability": "catalog_cli_ready_gallery_pending"},
+    "reuse": {"title": "参考或更新以前的 PPT", "intents": ["theme", "materials", "edit"], "stages": ["intake", "content"], "next_action": "提供原稿后先只读检查、确认内容映射和保护对象", "availability": "native_adapter_pending"},
+    "translation": {"title": "生成英语或韩语版本", "intents": ["theme", "materials", "edit", "translate"], "stages": ["intake", "preview", "qa", "delivery"], "next_action": "先选择语言和术语，再翻译、检查排版并分别交付", "availability": "localization_adapter_pending"}
+  }
+}

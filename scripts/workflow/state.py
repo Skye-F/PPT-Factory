@@ -199,7 +199,10 @@ class TaskStore:
             state = self.read(task_id)
             if state["revision"] != expected_revision:
                 raise StateConflict(f"Revision mismatch: expected {expected_revision}, current {state['revision']}")
-            if action == "update":
+            if action == "guide":
+                from guidance import guide
+                state["history"].append({"event": "guidance", "guidance": guide(state, payload), "at": now()})
+            elif action == "update":
                 if set(payload) - {"goal", "audience", "sources", "issues"}:
                     raise ValueError("Unsupported task update fields")
                 changed_context = any(key in payload and payload[key] != state[key] for key in ("goal", "audience", "sources"))
@@ -305,7 +308,7 @@ class TaskStore:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=ROOT / "projects")
-    parser.add_argument("action", choices=["create", "show", "resume", "update", "confirm", "select", "record-run", "advance"])
+    parser.add_argument("action", choices=["create", "show", "resume", "update", "confirm", "select", "record-run", "advance", "guide"])
     parser.add_argument("--task-id", required=True)
     parser.add_argument("--expected-revision", type=int)
     parser.add_argument("--goal", default="")
