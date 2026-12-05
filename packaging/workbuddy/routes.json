@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "host_acceptance": "pending_real_workbuddy_ui",
+  "routes": {
+    "start_resume": "scripts/workflow/state.py",
+    "gallery": "scripts/catalog/build_gallery.py",
+    "gallery_selection": "scripts/catalog/select.py",
+    "new_deck": "scripts/adapters/pptxgenjs/run.py",
+    "inspect_old": "scripts/native/inspect.py",
+    "edit_old": "scripts/adapters/native-edit/run.py",
+    "localize": "scripts/localization/run.py",
+    "fit_translation": "scripts/localization/fit.py",
+    "web_slides": "scripts/adapters/slidev/run.py"
+  },
+  "workflow_rules": "config/workflow-rules.md",
+  "entry_skill": ".agents/skills/ppt-factory-guide/SKILL.md",
+  "public_sample": "tests/fixtures/public/authoring-deck.json",
+  "permissions": ["local_read", "task_directory_write", "owned_local_browser", "optional_owned_powerpoint"],
+  "network": "Only confirmed dependency download or user-requested public research. No automatic source upload.",
+  "output_quality": "Structure, actual rendering, visual and language review are separate."
+}

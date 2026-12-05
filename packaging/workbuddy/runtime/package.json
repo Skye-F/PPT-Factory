@@ -1,0 +1,8 @@
+{
+  "name": "ppt-factory-base-runtime",
+  "private": true,
+  "dependencies": {
+    "pptxgenjs": "4.0.1",
+    "playwright": "1.62.1"
+  }
+}

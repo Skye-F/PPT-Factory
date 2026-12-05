@@ -1,0 +1,11 @@
+{
+  "verified_on": "2026-12-06",
+  "packages": [
+    {"name": "pptxgenjs", "version": "4.0.1", "license": "MIT", "repository": "https://github.com/gitbrent/PptxGenJS"},
+    {"name": "playwright", "version": "1.62.1", "license": "Apache-2.0", "repository": "https://github.com/microsoft/playwright"}
+  ],
+  "integrity": "package-lock.json npm resolved/integrity fields",
+  "execution": "Existing bundled versions used for validation. Only metadata was downloaded to generate this lock; no runtime reinstallation or lifecycle script was executed.",
+  "browser": "Existing Edge, no bundled browser download",
+  "python": "requirements-base.txt is a minimal subset of the already reviewed project requirements lock, verified against the current local venv"
+}

@@ -19,7 +19,7 @@
   "features": {
     "brainstorm": {"title": "一起梳理思路", "intents": ["theme", "materials"], "stages": ["intake", "content"], "next_action": "比较不同结构并讨论依据、反例和素材缺口", "availability": "agent_workflow"},
     "gallery": {"title": "浏览全部设计风格", "intents": ["theme", "materials", "edit"], "stages": ["intake", "content", "design", "preview"], "next_action": "构建本地资源浏览页；先看六组仍可继续换批和查看全库，导出选择后校验写入任务", "availability": "catalog_cli_and_offline_gallery_ready"},
-    "reuse": {"title": "参考或更新以前的 PPT", "intents": ["theme", "materials", "edit"], "stages": ["intake", "content"], "next_action": "提供原稿后先只读检查、确认内容映射和保护对象", "availability": "native_adapter_pending"},
-    "translation": {"title": "生成英语或韩语版本", "intents": ["theme", "materials", "edit", "translate"], "stages": ["intake", "preview", "qa", "delivery"], "next_action": "先选择语言和术语，再翻译、检查排版并分别交付", "availability": "localization_adapter_pending"}
+    "reuse": {"title": "参考或更新以前的 PPT", "intents": ["theme", "materials", "edit"], "stages": ["intake", "content"], "next_action": "提供原稿后先只读检查、确认内容映射和保护对象", "availability": "native_inspect_and_confirmed_edit_ready"},
+    "translation": {"title": "生成英语或韩语版本", "intents": ["theme", "materials", "edit", "translate"], "stages": ["intake", "preview", "qa", "delivery"], "next_action": "先选择语言和术语，再翻译、检查排版并分别交付", "availability": "en_ko_localization_and_fit_ready"}
   }
 }

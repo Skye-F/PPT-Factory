@@ -1,0 +1,17 @@
+{
+  "verified_on": "2026-12-06",
+  "official_import_document": "https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market",
+  "format": "ZIP containing root SKILL.md and bundled resources; actual host import remains pending",
+  "workbuddy_installed_version_observed": "5.12.2.0",
+  "workbuddy_import": "not_run",
+  "workbuddy_conversation_and_recovery": "not_run",
+  "ui_automation": "node_repl import @oai/sky returned Module not found; no alternative private helper used",
+  "local_directory_cli_e2e": "tracked_separately",
+  "platform": "Windows",
+  "python": "3.14 with local venv",
+  "node": "base runtime supports installed Node; Slidev requires >=22.22.0",
+  "powerpoint": "Windows desktop PowerPoint required for actual rendering; user process protection applies",
+  "other_platforms": "not_verified",
+  "font_policy": "Fonts are not embedded; recipient substitutions require visual review",
+  "license_policy": "Original MIT; bundled Slidev MIT; optional downloaded skills retain their own licenses, including AGPL-3.0"
+}

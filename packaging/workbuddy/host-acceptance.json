@@ -1,0 +1,16 @@
+{
+  "status": "not_run",
+  "host": "WorkBuddy",
+  "version": "5.12.2.0 observed, import behavior not verified",
+  "required_evidence": ["date", "host_version", "package_sha256", "source_commit", "operator", "screenshots", "duration_seconds", "result", "output_sha256"],
+  "cases": [
+    {"id": "import", "action": "独立工作区上传Skill ZIP，核对入口已安装并启用", "status": "not_run"},
+    {"id": "discover", "action": "新对话描述三页工作计划，确认路由到PPT-Factory而非其他工具", "status": "not_run"},
+    {"id": "guide_gallery", "action": "复用已给目标，一问一答，打开实际图库并读回选择", "status": "not_run"},
+    {"id": "native_deck", "action": "确认内容、设计、完整预览，交付三页原生稿并在PowerPoint打开", "status": "not_run"},
+    {"id": "update", "action": "公开旧稿只更新第二页，核对保护元素与原稿SHA", "status": "not_run"},
+    {"id": "en_ko", "action": "确认术语，使用同一模型生成英韩独立稿并检查语义及版式", "status": "not_run"},
+    {"id": "resume", "action": "新对话按任务ID恢复，确认状态和文件哈希，不依赖原聊天记忆", "status": "not_run"},
+    {"id": "failure", "action": "缺依赖或工具失败时定位步骤、保留原稿与证据，补环境后继续", "status": "not_run"}
+  ]
+}
