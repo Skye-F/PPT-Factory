@@ -67,12 +67,19 @@ try {
             }
             if ($shape.HasChart) {
                 $charts += 1
-                $seriesCollection = $shape.Chart.SeriesCollection()
+                $chart = $shape.Chart
+                $seriesCollection = $chart.SeriesCollection()
                 for ($seriesIndex=1; $seriesIndex -le $seriesCollection.Count; $seriesIndex++) {
                     $series = $seriesCollection.Item($seriesIndex)
                     $chartValues += @($series.Values)
                     $chartLabels += @($series.XValues)
+                    [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($series)
+                    $series = $null
                 }
+                [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($seriesCollection)
+                [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($chart)
+                $seriesCollection = $null
+                $chart = $null
             }
         }
         $notes = @()
@@ -92,7 +99,7 @@ try {
     $report.error = $_.Exception.Message
 } finally {
     $cleanupErrors = @()
-    foreach ($reference in @($series, $seriesCollection, $noteShape, $shape, $slide)) {
+    foreach ($reference in @($series, $seriesCollection, $chart, $noteShape, $shape, $slide)) {
         if ($null -ne $reference -and [System.Runtime.InteropServices.Marshal]::IsComObject($reference)) {
             try { [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($reference) }
             catch { $cleanupErrors += $_.Exception.Message }

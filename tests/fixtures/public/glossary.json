@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "confirmed": true,
+  "entries": [
+    {
+      "source": "经营计划",
+      "en": "Operating Plan",
+      "ko": "경영 계획"
+    },
+    {
+      "source": "服务",
+      "en": "services",
+      "ko": "서비스"
+    },
+    {
+      "source": "预算",
+      "en": "Budget",
+      "ko": "예산"
+    },
+    {
+      "source": "不减少",
+      "en": "will not be reduced",
+      "ko": "줄이지 않습니다"
+    }
+  ],
+  "protected_literals": [
+    "FACTORY DEMO",
+    "Q1",
+    "Q2"
+  ]
+}
