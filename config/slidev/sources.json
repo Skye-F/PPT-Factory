@@ -1,0 +1,23 @@
+{
+  "reviewed_on": "2026-12-05",
+  "skill": {
+    "repository": "https://github.com/slidevjs/slidev",
+    "commit": "dd05e1d93e4fd1aa23ff68714f25886abac92be2",
+    "subdirectory": "skills/slidev",
+    "files": 55,
+    "license": "MIT",
+    "license_copied_from": "LICENSE",
+    "integrity": "All 55 skill files matched the fixed commit Git blob IDs. LICENSE is an additional file.",
+    "review": "Markdown instructions/references only; no bundled executable scripts. References describe optional remote assets, deployment, global installation and MCP. These are disabled/not invoked by this adapter."
+  },
+  "runtime": {
+    "cli": "@slidev/cli@53.2.1",
+    "themes": ["@slidev/theme-default@0.25.0", "@slidev/theme-seriph@0.25.0"],
+    "browser_driver": "playwright-chromium@1.65.2",
+    "source_relation": "npm release artifacts are pinned by package-lock integrity; the reviewed skill Git commit is separately recorded, not claimed to be the artifact build commit.",
+    "minimum_node": "22.22.0",
+    "installation": "project-local; ignore-scripts; skip browser download; no-audit; no-fund; no globals"
+  },
+  "references": ["https://sli.dev/guide/exporting", "https://sli.dev/resources/theme-gallery"],
+  "overrides": ["No MCP endpoint", "127.0.0.1 only", "No remote font provider", "No automatic deployment", "Structured plain text input only", "Reference SKILL prerequisite 22.12 is superseded by the pinned CLI engine >=22.22"]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "official_gallery": "https://sli.dev/resources/theme-gallery",
+  "verified_on": "2026-12-05",
+  "themes": [
+    {"id": "default", "name": "官方默认", "package": "@slidev/theme-default", "version": "0.25.0", "license": "MIT", "status": "adapted", "source": "https://github.com/slidevjs/themes/tree/main/packages/theme-default"},
+    {"id": "seriph", "name": "Seriph", "package": "@slidev/theme-seriph", "version": "0.25.0", "license": "MIT", "status": "adapted", "source": "https://github.com/slidevjs/themes/tree/main/packages/theme-seriph"}
+  ],
+  "other_themes": "discoverable_not_adapted",
+  "export_formats": {"pptx": "slides_as_images", "pptx-editable": "native_and_raster_per_page"}
+}

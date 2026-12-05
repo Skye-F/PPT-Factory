@@ -130,5 +130,27 @@
   $('previous').addEventListener('click',() => {page--;render();$('resources').focus();});
   $('next').addEventListener('click',() => {page++;render();$('resources').focus();});
   $('reset').addEventListener('click',reset); $('empty-reset').addEventListener('click',reset);
+  if (data.slidev_themes) {
+    const trigger = text('button','本地网页主题'); trigger.id = 'slidev-themes';
+    const panel = document.createElement('dialog'); panel.id = 'slidev-panel';
+    panel.append(text('h2','Slidev 网页主题'),text('p','以下主题已接入；导出仍需逐页核对原生对象与栅格化。其他主题可在官方画廊发现，尚未适配。'));
+    for (const theme of data.slidev_themes.themes) {
+      const button = text('button',`${theme.name} · ${theme.version} · ${theme.license}`);
+      button.dataset.themeId = theme.id;
+      button.addEventListener('click',() => {
+        const payload = {theme:theme.id, version:theme.version, confirmed:false};
+        const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+        const link=document.createElement('a');link.href=url;link.download='ppt-factory-theme.json';link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+        message(`已选择 ${theme.name}；将选择交给 AI，内容与设计确认后再生成。`); panel.close();
+      });
+      panel.append(button);
+    }
+    const close=text('button','关闭主题列表');close.addEventListener('click',()=>panel.close());panel.append(close);
+    document.body.append(panel);document.querySelector('header').append(trigger);
+    trigger.addEventListener('click',()=>panel.showModal());
+    panel.addEventListener('close',()=>trigger.focus());
+    const note=$('external').querySelector('small');if(note)note.textContent='其他主题 · 外部目录';
+  }
   render();
 })();

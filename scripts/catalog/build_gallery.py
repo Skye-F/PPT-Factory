@@ -65,6 +65,9 @@ def build(output):
         items.append(item)
     payload = {"schema_version": 1, "resources": items, "summary": catalog["summary"],
                "external_gallery": {"url": "https://sli.dev/resources/theme-gallery", "status": "external_not_integrated", "verified_on": "2026-12-04"}}
+    theme_registry = ROOT / "config/slidev/themes.json"
+    if theme_registry.is_file():
+        payload["slidev_themes"] = json.loads(theme_registry.read_text(encoding="utf-8"))
     data = json.dumps(payload, ensure_ascii=False).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     template = (ROOT / "web/catalog/index.html").read_text(encoding="utf-8")
     html = template.replace("/* CATALOG_CSS */", (ROOT / "web/catalog/app.css").read_text(encoding="utf-8"))
