@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原稿检查与保护清单</title>
+<style>body{font:18px/1.6 'Microsoft YaHei',sans-serif;
+max-width:1100px;
+margin:auto;
+padding:24px;
+color:#152738;
+background:#f8fafc}button{font:inherit;
+padding:12px;
+cursor:pointer}label{display:block;
+padding:10px}input{width:22px;
+height:22px;
+vertical-align:middle}section{background:white;
+border:1px solid #cbd5e1;
+padding:16px;
+margin:16px 0}ul{padding-left:24px}code{overflow-wrap:anywhere}img{width:100%;
+height:auto}#status{font-weight:bold}small{display:block}h2{font-size:24px}</style>
+<h1>原稿检查与保护清单</h1><p id="summary"></p><p>选择允许修改的页面，再逐项保留需要保护的对象。母版、版式和主题自动保留基线。</p><div id="pages"></div><section><h2>字体与待复核项</h2><ul id="issues"></ul></section>
+<label><input type="checkbox" id="confirm">我已检查原稿和保护清单，确认本次选择</label><button id="export">导出保护选择</button><p id="status" role="status"></p>
+<script id="data" type="application/json">__REPORT_DATA__</script><script>
+const report=JSON.parse(document.querySelector('#data').textContent);
+
+const objects=[];
+
+function walk(nodes){for(const node of nodes){objects.push(node);
+walk(node.children)}}
+report.pages.forEach(p=>walk(p.objects));
+
+const protectedIds=new Set(objects.map(o=>o.id));
+
+document.querySelector('#summary').textContent=report.source_name+' · '+report.pages.length+' 页 · '+report.masters.length+' 个母版 · 渲染 '+report.render.status;
+
+for(const page of report.pages){
+ const section=document.createElement('section');
+const title=document.createElement('h2');
+title.textContent='第 '+page.page+' 页';
+section.append(title);
+
+ const label=document.createElement('label');
+const check=document.createElement('input');
+check.type='checkbox';
+check.dataset.page=page.page;
+label.append(check,document.createTextNode('允许修改本页'));
+section.append(label);
+
+ const list=document.createElement('div');
+
+ function add(nodes,depth){for(const node of nodes){const row=document.createElement('label');
+row.style.paddingLeft=(10+depth*20)+'px';
+const box=document.createElement('input');
+box.type='checkbox';
+box.checked=true;
+box.disabled=true;
+box.dataset.object=node.id;
+
+ box.onchange=()=>{if(box.checked){protectedIds.add(node.id);
+for(const child of objects.filter(o=>o.id.startsWith(node.id+'/'))){protectedIds.add(child.id);
+const b=[...list.querySelectorAll('input')].find(b=>b.dataset.object===child.id);
+b.checked=true}}else{protectedIds.delete(node.id);
+for(const parent of objects.filter(o=>node.id.startsWith(o.id+'/'))){protectedIds.delete(parent.id);
+const b=[...list.querySelectorAll('input')].find(b=>b.dataset.object===parent.id);
+b.checked=false}}document.querySelector('#confirm').checked=false};
+
+ row.append(box,document.createTextNode('保护 '+node.type+' · '+node.name+' '+node.text.join(' ')));
+list.append(row);
+add(node.children,depth+1)}}
+ add(page.objects,0);
+section.append(list);
+
+ check.onchange=()=>{for(const box of list.querySelectorAll('input')){box.disabled=!check.checked;
+if(!check.checked){box.checked=true;
+protectedIds.add(box.dataset.object)}}document.querySelector('#confirm').checked=false};
+
+ const image=report.render.files.find(f=>f.path.toLowerCase().endsWith('.png')&&new RegExp('(?:^|[^0-9])'+page.page+'\\.png$','i').test(f.path));
+if(image){const img=document.createElement('img');
+img.src=image.path;
+img.alt='原稿第 '+page.page+' 页';
+section.append(img)}
+ document.querySelector('#pages').append(section);
+
+}
+for(const item of [...report.fonts.map(f=>f.name+' · '+({installed:'已登记字体',not_found_in_registry:'本机注册表未发现',theme_reference:'主题字体引用',unverified:'待验证'}[f.status]||f.status)),...report.unsupported.map(o=>o.id+' · '+o.reason),...report.limitations]){const li=document.createElement('li');
+li.textContent=item;
+document.querySelector('#issues').append(li)}
+document.querySelector('#export').onclick=()=>{const pages=[...document.querySelectorAll('[data-page]:checked')].map(x=>Number(x.dataset.page));
+if(!pages.length||!document.querySelector('#confirm').checked){document.querySelector('#status').textContent='请选择可改页并明确确认';
+return}const data={schema_version:1,confirmed:true,source_sha256:report.source_sha256,report_sha256:report.report_sha256,editable_pages:pages,protected_objects:[...protectedIds]};
+const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+const a=document.createElement('a');
+a.href=url;
+a.download='protection-selection.json';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+document.querySelector('#status').textContent='选择已导出，请交给本地工具核验并保存'};
+
+</script></html>
