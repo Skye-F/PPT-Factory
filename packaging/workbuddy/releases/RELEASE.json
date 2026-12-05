@@ -1,0 +1,12 @@
+{
+  "name": "PPT-Factory WorkBuddy preview",
+  "source_commit": "f917464bd4e51b6b7a421b0fd9c1ff05be93f668",
+  "artifact": "PPT-Factory-workbuddy-preview.zip",
+  "sha256": "c9032962b974d112741f8d8a414bf73bdf551052d68f7cbc0c60117e926af1b5",
+  "files": 159,
+  "software_acceptance": "4 package checks and 70 isolated-source software tests passed, zero skipped",
+  "workbuddy_ui_acceptance": "not_run",
+  "stage_S12": "verified_not_done",
+  "publish_scope": "Public fixed-commit source only; no projects, user settings, credentials or runtime",
+  "new_features": "S00-S11 validated paths; WorkBuddy integration awaiting real host acceptance"
+}

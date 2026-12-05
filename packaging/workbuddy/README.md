@@ -16,3 +16,5 @@
 正式交付需确认内容、设计和完整预览，并检查真实PowerPoint渲染、文字数字、保护对象、备注、字体图片及视觉。没有PowerPoint时写明“未执行真实渲染”。已有用户PowerPoint进程时不结束它。三页新稿、原稿更新和英韩本地化入口见routes.json；英韩译文需要模型或人工复核，不能用测试夹具冒充。完整讲稿和PDF按用户需求单独生成，不默认增加格式。
 
 维护时固定源码ref重新打包，保留SHA、LICENSE、第三方来源和QA。业务材料不进Git。升级不自动更新全局Skill，不自动发布网站或上传源文件。回退时保留现用包与任务，另解压已核验旧包，不覆盖工作目录。
+
+已构建的[WorkBuddy预览包](releases/PPT-Factory-workbuddy-preview.zip)、[SHA256](releases/PPT-Factory-workbuddy-preview.zip.sha256)与[发布清单](releases/RELEASE.json)可直接下载，无需自行打包。它是宿主验收前的预览包，源码固定f917464；通过70项软件回归不代表WorkBuddy实际导入通过。
