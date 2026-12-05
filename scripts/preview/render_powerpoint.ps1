@@ -3,6 +3,46 @@ param(
     [Parameter(Mandatory=$true)][string]$OutputDir
 )
 $ErrorActionPreference = 'Stop'
+function Get-TextMeasurements($item, [string]$identity) {
+    $result = @()
+    if ($item.Type -eq 6) {
+        for ($g=1; $g -le $item.GroupItems.Count; $g++) {
+            $child = $item.GroupItems.Item($g)
+            try { $result += @(Get-TextMeasurements $child ($identity + '/' + $child.Id)) }
+            finally { [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($child) }
+        }
+    } elseif ($item.HasTextFrame -and $item.TextFrame.HasText) {
+        $frame = $null; $range = $null; $font = $null
+        try {
+            $frame = $item.TextFrame
+            $range = $frame.TextRange
+            $font = $range.Font
+            $availableWidth = [double]$item.Width - $frame.MarginLeft - $frame.MarginRight
+            $availableHeight = [double]$item.Height - $frame.MarginTop - $frame.MarginBottom
+            $result += @{ object_path=$identity; text=$range.Text; font_size=[double]$font.Size;
+                bound_width=[double]$range.BoundWidth; bound_height=[double]$range.BoundHeight;
+                available_width=$availableWidth; available_height=$availableHeight;
+                overflow=($range.BoundWidth -gt $availableWidth+1 -or $range.BoundHeight -gt $availableHeight+1) }
+        } finally {
+            foreach ($reference in @($font,$range,$frame)) {
+                if ($null -ne $reference -and [System.Runtime.InteropServices.Marshal]::IsComObject($reference)) {
+                    [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($reference)
+                }
+            }
+        }
+    }
+    if ($item.HasTable) {
+        for ($r=1; $r -le $item.Table.Rows.Count; $r++) {
+            for ($c=1; $c -le $item.Table.Columns.Count; $c++) {
+                $cellShape = $item.Table.Cell($r,$c).Shape
+                try { $result += @(Get-TextMeasurements $cellShape ($identity + '/cell:' + ($r-1) + ':' + ($c-1))) }
+                finally { [void][System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($cellShape) }
+            }
+        }
+    }
+    return $result
+}
+
 $started = Get-Date
 $app = $null
 $ownsApp = $false
@@ -55,7 +95,9 @@ try {
         $tableCells = @()
         $chartValues = @()
         $chartLabels = @()
+        $measurements = @()
         foreach ($shape in $slide.Shapes) {
+            $measurements += @(Get-TextMeasurements $shape ([string]$shape.Id))
             if ($shape.HasTextFrame -and $shape.TextFrame.HasText) { $texts += $shape.TextFrame.TextRange.Text }
             if ($shape.HasTable) {
                 $tables += 1
@@ -86,7 +128,7 @@ try {
         foreach ($noteShape in $slide.NotesPage.Shapes) {
             if ($noteShape.HasTextFrame -and $noteShape.TextFrame.HasText) { $notes += $noteShape.TextFrame.TextRange.Text }
         }
-        $slides += @{ slide=$slide.SlideIndex; shapes=$slide.Shapes.Count; texts=$texts; tables=$tables; charts=$charts; table_cells=$tableCells; chart_values=$chartValues; chart_labels=$chartLabels; notes=$notes }
+        $slides += @{ slide=$slide.SlideIndex; shapes=$slide.Shapes.Count; texts=$texts; tables=$tables; charts=$charts; table_cells=$tableCells; chart_values=$chartValues; chart_labels=$chartLabels; notes=$notes; measurements=$measurements }
     }
     $report.slides = $slides
     $report.slide_count = $deck.Slides.Count

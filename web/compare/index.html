@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原稿与修订对照</title><style>body{font:18px/1.6 'Microsoft YaHei',sans-serif;padding:24px;margin:auto;max-width:1400px;background:#f8fafc;color:#152738}article{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}img{width:100%;height:auto}figure{margin:0}h2{font-size:22px}@media(max-width:700px){article{grid-template-columns:1fr}}</style><h1>原稿与修订对照</h1><p id="status"></p><main></main><script type="application/json" id="data">__DATA__</script><script>
+const data=JSON.parse(document.querySelector('#data').textContent);
+document.querySelector('#status').textContent=data.status==='ready'?'本轮测量已通过，请核对视觉与语义':'仍有待复核对象，请查看问题清单';
+for(const page of data.pages){
+ const heading=document.createElement('h2');heading.textContent='第 '+page.page+' 页';document.querySelector('main').append(heading);
+ const article=document.createElement('article');
+ for(const [key,label] of [['before','原稿'],['after','修订稿']]){const figure=document.createElement('figure');const caption=document.createElement('figcaption');caption.textContent=label;const img=document.createElement('img');img.src=page[key];img.alt=label+'第 '+page.page+' 页';figure.append(caption,img);article.append(figure)}
+ document.querySelector('main').append(article);
+}
+</script></html>

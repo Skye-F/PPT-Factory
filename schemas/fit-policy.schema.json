@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "confirmed",
+    "source_sha256",
+    "objects"
+  ],
+  "properties": {
+    "confirmed": {
+      "const": true
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "reference_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "max_rounds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "objects": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "min_size"
+        ],
+        "properties": {
+          "min_size": {
+            "type": "number",
+            "minimum": 8,
+            "maximum": 72
+          },
+          "allow_wrap": {
+            "type": "boolean"
+          },
+          "fontFace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "rewrite": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protected_literals": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
