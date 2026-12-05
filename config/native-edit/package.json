@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "pptx-automizer": "0.9.4"
+  },
+  "name": "ppt-factory-native-edit-lab"
+}

@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>确认旧稿更新内容</title>
+<style>body{font:18px/1.6 'Microsoft YaHei',sans-serif;max-width:1000px;padding:24px;margin:auto;background:#f8fafc;color:#152738}section{background:white;padding:16px;margin:16px 0;border:1px solid #cbd5e1}textarea{width:100%;box-sizing:border-box;min-height:80px;font:inherit}button{font:inherit;padding:12px}label{display:block;margin:12px 0}input[type=checkbox]{width:22px;height:22px}</style>
+<h1>确认旧稿更新内容</h1><p>核对每个原值后填写新内容。仅导出实际更改的字段，受保护对象保留原稿内容。</p><div id="fields"></div><label><input id="confirm" type="checkbox">我已确认这些更新内容</label><button id="export">导出更新映射</button><p id="status" role="status"></p><section><h2>保存可复用版式描述</h2><label>版式名称<input id="template-name" type="text"></label><label><input id="template-confirm" type="checkbox">确认仅保存几何与字体，省略原稿业务内容</label><button id="template-export">导出版式保存确认</button></section><script type="application/json" id="data">__DATA__</script><script>
+const data=JSON.parse(document.querySelector('#data').textContent);
+const fields=[];
+document.querySelector('#template-export').onclick=()=>{
+ const name=document.querySelector('#template-name').value.trim();
+ if(!name||!document.querySelector('#template-confirm').checked){document.querySelector('#status').textContent='请填写版式名称并确认保存范围';return}
+ const blob=new Blob([JSON.stringify({name,confirmed:true,report_sha256:data.report_sha256},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='template-approval.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+for(const item of data.fields){
+ const section=document.createElement('section');
+ const label=document.createElement('label');
+ label.textContent='第 '+item.page+' 页 · '+item.name+(item.type==='table'?' · 第 '+(item.row+1)+' 行第 '+(item.column+1)+' 列':'');
+ const input=document.createElement('textarea');
+ input.value=item.type==='chart'?item.expected.join(', '):item.expected;
+ input.dataset.type=item.type;
+ input.setAttribute('aria-label',label.textContent);
+ input.oninput=()=>document.querySelector('#confirm').checked=false;
+ label.append(input);section.append(label);document.querySelector('#fields').append(section);fields.push({item,input});
+}
+document.querySelector('#export').onclick=()=>{
+ if(!document.querySelector('#confirm').checked){document.querySelector('#status').textContent='请先核对并确认更新内容';return}
+ const changes=[];
+ for(const {item,input} of fields){
+  const value=item.type==='chart'?input.value.split(',').map(v=>Number(v.trim())):input.value;
+  if(item.type==='chart'&&(value.length!==item.expected.length||value.some(v=>!Number.isFinite(v)))){document.querySelector('#status').textContent='图表需保持数据数量，使用逗号分隔数字';return}
+  if(JSON.stringify(value)!==JSON.stringify(item.expected)){const {name,page,...change}=item;changes.push({...change,value})}
+ }
+ if(!changes.length){document.querySelector('#status').textContent='请至少更新一个字段';return}
+ const blob=new Blob([JSON.stringify({confirmed:true,source_sha256:data.source_sha256,report_sha256:data.report_sha256,protection_sha256:data.protection_sha256,changes},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='update-mapping.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.querySelector('#status').textContent='更新映射已导出，请交本地工具生成副本';
+};
+</script></html>

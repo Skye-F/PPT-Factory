@@ -1,0 +1,31 @@
+{
+  "name": "pptx-automizer",
+  "version": "0.9.4",
+  "license": "MIT",
+  "official_repo": "https://github.com/singerla/pptx-automizer",
+  "audited_source_commit": "7b8bc72508c14c99298f814b1a2f44bc1aeecd0a",
+  "npm": {
+    "version": "0.9.4",
+    "resolved": "https://registry.npmjs.org/pptx-automizer/-/pptx-automizer-0.9.4.tgz",
+    "integrity": "sha512-WahZ/ejzI9WaMIrNC3e7y7HibhKPExMSpGBusWbXk5XRlqrUzJJ1GyPCrKD2s7XBAxLyJx437GQ9CeWyx4MloA==",
+    "license": "MIT",
+    "dependencies": {
+      "@xmldom/xmldom": "^0.9.10",
+      "jszip": "^3.10.1",
+      "pptxgenjs": "^3.12.0",
+      "regexp.escape": "^2.0.1",
+      "slugify": "^1.6.9"
+    },
+    "engines": {
+      "node": ">=20"
+    }
+  },
+  "install_scope": "isolated test lab; lifecycle scripts disabled",
+  "comparison": {
+    "unmodified_slide_1_xml_equal": true,
+    "unmodified_slide_3_xml_equal": true,
+    "slide_2_notes_equal": true,
+    "second_slide_text_updated": true
+  },
+  "production_choice": "surgical package edit for supported single-run text, cells and single-series chart values; automizer remains explicit experimental import/text probe"
+}
