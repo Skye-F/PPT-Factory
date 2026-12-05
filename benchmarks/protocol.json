@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "prepared_not_run",
+  "created_on": "2026-12-06",
+  "arms": ["workbuddy_native", "professional_prompt", "ppt_factory_s05", "ppt_factory_upgrade"],
+  "cases": ["new_deck", "protected_update", "en_ko_localization"],
+  "host_for_primary_comparison": "WorkBuddy",
+  "s05_reference": "017818425f9d15f903ff6a93bd32856b22d444ca",
+  "upgrade_reference": "f917464bd4e51b6b7a421b0fd9c1ff05be93f668",
+  "controls": ["same exact dataset SHA", "same host and version", "same disclosed model/version", "same time limit", "same output requirements", "separate new conversations", "counterbalance method order", "record operator familiarity"],
+  "suggested_time_limit_minutes": 30,
+  "time_limit_status": "proposal_to_freeze_before_real_pilot",
+  "order_rotation": [[0,1,2,3],[1,2,3,0],[2,3,0,1],[3,0,1,2]],
+  "minimum_descriptive_matrix": "3 cases x 4 arms = 12 observed runs per matched comparison group; do not infer population significance from one participant",
+  "primary_metric": "elapsed time until a usable file after clarification, generation, manual revision, failure recovery and review",
+  "other_metrics": ["interaction/event count", "manual revisions", "data/terminology/major-layout errors", "usability rating", "actual billed cost or unknown"],
+  "quality_gate": ["three pages and native text", "required source facts and notes", "zero unresolved major errors", "protected pages/objects kept", "separate English and Korean files for localization", "actual PowerPoint and human visual/semantic review"],
+  "improvement_claim_rule": "Only compare complete matched groups. Faster output with worse quality is not success. Report failures and unknown costs; no imputed zero. Software test timing is not employee task completion time.",
+  "business_data": "public synthetic inputs only; real private records remain under projects and require separate publication review",
+  "human_trials": 0
+}
