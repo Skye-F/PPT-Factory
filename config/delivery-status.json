@@ -149,5 +149,12 @@
     "status": "unavailable",
     "error": "Module not found: @oai/sky",
     "host_app_access": "not_attempted"
+  },
+  "source_commit_semantics": "R00 takeover baseline; actual execution ref is recorded per trial, not inferred from this field",
+  "minimum_expert_host_trial": {
+    "status": "verified_existing_workspace_human_operated",
+    "execution_source_commit": "029f02503f663e304aaecf9ad899ff7ded16e0da",
+    "diagnostic_output_sha256": "5d56ff355f8f47063daa40afe428d5c2a0d324e77c3de839f67b7473273655d2",
+    "scope": "private expert discovery and read-only tool invocation; not complete S12 or clean receiver acceptance"
   }
 }
