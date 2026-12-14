@@ -1,0 +1,151 @@
+{
+  "target_classes": 24,
+  "completed_classes": 0,
+  "stage": "M1_foundation_only",
+  "components": [
+    {
+      "id": "concept-card",
+      "name": "概念卡片",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "process-loop",
+      "name": "流程图与闭环图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "radial-relation",
+      "name": "中心关系图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "file-hierarchy",
+      "name": "文件树与层级图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "step-ladder",
+      "name": "阶梯递进图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "org-chart",
+      "name": "组织架构图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "data-chart",
+      "name": "数据统计图表",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "kpi-dashboard",
+      "name": "KPI指标仪表盘",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "matrix-quadrants",
+      "name": "矩阵及四象限图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "funnel",
+      "name": "漏斗图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "heatmap",
+      "name": "热力图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "ranking-score",
+      "name": "排名及评分对比图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "timeline",
+      "name": "时间轴",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "gantt",
+      "name": "甘特图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "strategic-roadmap",
+      "name": "战略路线图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "pyramid",
+      "name": "战略金字塔",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "interface-annotation",
+      "name": "软件界面标注",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "zoom-detail",
+      "name": "局部放大图",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "before-after",
+      "name": "前后成果对比",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "full-result",
+      "name": "全幅成果展示",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "prompt-panel",
+      "name": "提示词展示区",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "ai-conversation",
+      "name": "AI对话展示组件",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "video",
+      "name": "视频展示组件",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    },
+    {
+      "id": "comparison-table",
+      "name": "结构化对比表",
+      "full_implementation": "planned_M2",
+      "native_pptx_acceptance": "pending_M5"
+    }
+  ]
+}

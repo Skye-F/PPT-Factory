@@ -1,0 +1,96 @@
+{
+  "id": "modular-ui-v1",
+  "version": "1.0.0-foundation",
+  "status": "M1_adaptive_foundation_technical_verified_per_deck_visuals_separate",
+  "selection": "explicit_opt_in",
+  "colors": {
+    "ink": "#203B54",
+    "knowledge": "#3976B8",
+    "execution": "#28766A",
+    "notice": "#A16207",
+    "surface": "#EDF1F5",
+    "paper": "#FFFFFF"
+  },
+  "font": {
+    "body": "Microsoft YaHei",
+    "fallbacks": [
+      "Arial",
+      "sans-serif"
+    ],
+    "embedded": false,
+    "size_pt": {
+      "title": 32,
+      "subtitle": 18,
+      "body": 20,
+      "label": 16,
+      "note": 12
+    }
+  },
+  "spacing_px": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "margin": 64,
+    "body": {
+      "x": 64,
+      "y": 168,
+      "w": 1152,
+      "h": 480
+    }
+  },
+  "border": {
+    "width_px": 1,
+    "radius_px": 12,
+    "color": "#D7E0E8"
+  },
+  "icons": {
+    "provider": "existing_lucide",
+    "style": "outline",
+    "stroke_px": 2,
+    "not_required_for_every_component": true
+  },
+  "media": {
+    "fit": "contain",
+    "stretch": false,
+    "crop_requires_confirmation": true,
+    "body_coverage_target": [
+      0.7,
+      0.85
+    ],
+    "denominator": "predefined_body_area",
+    "numerator": "visible_fitted_media_union_excluding_placeholders_and_occlusion",
+    "missing": "explicit_placeholder",
+    "exception": "keep_all_content_then_split_or_zoom",
+    "target_page_types": [
+      "software_operation",
+      "result_comparison",
+      "full_result"
+    ]
+  },
+  "page_types": [
+    "knowledge",
+    "software_operation",
+    "result_comparison",
+    "full_result",
+    "data_analysis"
+  ],
+  "legacy_training": "Preserve accepted A-style; read-only baseline; no global replacement",
+  "color_policy": {
+    "fixed_brand": false,
+    "priority": [
+      "explicit_override",
+      "deck_palette",
+      "template_mapping",
+      "example_fallback"
+    ],
+    "reference_colors": "fallback_example_only",
+    "layout": "choose_per_content_logic_assets_and_density; no_global_card_or_open_grid_requirement"
+  }
+}

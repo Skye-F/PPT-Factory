@@ -1,0 +1,135 @@
+{
+  "stage": "M1",
+  "components": [
+    {
+      "id": "concept",
+      "name": "概念结构",
+      "when": "并列概念/术语",
+      "parameter_rules": "items:1—6，title/body必填",
+      "variants": [
+        "open",
+        "card"
+      ],
+      "example": {
+        "items": [
+          {
+            "title": "目标",
+            "body": "明确希望采取的行动"
+          }
+        ]
+      },
+      "implementation": "html_foundation_only",
+      "pptx": "pending_M5"
+    },
+    {
+      "id": "process",
+      "name": "流程与闭环",
+      "when": "有方向、步骤或反馈关系",
+      "parameter_rules": "steps:2—6，closed:boolean",
+      "variants": [
+        "horizontal",
+        "closed"
+      ],
+      "example": {
+        "steps": [
+          "输入",
+          "处理",
+          "核验"
+        ],
+        "closed": true
+      },
+      "implementation": "html_foundation_only",
+      "pptx": "pending_M5"
+    },
+    {
+      "id": "hierarchy",
+      "name": "层级结构",
+      "when": "组织、文件或知识树",
+      "parameter_rules": "root与children:1—6，暂限两层",
+      "variants": [
+        "tree",
+        "columns"
+      ],
+      "example": {
+        "root": "演示内容",
+        "children": [
+          "证据",
+          "结构",
+          "表达"
+        ]
+      },
+      "implementation": "html_foundation_only",
+      "pptx": "pending_M5"
+    },
+    {
+      "id": "bar_chart",
+      "name": "基础统计图",
+      "when": "同单位非负数比较",
+      "parameter_rules": "labels/values等长1—6，单位与来源必填",
+      "variants": [
+        "bars",
+        "ranked"
+      ],
+      "example": {
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "values": [
+          20,
+          40,
+          60
+        ],
+        "unit": "公开合成计数",
+        "source": "仅测试示例"
+      },
+      "implementation": "html_foundation_only",
+      "pptx": "pending_M5"
+    },
+    {
+      "id": "comparison_table",
+      "name": "结构化对比表",
+      "when": "相同维度横向比较",
+      "parameter_rules": "columns:2—4，rows:1—5，矩形字符串",
+      "variants": [
+        "plain",
+        "highlight"
+      ],
+      "example": {
+        "columns": [
+          "检查项",
+          "要求"
+        ],
+        "rows": [
+          [
+            "资料",
+            "可追溯"
+          ],
+          [
+            "产物",
+            "可编辑"
+          ]
+        ]
+      },
+      "implementation": "html_foundation_only",
+      "pptx": "pending_M5"
+    },
+    {
+      "id": "media_placeholder",
+      "name": "素材容器原语",
+      "when": "先确认大图区域及标注位置",
+      "parameter_rules": "label必填；无素材不计算实际媒体面积",
+      "variants": [
+        "wide",
+        "pair"
+      ],
+      "example": {
+        "label": "待提供真实截图"
+      },
+      "implementation": "html_foundation_only",
+      "pptx": "pending_M5"
+    }
+  ],
+  "completed_24_classes": false
+}
