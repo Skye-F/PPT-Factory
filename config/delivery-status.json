@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-14",
+  "project": "PPT-Factory",
+  "target_release": "PPT-Factory Expert 1.0.0-rc.1",
+  "target_release_status": "planned_not_delivered",
+  "delivery_model": "single_expert_with_underlying_skills",
+  "source_branch": "20261203-2041-upgrade-plan",
+  "source_commit": "e8af2e3def792ed31b76c6579654e19b5504175a",
+  "current_package_source": "f917464bd4e51b6b7a421b0fd9c1ff05be93f668",
+  "evidence_policy": "Historical local results are retained and not represented as freshly rerun or real WorkBuddy acceptance",
+  "capabilities": [
+    {
+      "id": "guide",
+      "name": "开始与恢复引导",
+      "entry": "scripts/workflow/guidance.py",
+      "status": "historical_verified",
+      "evidence": "docs/implementation/20261204_0706_PPT-Factory_S04交接.md",
+      "limits": "对话回放与Codex证据；WorkBuddy新对话另验"
+    },
+    {
+      "id": "catalog",
+      "name": "完整资源浏览",
+      "entry": "scripts/catalog/build_gallery.py",
+      "status": "historical_verified",
+      "evidence": "docs/implementation/20261204_0716_PPT-Factory_S05交接.md",
+      "limits": "发现资源不代表原样适配；选择不是设计确认"
+    },
+    {
+      "id": "state",
+      "name": "共享任务状态",
+      "entry": "scripts/workflow/state.py",
+      "status": "historical_verified",
+      "evidence": "docs/implementation/20261204_0645_PPT-Factory_S03交接.md",
+      "limits": "写入revision与产物SHA；新宿主恢复另验"
+    },
+    {
+      "id": "native-create",
+      "name": "三页原生新稿",
+      "entry": "scripts/adapters/pptxgenjs/run.py",
+      "status": "historical_verified",
+      "evidence": "docs/implementation/20261204_1648_PPT-Factory_S06交接.md",
+      "limits": "已验证场景与确认绑定；不代表任意版式都支持"
+    },
+    {
+      "id": "native-inspect",
+      "name": "旧稿保护检查",
+      "entry": "scripts/native/inspect.py",
+      "status": "historical_verified",
+      "evidence": "docs/implementation/20261205_1006_PPT-Factory_S07交接.md",
+      "limits": "复杂对象按报告披露，不承诺通用无损转换"
+    },
+    {
+      "id": "native-edit",
+      "name": "指定范围原稿更新",
+      "entry": "scripts/adapters/native-edit/run.py",
+      "status": "historical_verified",
+      "evidence": "docs/implementation/20261205_2251_PPT-Factory_S08交接.md",
+      "limits": "已支持文本/表格/单系列图表；保存模板为结构描述符"
+    },
+    {
+      "id": "localize",
+      "name": "企业术语与英韩写回",
+      "entry": "scripts/localization/run.py",
+      "status": "historical_verified",
+      "evidence": "docs/implementation/20261205_2304_PPT-Factory_S09交接.md",
+      "limits": "固定夹具和当前会话译文分别留证；专业语义仍需真实复核"
+    },
+    {
+      "id": "fit",
+      "name": "版式反馈与原译对照",
+      "entry": "scripts/localization/fit.py",
+      "status": "historical_verified",
+      "evidence": "docs/implementation/20261205_2322_PPT-Factory_S10交接.md",
+      "limits": "真实测量与视觉分开，超限不交付通过"
+    },
+    {
+      "id": "slidev",
+      "name": "网页演示及双格式导出",
+      "entry": "scripts/adapters/slidev/run.py",
+      "status": "historical_verified",
+      "evidence": "docs/implementation/20261205_2335_PPT-Factory_S11交接.md",
+      "limits": "仅default/seriph已适配；复杂效果可栅格化"
+    },
+    {
+      "id": "modular-ui",
+      "name": "内容驱动模块化视觉系统",
+      "entry": "scripts/modular_ui/preview.py",
+      "status": "in_progress",
+      "evidence": "docs/implementation/20261206_1715_PPT-Factory_ModularUI实施计划.md",
+      "limits": "M1 HTML/配色接口；M2—M5未完成；24类实现数0"
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy专家与执行包",
+      "entry": "packaging/workbuddy/SKILL.md",
+      "status": "software_verified_host_not_run",
+      "evidence": "docs/implementation/20261206_0006_PPT-Factory_S12交接.md",
+      "limits": "现有ZIP为源码/Skill预览；不是已合格专家包，8项宿主not_run"
+    },
+    {
+      "id": "pilot",
+      "name": "效果对照记录工具",
+      "entry": "benchmarks/run.py",
+      "status": "tools_verified_human_pilot_not_run",
+      "evidence": "docs/implementation/20261206_0024_PPT-Factory_S13交接.md",
+      "limits": "工具五项通过，标准真人试点0，既有业务使用经历不冒充12格对照"
+    }
+  ],
+  "installed_skills": [
+    "consulting-deck-expert",
+    "frontend-slides",
+    "guizang-ppt-skill",
+    "ppt-factory-guide",
+    "ppt-master",
+    "ppt-pixel-restore",
+    "pptx-generator",
+    "presentation-localizer",
+    "presentation-qa",
+    "report-coauthor",
+    "slidev",
+    "ui-ux-pro-max"
+  ],
+  "host_acceptance": {
+    "entry": "packaging/workbuddy/host-acceptance.json",
+    "completed": 0,
+    "planned": 8
+  },
+  "human_pilot": {
+    "entry": "benchmarks/protocol.json",
+    "completed": 0,
+    "planned_cells": 12
+  },
+  "exclusions": [
+    "marketplace_public_submission",
+    "new_app_or_cloud_site",
+    "additional_engines_or_languages",
+    "submission_email_or_promotion_or_claim_data"
+  ],
+  "public_commit_authorization": "approved_20261214_r00_r08_reviewed_public_scope_existing_upgrade_branch",
+  "local_uncommitted_modules": [
+    "design-systems/modular-ui",
+    "scripts/modular_ui",
+    "tests/modular_ui",
+    "web/modular-ui"
+  ],
+  "host_ui_runtime_probe": {
+    "as_of": "2026-12-14",
+    "status": "unavailable",
+    "error": "Module not found: @oai/sky",
+    "host_app_access": "not_attempted"
+  }
+}

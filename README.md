@@ -12,3 +12,11 @@
 升级规划见 [PPT-Factory 2.0 项目计划书](20261203_1923_PPT-Factory_项目计划书.md) 与 [S00 交接记录](docs/implementation/20261203_1923_PPT-Factory_S00交接.md)。
 
 本仓库原创内容采用 MIT 许可证。安装器独立下载的第三方组件适用各自的许可证，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。
+
+<!-- closing-r00-status-20261214 -->
+
+## 当前收尾状态（2026-12-14）
+
+先从项目对话描述新建、旧稿更新、英韩版或内容讨论目标；当前能力与限制见[交付状态](config/delivery-status.json)和[收尾执行计划](docs/implementation/20261214_2119_PPT-Factory_收尾执行计划.md)。
+
+S00—S11已有软件验收；WorkBuddy专家尚待真实导入/调用/分享验收。现有[预览ZIP](packaging/workbuddy/releases/PPT-Factory-workbuddy-preview.zip)为固定源码/Skill包，不能当作已合格专家。Modular UI仍在M1，24类完整组件未完成；真人标准对照尚未执行。当前优先单专家＋底层技能包，市场上架及投稿材料另行处理。

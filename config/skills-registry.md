@@ -15,3 +15,11 @@
 
 
 安装脚本从固定 Commit 获取上游包。各包保留原许可。
+
+<!-- closing-r00-status-20261214 -->
+
+## 当前安装与执行状态补充
+
+2026-12-14只读核实项目中12个Skill入口存在：上述8项＋项目自有ppt-factory-guide、report-coauthor、presentation-localizer＋固定源码Slidev。后四项见各自SKILL.md；Slidev固定来源见config/slidev/sources.json。此处只证明入口文件存在；历史Codex扫描和WorkBuddy新对话发现/调用分开记账。
+
+已验新稿、旧稿、英韩、版式反馈及Slidev两种本地主题的具体入口与限制统一见[交付状态](delivery-status.json)。上游全能力目录的pending不等于已验适配器不可用，也不能把一个适配器通过扩展为上游全部资源适配通过。Modular新Skill尚未建立；八项WorkBuddy宿主和真人标准试点仍未执行。
