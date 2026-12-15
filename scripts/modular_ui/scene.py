@@ -24,8 +24,8 @@ class Page:
         self.text(title,64,53,1152,55,32,bold=True)
         self.text('公开组件示例 · '+variant+' · 同一语义数据，原生对象重建',64,115,1152,34,16,color=colors['muted'])
 
-    def add(self, kind, **fields):
-        node={'id':self.data['id']+'-n'+str(len(self.data['elements'])+1),'type':kind,**fields}
+    def add(self, node_type, **fields):
+        node={'id':self.data['id']+'-n'+str(len(self.data['elements'])+1),'type':node_type,**fields}
         self.data['elements'].append(node)
         return node['id']
 
@@ -46,7 +46,8 @@ class Page:
 
     def shape(self,x,y,w,h,fill=None,shape='rect',stroke=None):
         return self.add('shape',x=x,y=y,w=w,h=h,shape=shape,fill=fill or self.colors['surface'],
-                        stroke=stroke or self.colors['border'],radius_px=12 if shape=='roundRect' else 0)
+                        stroke=stroke or self.colors['border'],radius_px=12 if shape=='roundRect' else 0,
+                        trapezoid_inset_px=min(w,h)*.25 if shape=='trapezoid' else 0)
 
     def box(self,label,x,y,w,h,fill=None,shape='rect',size=18):
         identity=self.shape(x,y,w,h,fill,shape)
@@ -55,6 +56,15 @@ class Page:
 
     def line(self,x1,y1,x2,y2,arrow=False,color=None):
         return self.add('line',x1=x1,y1=y1,x2=x2,y2=y2,arrow=arrow,color=color or self.colors['execution-stroke'])
+
+    def chart(self,labels,values,x,y,w,h,kind):
+        maximum=max(max(values),1e-9) if any(values) else 1
+        raw=maximum/5;base=10**math.floor(math.log10(raw));fraction=raw/base
+        step=(1 if fraction<=1.5 else 2 if fraction<=3 else 5 if fraction<=7 else 10)*base
+        axis_max=float(f'{math.ceil(maximum/step)*step:.12g}')
+        return self.add('chart',x=x,y=y,w=w,h=h,kind=kind,labels=labels,values=values,
+                        color=self.colors['ink'],fill=self.colors['knowledge'],border=self.colors['border'],background=self.colors['paper'],fontFace=self.font,fontSize=14,
+                        axis_max=axis_max,axis_step=step)
 
     def edge(self,a,b,segments,arrow=False):
         lines=[]

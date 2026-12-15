@@ -14,10 +14,29 @@ def render(scene):
                 nodes.append(f'<svg class="scene-line" viewBox="0 0 1280 720"><defs><marker id="{marker}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="{n["color"]}"/></marker></defs><line x1="{n["x1"]}" y1="{n["y1"]}" x2="{n["x2"]}" y2="{n["y2"]}" stroke="{n["color"]}" stroke-width="2"'+(f' marker-end="url(#{marker})"' if n['arrow'] else '')+'/></svg>')
                 continue
             style=f'left:{n["x"]}px;top:{n["y"]}px;width:{n["w"]}px;height:{n["h"]}px;'
-            if n['type']=='text':
+            if n['type']=='chart':
+                width,height=n['w'],n['h'];left,top=68,30;pw,ph=width-100,height-94;maximum=n['axis_max'];parts=[]
+                size=n['fontSize']*4/3
+                for i in range(round(maximum/n['axis_step'])+1):
+                    value=i*n['axis_step'];y=top+ph*(1-value/maximum)
+                    parts.append(f'<line x1="{left}" y1="{y}" x2="{left+pw}" y2="{y}" stroke="{n["border"]}"/><text x="{left-10}" y="{y+5}" text-anchor="end" font-size="{size}" fill="{n["color"]}">{value:.3g}</text>')
+                points=[]
+                for i,(label,value) in enumerate(zip(n['labels'],n['values'])):
+                    x=left+(i+.5)*pw/len(n['labels']);y=top+ph-value/maximum*ph;points.append((x,y))
+                    if n['kind']=='bar':parts.append(f'<rect x="{x-pw/len(n["labels"])*.275}" y="{y}" width="{pw/len(n["labels"])*.55}" height="{top+ph-y}" fill="{n["fill"]}"/>')
+                    else:parts.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{n["fill"]}"/>')
+                    parts.append(f'<text x="{x}" y="{y-10}" text-anchor="middle" font-size="{size}" fill="{n["color"]}">{esc(value)}</text><text x="{x}" y="{height-20}" text-anchor="middle" font-size="{size}" fill="{n["color"]}">{esc(label)}</text>')
+                if n['kind']=='line':parts.insert(0,'<polyline points="'+' '.join(f'{x},{y}' for x,y in points)+f'" fill="none" stroke="{n["fill"]}" stroke-width="3"/>')
+                nodes.append(f'<svg class="scene-shape" data-chart="{name}" viewBox="0 0 {width} {height}" style="{esc(style)}">'+''.join(parts)+'</svg>')
+            elif n['type']=='text':
                 style+=f'font-family:"{esc(n["fontFace"])}",Arial,sans-serif;font-size:{n["fontSize"]}pt;color:{n["color"]};font-weight:{700 if n["bold"] else 400};text-align:{n["align"]};'
                 nodes.append(f'<div class="scene-text" data-node="{name}" style="{esc(style)}">{esc(n["value"])}</div>')
             elif n['type']=='shape':
+                if n['shape']=='trapezoid':
+                    w,h=n['w'],n['h']
+                    inset=n['trapezoid_inset_px']
+                    nodes.append(f'<svg class="scene-shape" data-node="{name}" viewBox="0 0 {w} {h}" style="{esc(style)}"><polygon points="0,0 {w},0 {w-inset},{h} {inset},{h}" fill="{n["fill"]}" stroke="{n["stroke"]}"/></svg>')
+                    continue
                 radius='50%' if n['shape']=='ellipse' else str(n['radius_px'])+'px' if n['shape']=='roundRect' else '0'
                 style+=f'background:{n["fill"]};border:1px solid {n["stroke"]};border-radius:{radius};'
                 nodes.append(f'<div class="scene-shape" data-node="{name}" style="{style}"></div>')

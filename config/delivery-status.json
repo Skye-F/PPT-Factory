@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "project": "PPT-Factory",
   "target_release": "PPT-Factory Expert 1.0.0-rc.1",
   "target_release_status": "planned_not_delivered",
@@ -87,8 +87,8 @@
       "name": "内容驱动模块化视觉系统",
       "entry": "scripts/modular_ui/showcase.py",
       "status": "in_progress",
-      "evidence": "docs/implementation/20261215_0825_PPT-Factory_R02M2首批六类交接.md",
-      "limits": "M1基础已验；M2首批6/24类两变体通过本批HTML/原生PPTX/PowerPoint；其余18类及M3—M5待完成"
+      "evidence": "docs/implementation/20261215_0850_PPT-Factory_R02M2数据六类交接.md",
+      "limits": "M1基础已验；M2关系/数据12/24类两变体通过本批HTML/原生PPTX/PowerPoint；其余12类及M3—M5待完成"
     },
     {
       "id": "workbuddy",
@@ -158,7 +158,7 @@
     "scope": "private expert discovery and read-only tool invocation; not complete S12 or clean receiver acceptance"
   },
   "modular_ui_progress": {
-    "batch_verified_classes": 6,
+    "batch_verified_classes": 12,
     "target_classes": 24,
     "full_release_verified": false
   }

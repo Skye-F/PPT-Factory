@@ -438,7 +438,630 @@
       ],
       "batch": "relations",
       "verification": "relations 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "data-chart",
+      "version": "1.0.0",
+      "batch": "data",
+      "name": "数据统计图表",
+      "when": "比较同单位数值或按输入顺序观察变化。",
+      "variants": [
+        "bar",
+        "line"
+      ],
+      "parameter_rules": "2—6等长标签和有限非负值；0起点；标签/数值过密拒绝拆页。 正值至少1e-9，更小值先明确换单位。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8,
+              "pattern": "\\S"
+            },
+            "minItems": 2,
+            "maxItems": 6
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "const": 0
+                },
+                {
+                  "type": "number",
+                  "minimum": 1e-09,
+                  "maximum": 1000000000.0
+                }
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 6
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "labels",
+          "values",
+          "unit",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "labels": [
+          "A组",
+          "B组",
+          "C组",
+          "D组"
+        ],
+        "values": [
+          24,
+          40,
+          32,
+          52
+        ],
+        "unit": "条（合成）",
+        "source": "公开合成示例，非企业业绩"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "native_chart",
+        "embedded_workbook",
+        "native_text"
+      ],
+      "limits": [
+        "图表内部排布允许两引擎差异，数值/单位/来源必须一致",
+        "输入过密时拒绝并提示拆页，不静默裁切"
+      ],
+      "verification": "data 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "kpi-dashboard",
+      "version": "1.0.0",
+      "batch": "data",
+      "name": "KPI指标仪表盘",
+      "when": "需要同时看指标数值、单位与已给目标。",
+      "variants": [
+        "tiles",
+        "band"
+      ],
+      "parameter_rules": "2—4指标，值非负、目标>0；目标条100%封顶但数字不省略，不能自动判定绩效。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10,
+                  "pattern": "\\S"
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "target": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10000
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "label",
+                "value",
+                "target",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "metrics",
+          "unit",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "metrics": [
+          {
+            "label": "已整理",
+            "value": 72,
+            "target": 100,
+            "unit": "份"
+          },
+          {
+            "label": "已复核",
+            "value": 48,
+            "target": 60,
+            "unit": "份"
+          },
+          {
+            "label": "已交付",
+            "value": 30,
+            "target": 40,
+            "unit": "份"
+          }
+        ],
+        "unit": "按各指标标注",
+        "source": "公开合成示例，非实际目标"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "native_text",
+        "native_shape"
+      ],
+      "limits": [
+        "图表内部排布允许两引擎差异，数值/单位/来源必须一致",
+        "输入过密时拒绝并提示拆页，不静默裁切"
+      ],
+      "verification": "data 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "matrix-quadrants",
+      "version": "1.0.0",
+      "batch": "data",
+      "name": "矩阵及四象限图",
+      "when": "两个已定义维度的定位或分类。",
+      "variants": [
+        "quadrants",
+        "grouped"
+      ],
+      "parameter_rules": "坐标0—1，以0.5分组；密集标签拒绝，换grouped或拆页，不移动真实数据点。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "x_label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "pattern": "\\S"
+          },
+          "y_label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "pattern": "\\S"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8,
+                  "pattern": "\\S"
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "label",
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 6
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "x_label",
+          "y_label",
+          "points",
+          "unit",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "x_label": "投入",
+        "y_label": "影响",
+        "points": [
+          {
+            "label": "方向A",
+            "x": 0.2,
+            "y": 0.78
+          },
+          {
+            "label": "方向B",
+            "x": 0.8,
+            "y": 0.75
+          },
+          {
+            "label": "方向C",
+            "x": 0.25,
+            "y": 0.2
+          },
+          {
+            "label": "方向D",
+            "x": 0.78,
+            "y": 0.22
+          }
+        ],
+        "unit": "归一化分值",
+        "source": "公开合成坐标，无业务优劣结论"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "native_text",
+        "native_shape",
+        "native_line"
+      ],
+      "limits": [
+        "图表内部排布允许两引擎差异，数值/单位/来源必须一致",
+        "输入过密时拒绝并提示拆页，不静默裁切"
+      ],
+      "verification": "data 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "funnel",
+      "version": "1.0.0",
+      "batch": "data",
+      "name": "漏斗图",
+      "when": "逐级筛选且数值非递增的阶段。",
+      "variants": [
+        "trapezoids",
+        "bars"
+      ],
+      "parameter_rules": "2—5等长阶段，值有限非负且非递增；上底宽度按原值比例，不为小值强制扩大。 正值至少1e-9，更小值先明确换单位。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8,
+              "pattern": "\\S"
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "const": 0
+                },
+                {
+                  "type": "number",
+                  "minimum": 1e-09,
+                  "maximum": 1000000000.0
+                }
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "labels",
+          "values",
+          "unit",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "labels": [
+          "进入",
+          "筛选",
+          "确认",
+          "完成"
+        ],
+        "values": [
+          120,
+          90,
+          60,
+          30
+        ],
+        "unit": "项（合成）",
+        "source": "公开合成流程，非转化业绩"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "native_text",
+        "native_shape"
+      ],
+      "limits": [
+        "图表内部排布允许两引擎差异，数值/单位/来源必须一致",
+        "输入过密时拒绝并提示拆页，不静默裁切"
+      ],
+      "verification": "data 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "heatmap",
+      "version": "1.0.0",
+      "batch": "data",
+      "name": "热力图",
+      "when": "同尺度行列数值比较。",
+      "variants": [
+        "grid",
+        "row-bands"
+      ],
+      "parameter_rules": "2—5行×2—5列，矩形且标签等长，值0—100；按主题派生填充并选高对比文字。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8,
+              "pattern": "\\S"
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8,
+              "pattern": "\\S"
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "minItems": 2,
+              "maxItems": 5
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "rows",
+          "columns",
+          "values",
+          "unit",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "rows": [
+          "维度A",
+          "维度B",
+          "维度C"
+        ],
+        "columns": [
+          "组1",
+          "组2",
+          "组3",
+          "组4"
+        ],
+        "values": [
+          [
+            20,
+            45,
+            70,
+            85
+          ],
+          [
+            35,
+            60,
+            55,
+            90
+          ],
+          [
+            75,
+            40,
+            65,
+            30
+          ]
+        ],
+        "unit": "分（0—100）",
+        "source": "公开合成矩阵，颜色不判定好坏"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "native_text",
+        "native_shape"
+      ],
+      "limits": [
+        "图表内部排布允许两引擎差异，数值/单位/来源必须一致",
+        "输入过密时拒绝并提示拆页，不静默裁切"
+      ],
+      "verification": "data 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "ranking-score",
+      "version": "1.0.0",
+      "batch": "data",
+      "name": "排名及评分对比图",
+      "when": "有相同尺度评分的可追溯排序。",
+      "variants": [
+        "bars",
+        "dots"
+      ],
+      "parameter_rules": "2—6项，0—100；按原值降序稳定展示，序号仅为位置；不虚构来源或改善幅度。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 9,
+                  "pattern": "\\S"
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 6
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "items",
+          "unit",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "items": [
+          {
+            "label": "方案A",
+            "value": 86
+          },
+          {
+            "label": "方案B",
+            "value": 71
+          },
+          {
+            "label": "方案C",
+            "value": 54
+          },
+          {
+            "label": "方案D",
+            "value": 42
+          }
+        ],
+        "unit": "分",
+        "source": "公开合成评分，非实际推荐"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "native_text",
+        "native_shape",
+        "native_line"
+      ],
+      "limits": [
+        "图表内部排布允许两引擎差异，数值/单位/来源必须一致",
+        "输入过密时拒绝并提示拆页，不静默裁切"
+      ],
+      "verification": "data 12-page native/browser/PowerPoint; full M5 integration pending"
     }
   ],
-  "batch_verified_count": 6
+  "batch_verified_count": 12,
+  "remaining_unimplemented_count": 12
 }
