@@ -16,6 +16,7 @@ from palette import resolve
 from relations import build
 from analytics import build as build_data
 from planning import build as build_time
+from media import build as build_media
 from html_scene import render
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -36,7 +37,7 @@ def component(identity,data,variant,colors):
     if variant not in spec['variants']:raise ValueError('Unknown component variant')
     for error in Draft202012Validator(spec['schema']).iter_errors(data):
         raise ValueError('Parameter '+'.'.join(map(str,error.absolute_path))+': violates '+str(error.validator))
-    builder=build_data if spec.get('batch')=='data' else build_time if spec.get('batch')=='time' else build
+    builder=build_data if spec.get('batch')=='data' else build_time if spec.get('batch')=='time' else build_media if spec.get('batch')=='media' else build
     return builder(identity,data,variant,colors,spec['name'])
 
 
@@ -52,10 +53,36 @@ def inspect_pptx(path,scene):
             for node in page['elements']:
                 if node['type']=='text' and node['value'] not in '\n'.join(text):raise ValueError('PPTX omitted text')
             picture_count=len(tree.findall('.//p:pic',ns))
-            if picture_count:raise ValueError('Relation components must not be rasterized')
+            expected_media=[n for n in page['elements'] if n['type'] in ('picture','video')]
+            if picture_count!=len(expected_media):raise ValueError('Picture/media object count changed; no whole-page rasterization allowed')
+            for actual,expected in zip(tree.findall('.//p:pic',ns),expected_media):
+                import posixpath
+                rels=ET.fromstring(archive.read(f'ppt/slides/_rels/slide{index}.xml.rels'))
+                relation={r.attrib['Id']:r.attrib for r in rels}
+                blip=actual.find('.//a:blip',ns);rid=blip.attrib['{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed']
+                target=posixpath.normpath(posixpath.join('ppt/slides',relation[rid]['Target']))
+                expected_asset=expected['poster'] if expected['type']=='video' else expected['asset']
+                if hashlib.sha256(archive.read(target)).hexdigest()!=expected_asset['sha256']:raise ValueError('Embedded image/poster bytes changed')
+                crop=actual.find('.//a:srcRect',ns)
+                if expected.get('crop'):
+                    x,y,w,h=expected['crop'];wanted=[round(v*100000) for v in (x,y,1-x-w,1-y-h)]
+                    if crop is None or any(abs(int(crop.attrib.get(k,0))-v)>1 for k,v in zip(('l','t','r','b'),wanted)):raise ValueError('Native zoom crop differs from confirmed focus')
+                elif crop is not None and any(int(v)!=0 for v in crop.attrib.values()):raise ValueError('Original image was cropped')
+                if expected['type']=='video':
+                    video=actual.find('.//a:videoFile',ns)
+                    if video is None:raise ValueError('Video not embedded')
+                    vrid=video.attrib['{http://schemas.openxmlformats.org/officeDocument/2006/relationships}link'];r=relation[vrid]
+                    if r.get('TargetMode')=='External':raise ValueError('Unexpected external video')
+                    target=posixpath.normpath(posixpath.join('ppt/slides',r['Target']))
+                    if hashlib.sha256(archive.read(target)).hexdigest()!=expected['asset']['sha256']:raise ValueError('Embedded video bytes changed')
             native_shapes=len(tree.findall('.//p:sp',ns))+len(tree.findall('.//p:cxnSp',ns))
             expected_charts=[n for n in page['elements'] if n['type']=='chart'];actual_charts=tree.findall('.//c:chart',ns)
-            if native_shapes+len(actual_charts)!=len(page['elements']) or len(actual_charts)!=len(expected_charts):raise ValueError('Native object count changed')
+            tables=tree.findall('.//a:tbl',ns);expected_tables=[n for n in page['elements'] if n['type']=='table']
+            if len(tables)!=len(expected_tables):raise ValueError('Editable table count changed')
+            for table,expected in zip(tables,expected_tables):
+                rows=[['\n'.join(t.text or '' for t in cell.findall('.//a:t',ns)) for cell in row.findall('a:tc',ns)] for row in table.findall('a:tr',ns)]
+                if rows!=[expected['headers'],*expected['rows']]:raise ValueError('Editable table cell text changed')
+            if native_shapes+len(actual_charts)+picture_count+len(tables)!=len(page['elements']) or len(actual_charts)!=len(expected_charts):raise ValueError('Native object count changed')
             if actual_charts:
                 import posixpath
                 rels=ET.fromstring(archive.read(f'ppt/slides/_rels/slide{index}.xml.rels'))
@@ -82,7 +109,7 @@ def inspect_pptx(path,scene):
                         rows=list(workbook.active.values)[1:]
                         if [r[0] for r in rows]!=expected['labels'] or [r[1] for r in rows]!=expected['values']:raise ValueError('Embedded chart workbook differs from scene')
                     finally:workbook.close()
-            pages.append({'id':page['id'],'native_objects':native_shapes+len(actual_charts),'native_charts':len(actual_charts),'text_boxes':sum(n['type']=='text' for n in page['elements']),'pictures':picture_count,'semantic_edges':len(page['edges'])})
+            pages.append({'id':page['id'],'native_objects':native_shapes+len(actual_charts)+len(tables),'native_charts':len(actual_charts),'native_tables':len(tables),'text_boxes':sum(n['type']=='text' for n in page['elements']),'pictures':picture_count,'videos':sum(n['type']=='video' for n in expected_media),'semantic_edges':len(page['edges'])})
     return pages
 
 
@@ -98,7 +125,10 @@ def showcase(output,deck_palette=None,batch='all'):
     started=time.monotonic();target=output_root(output);stage='validate_components'
     theme=json.loads((CONFIG/'theme.json').read_text(encoding='utf-8'));palette=resolve(theme['colors'],deck=deck_palette)
     specs=registry(batch)
-    pages=[component(c['id'],c['example'],v,palette['css_variables']) for c in specs for v in c['variants']]
+    pages=[]
+    for c in specs:
+        for variant in c['variants']:
+            result=component(c['id'],c['example'],variant,palette['css_variables']);pages.extend(result if isinstance(result,list) else [result])
     scene={'version':1,'title':'Modular UI 可编辑组件 / '+batch,'width':1280,'height':720,'palette':palette,'slides':pages,'purpose':'internal_showcase_not_formal_approved_delivery'}
     target.mkdir(parents=True,exist_ok=False)
     try:

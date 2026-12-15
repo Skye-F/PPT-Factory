@@ -14,8 +14,8 @@ def plain(value, maximum=80):
 
 
 class Page:
-    def __init__(self, component, variant, title, colors, font='Microsoft YaHei'):
-        self.data={'id':component+'--'+variant,'component':component,'variant':variant,
+    def __init__(self, component, variant, title, colors, font='Microsoft YaHei',part=None):
+        self.data={'id':component+'--'+variant+('--'+str(part) if part else ''),'component':component,'variant':variant,
                    'background':colors['paper'],'elements':[],'edges':[],
                    'notes':'公开结构示例，不代表企业数据或实际业务成果。',
                    'sources':['PPT-Factory原创公开组件示例'], 'limits':[]}

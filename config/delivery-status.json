@@ -87,8 +87,8 @@
       "name": "内容驱动模块化视觉系统",
       "entry": "scripts/modular_ui/showcase.py",
       "status": "in_progress",
-      "evidence": "docs/implementation/20261215_0927_PPT-Factory_R02M2时间战略交接.md",
-      "limits": "M1基础已验；M2关系/数据/时间战略16/24类两变体通过本批验证；余8类及M3—M5待完成"
+      "evidence": "docs/implementation/20261215_1255_PPT-Factory_R02M2媒体与整库交接.md",
+      "limits": "M1/M2本地已验24类48变体49页；原生图表/表格与媒体、实际PowerPoint渲染/Player API分别验；M3布局/HTML衔接、M4引导Skill、M5培训应用待完成"
     },
     {
       "id": "workbuddy",
@@ -158,7 +158,7 @@
     "scope": "private expert discovery and read-only tool invocation; not complete S12 or clean receiver acceptance"
   },
   "modular_ui_progress": {
-    "batch_verified_classes": 16,
+    "batch_verified_classes": 24,
     "target_classes": 24,
     "full_release_verified": false
   }

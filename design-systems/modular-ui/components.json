@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "batch": "relations",
+  "batch": "all",
   "target_count": 24,
   "implemented_count_pending_acceptance": 0,
   "components": [
@@ -1440,8 +1440,655 @@
         "顺序与层级不等同量化面积或真实业务成果"
       ],
       "verification": "time 8-page browser/native/PowerPoint, full M5 integration pending"
+    },
+    {
+      "id": "interface-annotation",
+      "version": "1.0.0",
+      "name": "软件界面标注",
+      "when": "真实界面截图需讲解操作位置。",
+      "variants": [
+        "pins",
+        "sidecar"
+      ],
+      "parameter_rules": "归一化point位于已确认bounds=[x,y,w,h]内；原图不裁切；框外同号关联，不用长引线穿过截图文字。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 14
+                },
+                "point": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "bounds": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              },
+              "required": [
+                "label",
+                "point",
+                "bounds"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          }
+        },
+        "required": [
+          "image",
+          "annotations",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "image": "examples/modular-ui/assets/interface.png",
+        "annotations": [
+          {
+            "label": "切换查看尺寸",
+            "point": [
+              0.2,
+              0.105
+            ],
+            "bounds": [
+              0.143,
+              0.091,
+              0.114,
+              0.028
+            ]
+          }
+        ],
+        "source": "PPT-Factory原创公开示例；非业务成果"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "shape",
+        "line",
+        "picture"
+      ],
+      "limits": [
+        "源图片/视频为媒体对象；标题、标注、文本及表格可编辑",
+        "布局密度越界拒绝；素材缺失明确占位，不编造业务结果"
+      ],
+      "batch": "media",
+      "verification": "17-page batch plus49-page integrated native/browser/PowerPoint; native Player API passed; full M5 training pipeline pending"
+    },
+    {
+      "id": "zoom-detail",
+      "version": "1.0.0",
+      "name": "局部放大图",
+      "when": "截图文字小，需要完整上下文和明确局部。",
+      "variants": [
+        "inset",
+        "split"
+      ],
+      "parameter_rules": "focus=[x,y,w,h]为原图归一化矩形；只对独立放大副本裁切。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          }
+        },
+        "required": [
+          "image",
+          "focus",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "image": "examples/modular-ui/assets/interface.png",
+        "focus": [
+          0.14,
+          0.085,
+          0.13,
+          0.045
+        ],
+        "source": "PPT-Factory原创公开示例；非业务成果"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "shape",
+        "line",
+        "picture"
+      ],
+      "limits": [
+        "源图片/视频为媒体对象；标题、标注、文本及表格可编辑",
+        "布局密度越界拒绝；素材缺失明确占位，不编造业务结果"
+      ],
+      "batch": "media",
+      "verification": "17-page batch plus49-page integrated native/browser/PowerPoint; native Player API passed; full M5 training pipeline pending"
+    },
+    {
+      "id": "before-after",
+      "version": "1.0.0",
+      "name": "前后成果对比",
+      "when": "两份真实素材比较，空间不足拆页。",
+      "variants": [
+        "side-by-side",
+        "separate"
+      ],
+      "parameter_rules": "两个素材独立追溯；separate生成两页；不默认声称后者效果更好。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "after": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "before_label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12
+          },
+          "after_label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          }
+        },
+        "required": [
+          "before",
+          "after",
+          "before_label",
+          "after_label",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "before": "examples/modular-ui/assets/before.png",
+        "after": "examples/modular-ui/assets/after.png",
+        "before_label": "横向时间轴",
+        "after_label": "纵向时间轴",
+        "source": "PPT-Factory原创公开示例；非业务成果"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "picture"
+      ],
+      "limits": [
+        "源图片/视频为媒体对象；标题、标注、文本及表格可编辑",
+        "布局密度越界拒绝；素材缺失明确占位，不编造业务结果"
+      ],
+      "batch": "media",
+      "verification": "17-page batch plus49-page integrated native/browser/PowerPoint; native Player API passed; full M5 training pipeline pending"
+    },
+    {
+      "id": "full-result",
+      "version": "1.0.0",
+      "name": "全幅成果展示",
+      "when": "海报、截图或整页作品优先展示。",
+      "variants": [
+        "contain",
+        "caption"
+      ],
+      "parameter_rules": "原图完整展示；宽高比不足目标比例时披露，不拉伸。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "caption": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          }
+        },
+        "required": [
+          "image",
+          "caption",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "image": "examples/modular-ui/assets/before.png",
+        "caption": "原生时间轴渲染",
+        "source": "PPT-Factory原创公开示例；非业务成果"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "picture"
+      ],
+      "limits": [
+        "源图片/视频为媒体对象；标题、标注、文本及表格可编辑",
+        "布局密度越界拒绝；素材缺失明确占位，不编造业务结果"
+      ],
+      "batch": "media",
+      "verification": "17-page batch plus49-page integrated native/browser/PowerPoint; native Player API passed; full M5 training pipeline pending"
+    },
+    {
+      "id": "prompt-panel",
+      "version": "1.0.0",
+      "name": "提示词展示区",
+      "when": "展示可复用任务指令，不执行指令。",
+      "variants": [
+        "blocks",
+        "annotated"
+      ],
+      "parameter_rules": "2—4段；密集文本拒绝并建议拆页；不自动执行提示词。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                }
+              },
+              "required": [
+                "label",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          }
+        },
+        "required": [
+          "sections",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "sections": [
+          {
+            "label": "目标",
+            "text": "整理公开资料，形成三点结论。"
+          },
+          {
+            "label": "证据",
+            "text": "每点标注资料来源和未知项。"
+          },
+          {
+            "label": "输出",
+            "text": "先给结构，再确认视觉方向。"
+          }
+        ],
+        "source": "PPT-Factory原创公开示例；非业务成果"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "shape"
+      ],
+      "limits": [
+        "源图片/视频为媒体对象；标题、标注、文本及表格可编辑",
+        "布局密度越界拒绝；素材缺失明确占位，不编造业务结果"
+      ],
+      "batch": "media",
+      "verification": "17-page batch plus49-page integrated native/browser/PowerPoint; native Player API passed; full M5 training pipeline pending"
+    },
+    {
+      "id": "ai-conversation",
+      "version": "1.0.0",
+      "name": "AI对话展示组件",
+      "when": "呈现已确认的问答顺序和推理线索。",
+      "variants": [
+        "bubbles",
+        "columns"
+      ],
+      "parameter_rules": "用户开始并交替；保持顺序；示例对话须明确标注。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 70
+                }
+              },
+              "required": [
+                "role",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          }
+        },
+        "required": [
+          "messages",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "messages": [
+          {
+            "role": "user",
+            "text": "请先检查资料还缺什么。"
+          },
+          {
+            "role": "assistant",
+            "text": "请补充听众、时间和可公开的证据。"
+          },
+          {
+            "role": "user",
+            "text": "先使用公开示例演示结构。"
+          },
+          {
+            "role": "assistant",
+            "text": "以下展示对话结构，不代表真实业务结果。"
+          }
+        ],
+        "source": "PPT-Factory原创公开示例；非业务成果"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "shape"
+      ],
+      "limits": [
+        "源图片/视频为媒体对象；标题、标注、文本及表格可编辑",
+        "布局密度越界拒绝；素材缺失明确占位，不编造业务结果"
+      ],
+      "batch": "media",
+      "verification": "17-page batch plus49-page integrated native/browser/PowerPoint; native Player API passed; full M5 training pipeline pending"
+    },
+    {
+      "id": "video",
+      "version": "1.0.0",
+      "name": "视频展示组件",
+      "when": "本地短视频和真实封面。",
+      "variants": [
+        "poster",
+        "caption"
+      ],
+      "parameter_rules": "MP4≤20MB/60秒；封面比例一致；HTML播放和PowerPoint播放分别验收。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "poster": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "caption": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          }
+        },
+        "required": [
+          "video",
+          "poster",
+          "caption",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "video": "examples/modular-ui/assets/component-preview.mp4",
+        "poster": "examples/modular-ui/assets/before.png",
+        "caption": "本系统两页原生组件导出的2秒演示视频",
+        "source": "PPT-Factory原创公开示例；非业务成果"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "video"
+      ],
+      "limits": [
+        "源图片/视频为媒体对象；标题、标注、文本及表格可编辑",
+        "布局密度越界拒绝；素材缺失明确占位，不编造业务结果"
+      ],
+      "batch": "media",
+      "verification": "17-page batch plus49-page integrated native/browser/PowerPoint; native Player API passed; full M5 training pipeline pending"
+    },
+    {
+      "id": "comparison-table",
+      "version": "1.0.0",
+      "name": "结构化对比表",
+      "when": "多对象按共同维度比较。",
+      "variants": [
+        "plain",
+        "highlight"
+      ],
+      "parameter_rules": "2—4列/1—5行；严格矩形；列宽和为1，内容不截断。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 18
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "minItems": 2,
+              "maxItems": 4
+            },
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "widths": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.15,
+              "maximum": 0.85
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "highlight_row": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          }
+        },
+        "required": [
+          "headers",
+          "rows",
+          "widths",
+          "highlight_row",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "headers": [
+          "维度",
+          "并排展示",
+          "独立演示页"
+        ],
+        "rows": [
+          [
+            "上下文",
+            "一页对照",
+            "一页聚焦"
+          ],
+          [
+            "图片比例",
+            "空间受限时披露",
+            "大图优先"
+          ],
+          [
+            "编辑方式",
+            "原图独立可替换",
+            "原图独立可替换"
+          ]
+        ],
+        "widths": [
+          0.25,
+          0.375,
+          0.375
+        ],
+        "highlight_row": 1,
+        "source": "PPT-Factory原创公开示例；非业务成果"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "table",
+        "text"
+      ],
+      "limits": [
+        "源图片/视频为媒体对象；标题、标注、文本及表格可编辑",
+        "布局密度越界拒绝；素材缺失明确占位，不编造业务结果"
+      ],
+      "batch": "media",
+      "verification": "17-page batch plus49-page integrated native/browser/PowerPoint; native Player API passed; full M5 training pipeline pending"
     }
   ],
-  "batch_verified_count": 16,
-  "remaining_unimplemented_count": 8
+  "batch_verified_count": 24,
+  "remaining_unimplemented_count": 0
 }

@@ -24,6 +24,15 @@ const [library,input,output]=process.argv.slice(2);
      chartArea:{fill:{color:n.background.slice(1)}},plotArea:{fill:{color:n.background.slice(1)}}
     });
    }
+   else if(n.type==='picture'){
+    const crop=n.crop;
+    slide.addImage({...box,data:n.asset.data,...(crop?{w:box.w/crop[2],h:box.h/crop[3],sizing:{type:'crop',x:box.w/crop[2]*crop[0],y:box.h/crop[3]*crop[1],w:box.w,h:box.h}}:{})});
+   }
+   else if(n.type==='video')slide.addMedia({...box,type:'video',extn:'mp4',data:n.asset.data,cover:n.poster.data});
+   else if(n.type==='table'){
+    const rows=[n.headers,...n.rows].map((row,r)=>row.map(text=>({text,options:{bold:r===0,color:n.color.slice(1),fill:{color:(r===0?n.header_fill:r-1===n.highlight_row?n.highlight_fill:n.fill).slice(1)},margin:[10/96*72,12/96*72,10/96*72,12/96*72]}})));
+    slide.addTable(rows,{...box,colW:n.widths.map(f=>f*box.w),rowH:n.row_height/96,fontFace:n.fontFace,fontSize:n.fontSize,color:n.color.slice(1),border:{type:'solid',pt:.75,color:n.border.slice(1)},valign:'top',autoPage:false,margin:0});
+   }
    else if(n.type==='shape'){
     if(!['rect','roundRect','ellipse','trapezoid','triangle'].includes(n.shape))throw new Error('Unsupported shape');
     slide.addShape(deck.ShapeType[n.shape],{...box,...(n.shape==='roundRect'?{rectRadius:n.radius_px/96}:{}),...(n.shape==='trapezoid'?{flipV:true}:{}),fill:{color:n.fill.slice(1)},line:{color:n.stroke.slice(1),width:.75}});

@@ -17,10 +17,15 @@ function stage(name,detail={}){fs.appendFileSync(out+'/stages.jsonl',JSON.string
    assert.equal(await page.locator('.canvas').count(),scene.slides.length);
    const wrongFonts=await page.evaluate(expected=>[...document.querySelectorAll('.scene-text')].filter(e=>Math.abs(parseFloat(getComputedStyle(e).fontSize)-expected[e.dataset.node])>.1).map(e=>e.dataset.node),textSizes);
    assert.deepEqual(wrongFonts,[],'HTML point size must match the shared native scene');
-   const over=await page.evaluate(()=>[...document.querySelectorAll('.scene-text')].filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1).map(e=>({id:e.dataset.node,text:e.textContent,h:e.clientHeight,scroll:e.scrollHeight})));
+   const over=await page.evaluate(()=>[...document.querySelectorAll('.scene-text,[data-cell]')].filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1).map(e=>({id:e.dataset.node||e.dataset.cell,text:e.textContent,h:e.clientHeight,scroll:e.scrollHeight})));
    assert.deepEqual(over,[],'Text must fit without clipping');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(name==='desktop'){
+    for(const image of await page.locator('.scene-picture img').all())assert.ok(await image.evaluate(e=>e.complete&&e.naturalWidth>0),'Real embedded image must decode');
+    for(const video of await page.locator('.scene-video').all()){
+     const played=await video.evaluate(async v=>{v.muted=true;await v.play();const start=v.currentTime;await new Promise(r=>setTimeout(r,350));v.pause();return {advanced:v.currentTime>start,width:v.videoWidth,height:v.videoHeight,error:v.error?.code||null}});
+     assert.ok(played.advanced&&played.width&&played.height&&!played.error,'Actual HTML video must advance');stage('html_video_playback',played);
+    }
     for(let i=0;i<scene.slides.length;i++){stage('screenshot',{page:i+1});await page.locator('.frame').nth(i).screenshot({path:out+'/page-'+String(i+1).padStart(2,'0')+'.png',timeout:8000})}
    }else await page.locator('.frame').nth(Math.min(4,scene.slides.length-1)).screenshot({path:out+'/'+name+'.png'});
    await page.selectOption('#view','natural');

@@ -1,7 +1,7 @@
 {
   "target_classes": 24,
-  "completed_classes": 16,
-  "stage": "M2_three_batches_verified_full_M5_pending",
+  "completed_classes": 24,
+  "stage": "M2_library_verified_full_M3_M4_M5_pending",
   "components": [
     {
       "id": "concept-card",
@@ -102,50 +102,50 @@
     {
       "id": "interface-annotation",
       "name": "软件界面标注",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_media_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
     },
     {
       "id": "zoom-detail",
       "name": "局部放大图",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_media_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
     },
     {
       "id": "before-after",
       "name": "前后成果对比",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_media_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
     },
     {
       "id": "full-result",
       "name": "全幅成果展示",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_media_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
     },
     {
       "id": "prompt-panel",
       "name": "提示词展示区",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_media_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
     },
     {
       "id": "ai-conversation",
       "name": "AI对话展示组件",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_media_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
     },
     {
       "id": "video",
       "name": "视频展示组件",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_media_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
     },
     {
       "id": "comparison-table",
       "name": "结构化对比表",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_media_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
     }
   ]
 }
