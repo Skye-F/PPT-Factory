@@ -9,7 +9,7 @@ ANSWER_KEYS = set(CONFIG["questions"]) - {"audience"}
 
 
 def guide(state, payload):
-    if not isinstance(payload, dict) or set(payload) - {"intent", "answers", "choices", "requested_features", "skip_questions"}:
+    if not isinstance(payload, dict) or set(payload) - {"intent", "answers", "choices", "requested_features", "skip_questions", "modular"}:
         raise ValueError("Unsupported guidance request")
     previous = next((event["guidance"] for event in reversed(state["history"]) if event["event"] == "guidance"), {})
     intent = payload.get("intent", previous.get("intent", "theme"))
@@ -42,17 +42,28 @@ def guide(state, payload):
     question_ids = []
     if not skipped and state["stage"] in ("intake", "content"):
         question_ids = [key for key in CONFIG["intents"][intent]["questions"]
-                        if not (state["audience"].strip() if key == "audience" else answers.get(key)) and key not in asked][:3]
+                        if not (state["audience"].strip() if key == "audience" else answers.get(key)) and key not in asked][:1]
     options = [{"id": key, **{field: item[field] for field in ("title", "next_action", "availability")}}
                for key, item in CONFIG["features"].items()
                if key in requested or (intent in item["intents"] and state["stage"] in item["stages"] and key not in decisions)]
     for option in options:
         decisions.setdefault(option["id"], "offered")
     asked.extend(question_ids)
-    return {"intent": intent, "route": CONFIG["intents"][intent]["route"], "answers": answers,
+    result = {"intent": intent, "route": CONFIG["intents"][intent]["route"], "answers": answers,
             "decisions": decisions, "asked": asked, "questions_skipped": skipped,
             "questions": [{"id": key, "text": CONFIG["questions"][key]} for key in question_ids],
             "options": options, "requested_features": requested,
             "missing_answers": [key for key in CONFIG["intents"][intent]["questions"]
                                 if not (state["audience"].strip() if key == "audience" else answers.get(key))],
             "confirmation_policy": "Feature choices never confirm content, design or preview"}
+
+    if "modular" in payload or decisions.get("modular_ui")=="accepted" or "modular_ui" in requested:
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from modular_ui.advice import advise
+        modular_payload=dict(payload.get("modular",{}))
+        if choices.get("modular_ui")=="accepted" or "modular_ui" in requested:modular_payload["requested"]=True
+        if skipped:modular_payload["skip_questions"]=True
+        advice=advise(state,modular_payload,previous.get("modular"),previous.get("asked",[]),question_budget=0 if question_ids or skipped else 1,decisions_override=decisions)
+        result["modular"]=advice;result["questions"]+=advice["questions"]
+    return result

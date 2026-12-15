@@ -60,11 +60,12 @@ def build(kind,data,variant,colors,title):
                 badge_x=labelx+13;badge_y=labely+13
                 if node:
                     ax=node['x']+bounds[0]*node['w'];ay=node['y']+bounds[1]*node['h'];aw=bounds[2]*node['w'];ah=bounds[3]*node['h']
-                    if ax+aw+30>node['x']+node['w']:raise ValueError('Control needs space for an external region label; choose a different annotation page')
+                    if ax+aw+34>node['x']+node['w']:raise ValueError('Control needs space for an external region label; choose a different annotation page')
                     for a,b,c,d in [(ax,ay,ax+aw,ay),(ax+aw,ay,ax+aw,ay+ah),(ax+aw,ay+ah,ax,ay+ah),(ax,ay+ah,ax,ay)]:p.line(a,b,c,d,color=colors['knowledge-stroke'])
-                    # Match numbered external labels with a transparent region number; no long line crosses bitmap text.
+                    # A controlled badge stays readable on arbitrary screenshot backgrounds, outside the target.
                     p.line(ax+aw,ay+ah/2,ax+aw+6,ay+ah/2,color=colors['knowledge-stroke'])
-                    p.text(str(i+1),ax+aw+8,ay+ah/2-11,18,24,11,bold=True)
+                    p.shape(ax+aw+6,ay+ah/2-13,26,26,fill=colors['paper'],stroke=colors['knowledge-stroke'])
+                    p.text(str(i+1),ax+aw+10,ay+ah/2-11,18,24,11,bold=True)
                 # Numbered opaque labels live in the gutter, never on top of the control text.
                 p.shape(badge_x-13,badge_y-13,26,26,fill=colors['paper'],shape='ellipse',stroke=colors['knowledge-stroke'])
                 p.text(str(i+1),badge_x-9,badge_y-10,18,22,11,bold=True,align='center')

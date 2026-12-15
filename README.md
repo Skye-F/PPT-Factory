@@ -19,4 +19,4 @@
 
 先从项目对话描述新建、旧稿更新、英韩版或内容讨论目标；当前能力与限制见[交付状态](config/delivery-status.json)和[收尾执行计划](docs/implementation/20261214_2119_PPT-Factory_收尾执行计划.md)。
 
-S00—S11已有软件验收；WorkBuddy私有专家已完成现有工作区最小导入/发现/诊断，完整八项流程与分享接收方仍待验收。现有[预览ZIP](packaging/workbuddy/releases/PPT-Factory-workbuddy-preview.zip)为固定源码/Skill包，不能当作已合格专家。Modular UI已发布24类48变体及49页展示稿，布局与确认衔接已本地验收，主动引导/培训完整回归仍待完成；真人标准对照尚未执行。当前优先单专家＋底层技能包，市场上架及投稿材料另行处理。
+S00—S11已有软件验收；WorkBuddy私有专家已完成现有工作区最小导入/发现/诊断，完整八项流程与分享接收方仍待验收。现有[预览ZIP](packaging/workbuddy/releases/PPT-Factory-workbuddy-preview.zip)为固定源码/Skill包，不能当作已合格专家。Modular UI已发布24类48变体及49页展示稿，布局确认链、主动引导与项目设计Skill已软件验收，培训应用及完整交付回归仍待完成；真人标准对照尚未执行。当前优先单专家＋底层技能包，市场上架及投稿材料另行处理。

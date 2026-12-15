@@ -1,6 +1,6 @@
 # Modular UI Slides：基础设计契约
 
-这是显式选择的设计能力，不替换PPT-Factory现有默认路线。M1的六种HTML基础原语保留；M2已验24类、48种变体，共49页HTML及原生PPTX组件展示候选；M3布局与确认衔接已本地验证，M4引导Skill及M5培训完整应用回归仍待完成，不将组件验收当作整条制作流程已验。
+这是显式选择的设计能力，不替换PPT-Factory现有默认路线。M1的六种HTML基础原语保留；M2已验24类、48种变体，共49页HTML及原生PPTX组件展示候选；M3布局与确认衔接已本地验证，M4引导与自有Skill已通过软件/独立行为验证，M5培训完整应用回归仍待完成，不将组件验收当作整条制作流程已验。
 
 ## 视觉规则
 
@@ -47,3 +47,5 @@ tests/modular_ui/test_m1.py验证配色覆盖/拒绝、不合法输入、HTML转
 视频为内嵌本地媒体，封面与视频实际解码比例一致；实际HTML播放、PowerPoint渲染和原生Player API推进分别记录，不等于WorkBuddy/接收方通过，也不声称已观察有声播放。结构化对比表为原生可编辑表格，逐格校验。比例是排除重复放大和占位后的矩形估算，未扣细线和动态播放器控件，不是逐像素可见下界；并排双图可明确例外并建议拆页。示例资产均为本项目真实原创产物及合成公开内容，来源见examples/modular-ui/assets/provenance.json。
 
 M3新稿入口为scripts/modular_ui/run.py inspect/prepare/generate，明确选择modular-ui:v1并复用现有TaskStore；详见docs/implementation/20261215_1322_PPT-Factory_ModularUI制作衔接说明.md。HTML近似预览与真实PowerPoint渲染分开，正式确认绑定登记prepare的固定manifest/候选SHA；素材换字节、模板及库变化须重新确认。参数语义错误不得用其他变体吞掉，仅明确的LayoutFitError可自动选择同语义布局。
+
+M4接入现有guide的单问、拒选、草稿恢复和素材建议；actions.py styles提供实际本地方向样张与原图库，revise应用明确用户设计修改并失效旧预览。用法见docs/implementation/20261215_1750_PPT-Factory_ModularUI使用指引.md。自有Skill不是新的渲染引擎，文件/前测不等于真实宿主发现。

@@ -87,8 +87,8 @@
       "name": "内容驱动模块化视觉系统",
       "entry": "scripts/modular_ui/run.py",
       "status": "in_progress",
-      "evidence": "docs/implementation/20261215_1325_PPT-Factory_R02M3交接.md",
-      "limits": "M1/M2已发布24类48变体49页；M3显式布局/HTML到实际预览/登记prepare与固定SHA复制已本地验证；M4引导Skill、M5培训应用与完整QA待完成"
+      "evidence": "docs/implementation/20261215_1750_PPT-Factory_R02M4交接.md",
+      "limits": "M1/M2组件及M3布局确认链已发布；M4主动引导、素材识别和自有设计Skill已本地/独立行为验，M5培训应用及完整QA待完成；新宿主发现/WorkBuddy调用另验"
     },
     {
       "id": "workbuddy",
@@ -119,7 +119,8 @@
     "presentation-qa",
     "report-coauthor",
     "slidev",
-    "ui-ux-pro-max"
+    "ui-ux-pro-max",
+    "modular-ui-design"
   ],
   "host_acceptance": {
     "entry": "packaging/workbuddy/host-acceptance.json",
@@ -161,6 +162,8 @@
     "batch_verified_classes": 24,
     "target_classes": 24,
     "full_release_verified": false,
-    "layout_confirmation_chain_verified": true
+    "layout_confirmation_chain_verified": true,
+    "guidance_skill_software_verified": true,
+    "skill_host_discovery": "not_verified_fresh_Codex_or_WorkBuddy"
   }
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modular UI Design"
+  short_description: "按内容搭配可视化组件，沿用模板色调，检查素材并规划大图页面"
+  default_prompt: "使用 $modular-ui-design 按我的内容和模板规划组件、布局与素材缺口。"
