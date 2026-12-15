@@ -1,0 +1,26 @@
+"""Offline fixed-canvas preview of the same nodes used for native PPTX."""
+import html
+
+
+def render(scene):
+    esc=lambda v:html.escape(str(v),quote=True)
+    sections=[]
+    for page in scene['slides']:
+        nodes=[]
+        for n in page['elements']:
+            name=esc(n['id'])
+            if n['type']=='line':
+                marker='arrow-'+name
+                nodes.append(f'<svg class="scene-line" viewBox="0 0 1280 720"><defs><marker id="{marker}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="{n["color"]}"/></marker></defs><line x1="{n["x1"]}" y1="{n["y1"]}" x2="{n["x2"]}" y2="{n["y2"]}" stroke="{n["color"]}" stroke-width="2"'+(f' marker-end="url(#{marker})"' if n['arrow'] else '')+'/></svg>')
+                continue
+            style=f'left:{n["x"]}px;top:{n["y"]}px;width:{n["w"]}px;height:{n["h"]}px;'
+            if n['type']=='text':
+                style+=f'font-family:"{esc(n["fontFace"])}",Arial,sans-serif;font-size:{n["fontSize"]}pt;color:{n["color"]};font-weight:{700 if n["bold"] else 400};text-align:{n["align"]};'
+                nodes.append(f'<div class="scene-text" data-node="{name}" style="{esc(style)}">{esc(n["value"])}</div>')
+            elif n['type']=='shape':
+                radius='50%' if n['shape']=='ellipse' else str(n['radius_px'])+'px' if n['shape']=='roundRect' else '0'
+                style+=f'background:{n["fill"]};border:1px solid {n["stroke"]};border-radius:{radius};'
+                nodes.append(f'<div class="scene-shape" data-node="{name}" style="{style}"></div>')
+            else:raise ValueError('HTML renderer does not support node: '+n['type'])
+        sections.append(f'<section><h2>{esc(page["component"])} / {esc(page["variant"])}</h2><div class="frame"><div class="canvas" data-page="{esc(page["id"])}" style="background:{page["background"]}">'+''.join(nodes)+'</div></div></section>')
+    return '''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'"><title>Modular UI 可编辑组件预览</title><style>*{box-sizing:border-box}body{margin:0;background:#EDF1F5;color:#203B54;font-family:"Microsoft YaHei",Arial,sans-serif}.toolbar,.pages{max-width:1328px;margin:auto;padding:24px}.toolbar{background:white}.toolbar p{margin:8px 0}button,select{font:inherit}section{margin-bottom:32px}section h2{font-size:16px}.frame{width:100%;aspect-ratio:16/9;overflow:hidden}.canvas{width:1280px;height:720px;position:relative;transform-origin:0 0}.scene-text,.scene-shape{position:absolute}.scene-text{white-space:pre-wrap;overflow:hidden;line-height:1.2}.scene-line{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none}.frame.natural{height:75vh;aspect-ratio:auto;overflow:auto}@media(max-width:600px){.toolbar,.pages{padding:16px}}</style><div class="toolbar"><b>Modular UI / 组件预览</b><p>显式可选路线；图形和文字原生重建，HTML仅供视觉确认。</p><label>查看尺寸 <select id="view"><option value="fit">适应屏幕（缩略）</option><option value="natural">原始尺寸，可横向查看</option></select></label></div><div class="pages">'''+''.join(sections)+'''</div><script>function resize(){const natural=document.getElementById('view').value==='natural';document.querySelectorAll('.frame').forEach(f=>{f.classList.toggle('natural',natural);f.firstElementChild.style.transform='scale('+(natural?1:f.clientWidth/1280)+')'})}document.getElementById('view').addEventListener('change',resize);addEventListener('resize',resize);resize();</script></html>'''

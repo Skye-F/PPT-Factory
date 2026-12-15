@@ -1,43 +1,43 @@
 {
   "target_classes": 24,
-  "completed_classes": 0,
-  "stage": "M1_foundation_only",
+  "completed_classes": 6,
+  "stage": "M2_first_batch_verified_full_M5_pending",
   "components": [
     {
       "id": "concept-card",
       "name": "概念卡片",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_relations_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
     },
     {
       "id": "process-loop",
       "name": "流程图与闭环图",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_relations_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
     },
     {
       "id": "radial-relation",
       "name": "中心关系图",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_relations_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
     },
     {
       "id": "file-hierarchy",
       "name": "文件树与层级图",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_relations_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
     },
     {
       "id": "step-ladder",
       "name": "阶梯递进图",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_relations_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
     },
     {
       "id": "org-chart",
       "name": "组织架构图",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_relations_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
     },
     {
       "id": "data-chart",

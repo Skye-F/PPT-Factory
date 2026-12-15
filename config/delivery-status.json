@@ -85,10 +85,10 @@
     {
       "id": "modular-ui",
       "name": "内容驱动模块化视觉系统",
-      "entry": "scripts/modular_ui/preview.py",
+      "entry": "scripts/modular_ui/showcase.py",
       "status": "in_progress",
-      "evidence": "docs/implementation/20261206_1715_PPT-Factory_ModularUI实施计划.md",
-      "limits": "M1 HTML/配色接口；M2—M5未完成；24类实现数0"
+      "evidence": "docs/implementation/20261215_0825_PPT-Factory_R02M2首批六类交接.md",
+      "limits": "M1基础已验；M2首批6/24类两变体通过本批HTML/原生PPTX/PowerPoint；其余18类及M3—M5待完成"
     },
     {
       "id": "workbuddy",
@@ -156,5 +156,10 @@
     "execution_source_commit": "029f02503f663e304aaecf9ad899ff7ded16e0da",
     "diagnostic_output_sha256": "5d56ff355f8f47063daa40afe428d5c2a0d324e77c3de839f67b7473273655d2",
     "scope": "private expert discovery and read-only tool invocation; not complete S12 or clean receiver acceptance"
+  },
+  "modular_ui_progress": {
+    "batch_verified_classes": 6,
+    "target_classes": 24,
+    "full_release_verified": false
   }
 }

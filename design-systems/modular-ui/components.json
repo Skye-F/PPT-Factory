@@ -1,0 +1,444 @@
+{
+  "version": "1.0.0",
+  "batch": "relations",
+  "target_count": 24,
+  "implemented_count_pending_acceptance": 0,
+  "components": [
+    {
+      "id": "concept-card",
+      "version": "1.0.0",
+      "name": "概念卡片",
+      "when": "少量并列概念，需要区分标题与解释。",
+      "variants": [
+        "open",
+        "card"
+      ],
+      "parameter_rules": "1—6概念；较长正文按版面拒绝并提示拆页，不能自动省略。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                }
+              },
+              "required": [
+                "title",
+                "body"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "items": [
+          {
+            "title": "目标",
+            "body": "先明确听众要理解什么"
+          },
+          {
+            "title": "证据",
+            "body": "让关键材料可以追溯"
+          },
+          {
+            "title": "表达",
+            "body": "按内容关系选择视觉组件"
+          }
+        ]
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "shape",
+        "line"
+      ],
+      "limits": [
+        "连接线为可编辑线条，不自动吸附/重排",
+        "输入超出版面能力应拆页，不能静默省略"
+      ],
+      "batch": "relations",
+      "verification": "relations 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "process-loop",
+      "version": "1.0.0",
+      "name": "流程图与闭环图",
+      "when": "有顺序或真实反馈的步骤。",
+      "variants": [
+        "horizontal",
+        "closed"
+      ],
+      "parameter_rules": "2—6步骤；closed才回连最后与最初，不强加循环。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12
+            },
+            "minItems": 2,
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "steps": [
+          "输入",
+          "处理",
+          "核验",
+          "交付"
+        ]
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "shape",
+        "line"
+      ],
+      "limits": [
+        "连接线为可编辑线条，不自动吸附/重排",
+        "输入超出版面能力应拆页，不能静默省略"
+      ],
+      "batch": "relations",
+      "verification": "relations 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "radial-relation",
+      "version": "1.0.0",
+      "name": "中心关系图",
+      "when": "中心主题关联多个平行对象。",
+      "variants": [
+        "radial",
+        "columns"
+      ],
+      "parameter_rules": "2—6关联节点；边界连接线，不将关联误画成步骤。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12
+            },
+            "minItems": 2,
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "root",
+          "children"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "root": "可靠交付",
+        "children": [
+          "目标",
+          "材料",
+          "结构",
+          "视觉",
+          "验证"
+        ]
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "shape",
+        "line"
+      ],
+      "limits": [
+        "连接线为可编辑线条，不自动吸附/重排",
+        "输入超出版面能力应拆页，不能静默省略"
+      ],
+      "batch": "relations",
+      "verification": "relations 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "file-hierarchy",
+      "version": "1.0.0",
+      "name": "文件树与层级图",
+      "when": "文件或内容的明确父子结构。",
+      "variants": [
+        "tree",
+        "columns"
+      ],
+      "parameter_rules": "2—10节点，单根连通无环，最多三层六叶；columns最多三主分支且各两子节点。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12
+                },
+                "parent": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 24
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "nodes"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "nodes": [
+          {
+            "id": "r",
+            "label": "项目资料"
+          },
+          {
+            "id": "a",
+            "parent": "r",
+            "label": "输入材料"
+          },
+          {
+            "id": "b",
+            "parent": "r",
+            "label": "制作产物"
+          },
+          {
+            "id": "a1",
+            "parent": "a",
+            "label": "来源记录"
+          },
+          {
+            "id": "b1",
+            "parent": "b",
+            "label": "演示文稿"
+          },
+          {
+            "id": "b2",
+            "parent": "b",
+            "label": "检查证据"
+          }
+        ]
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "shape",
+        "line"
+      ],
+      "limits": [
+        "连接线为可编辑线条，不自动吸附/重排",
+        "输入超出版面能力应拆页，不能静默省略"
+      ],
+      "batch": "relations",
+      "verification": "relations 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "step-ladder",
+      "version": "1.0.0",
+      "name": "阶梯递进图",
+      "when": "能力、阶段或条件逐步递进。",
+      "variants": [
+        "staircase",
+        "vertical"
+      ],
+      "parameter_rules": "2—5阶段，顺序为输入顺序，不编造阶段数据或改善幅度。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12
+            },
+            "minItems": 2,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "steps": [
+          "明确目标",
+          "整理证据",
+          "组织表达",
+          "验证交付"
+        ]
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "shape",
+        "line"
+      ],
+      "limits": [
+        "连接线为可编辑线条，不自动吸附/重排",
+        "输入超出版面能力应拆页，不能静默省略"
+      ],
+      "batch": "relations",
+      "verification": "relations 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "org-chart",
+      "version": "1.0.0",
+      "name": "组织架构图",
+      "when": "组织或职责的明确汇报关系。",
+      "variants": [
+        "top-down",
+        "left-right"
+      ],
+      "parameter_rules": "2—10节点，单根连通无环，最多三层六叶；不得静默丢弃不可排节点。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12
+                },
+                "parent": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 24
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "nodes"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "nodes": [
+          {
+            "id": "r",
+            "label": "项目负责人"
+          },
+          {
+            "id": "a",
+            "parent": "r",
+            "label": "内容制作"
+          },
+          {
+            "id": "b",
+            "parent": "r",
+            "label": "质量检查"
+          },
+          {
+            "id": "a1",
+            "parent": "a",
+            "label": "资料整理"
+          },
+          {
+            "id": "a2",
+            "parent": "a",
+            "label": "视觉制作"
+          },
+          {
+            "id": "b1",
+            "parent": "b",
+            "label": "独立复核"
+          }
+        ]
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "text",
+        "shape",
+        "line"
+      ],
+      "limits": [
+        "连接线为可编辑线条，不自动吸附/重排",
+        "输入超出版面能力应拆页，不能静默省略"
+      ],
+      "batch": "relations",
+      "verification": "relations 12-page native/browser/PowerPoint; full M5 integration pending"
+    }
+  ],
+  "batch_verified_count": 6
+}
