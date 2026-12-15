@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,48}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "page_type": {
+            "enum": [
+              "knowledge",
+              "software",
+              "comparison",
+              "full-result",
+              "data"
+            ]
+          },
+          "logic": {
+            "enum": [
+              "concepts",
+              "flow",
+              "hub",
+              "hierarchy",
+              "steps",
+              "organisation",
+              "series",
+              "metrics",
+              "quadrants",
+              "conversion",
+              "heat",
+              "rank",
+              "chronology",
+              "schedule",
+              "roadmap",
+              "pyramid",
+              "annotate",
+              "detail",
+              "comparison",
+              "showcase",
+              "prompt",
+              "dialogue",
+              "video",
+              "table"
+            ]
+          },
+          "component": {
+            "enum": [
+              "concept-card",
+              "process-loop",
+              "radial-relation",
+              "file-hierarchy",
+              "step-ladder",
+              "org-chart",
+              "data-chart",
+              "kpi-dashboard",
+              "matrix-quadrants",
+              "funnel",
+              "heatmap",
+              "ranking-score",
+              "timeline",
+              "gantt",
+              "strategic-roadmap",
+              "pyramid",
+              "interface-annotation",
+              "zoom-detail",
+              "before-after",
+              "full-result",
+              "prompt-panel",
+              "ai-conversation",
+              "video",
+              "comparison-table"
+            ]
+          },
+          "variant": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "data": {
+            "type": "object"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "minItems": 1,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "page_type",
+          "data",
+          "notes",
+          "sources"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 60
+    }
+  },
+  "required": [
+    "title",
+    "brand",
+    "slides"
+  ],
+  "additionalProperties": false
+}

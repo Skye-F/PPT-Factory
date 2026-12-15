@@ -1,8 +1,8 @@
 """Media-first layouts and native prompt, dialogue and comparison structures."""
 import copy
 import math
-from scene import Page,plain,BODY
-from assets import snapshot,contain,focus,coverage
+from modular_ui.scene import Page,plain,BODY,LayoutFitError
+from modular_ui.assets import snapshot,contain,focus,coverage
 
 
 def picture(p,asset,box,role='original',crop=None):
@@ -55,7 +55,7 @@ def build(kind,data,variant,colors,title):
                     p.text(item['label'],labelx+34,labely,182,90,16)
                 else:
                     side=0 if x<.5 else 1;labelx=64 if not side else 1084
-                    if node and ((not side and node['x']<202) or (side and node['x']+node['w']>1070)):raise ValueError('Pins need side gutters; choose sidecar or split')
+                    if node and ((not side and node['x']<202) or (side and node['x']+node['w']>1070)):raise LayoutFitError('Pins need side gutters; choose sidecar or split')
                     labely=190+i*120;p.text(item['label'],labelx,labely+34,132,62,14)
                 badge_x=labelx+13;badge_y=labely+13
                 if node:
@@ -68,7 +68,7 @@ def build(kind,data,variant,colors,title):
                 # Numbered opaque labels live in the gutter, never on top of the control text.
                 p.shape(badge_x-13,badge_y-13,26,26,fill=colors['paper'],shape='ellipse',stroke=colors['knowledge-stroke'])
                 p.text(str(i+1),badge_x-9,badge_y-10,18,22,11,bold=True,align='center')
-            note(p,'标注可编辑；图片保持原比例；示例为本系统真实预览，不代表第三方软件操作。')
+            note(p,'标注可编辑；图片保持原比例；请根据已确认素材核对操作位置。')
         elif kind=='zoom-detail':
             crop=focus(data['focus']);original(p,asset,(64,168,1152 if variant=='inset' else 880,470))
             zbox=(970,450,246,140) if variant=='inset' else (970,168,246,400)
@@ -77,7 +77,7 @@ def build(kind,data,variant,colors,title):
             if asset:
                 node=next(n for n in p.data['elements'] if n['type']=='picture');x=node['x']+crop[0]*node['w'];y=node['y']+crop[1]*node['h'];w=crop[2]*node['w'];h=crop[3]*node['h']
                 zoom=next(n for n in p.data['elements'] if n['id']==zoom_id)
-                if zoom['w']<=w+1:raise ValueError('Selected focus would not be enlarged; choose a smaller focus or a dedicated detail page')
+                if zoom['w']<=w+1:raise LayoutFitError('Selected focus would not be enlarged; choose a smaller focus or a dedicated detail page')
                 p.data['zoom_factor']=zoom['w']/w
                 for a,b,c,d in [(x,y,x+w,y),(x+w,y,x+w,y+h),(x+w,y+h,x,y+h),(x,y+h,x,y)]:p.line(a,b,c,d,color=colors['notice-stroke'])
             note(p,'完整原图保留；仅放大用户指定区域，副本不计入原图展示比例。')
@@ -114,7 +114,7 @@ def build(kind,data,variant,colors,title):
             else:x,y,w,h=64+(i%2)*588,174+(i//2)*232,564,214
             p.shape(x,y,w,h,shape='roundRect');p.text(str(i+1)+' · '+('用户' if item['role']=='user' else 'AI'),x+18,y+8,w-36,28,13,color=colors['knowledge-text'],bold=True)
             p.text(item['text'],x+18,y+42,w-36,h-48,18)
-        p.data['limits'].append('公开编写的对话结构示例，不是实际业务对话或模型结果。')
+        p.data['limits'].append('对话仅用于展示，不自动执行；是否为真实对话以本页来源和备注为准。')
     elif kind=='video':
         video=snapshot(data['video'],'video');poster=snapshot(data['poster']);box=(64,168,1152 if variant=='poster' else 900,470)
         if video and poster:
@@ -128,7 +128,7 @@ def build(kind,data,variant,colors,title):
         headers=data['headers'];rows=data['rows'];widths=data['widths'];highlight=data['highlight_row'] if variant=='highlight' else None
         if len(widths)!=len(headers) or abs(sum(widths)-1)>.000001 or any(v<.15 for v in widths):raise ValueError('Column fractions must match headers, sum to 1 and each be >= .15')
         if any(len(row)!=len(headers) for row in rows):raise ValueError('Table rows must be rectangular, never silently pad or omit cells')
-        if highlight is not None and not 0<=highlight<len(rows):raise ValueError('Highlight row outside table')
+        if data['highlight_row'] is not None and not 0<=data['highlight_row']<len(rows):raise ValueError('Highlight row outside table')
         height=420;rowh=height/(len(rows)+1);x=64
         for c,fraction in enumerate(widths):
             for r,row in enumerate([headers,*rows]):

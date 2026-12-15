@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "style_id": "modular-ui:v1",
+  "selection": "explicit_opt_in",
+  "page_types": [
+    "knowledge",
+    "software",
+    "comparison",
+    "full-result",
+    "data"
+  ],
+  "policy": "explicit user component/variant > declared content logic > unambiguous compatible schema; no arbitrary choice when ambiguous",
+  "entries": [
+    {
+      "logic": "concepts",
+      "component": "concept-card",
+      "page_types": [
+        "knowledge"
+      ],
+      "variant_names": {
+        "open": "开放排布",
+        "card": "概念分组"
+      }
+    },
+    {
+      "logic": "flow",
+      "component": "process-loop",
+      "page_types": [
+        "knowledge"
+      ],
+      "variant_names": {
+        "horizontal": "线性流程",
+        "closed": "闭环流程"
+      }
+    },
+    {
+      "logic": "hub",
+      "component": "radial-relation",
+      "page_types": [
+        "knowledge"
+      ],
+      "variant_names": {
+        "radial": "中心辐射",
+        "columns": "分列关系"
+      }
+    },
+    {
+      "logic": "hierarchy",
+      "component": "file-hierarchy",
+      "page_types": [
+        "knowledge"
+      ],
+      "variant_names": {
+        "tree": "树形层级",
+        "columns": "分列层级"
+      }
+    },
+    {
+      "logic": "steps",
+      "component": "step-ladder",
+      "page_types": [
+        "knowledge"
+      ],
+      "variant_names": {
+        "staircase": "阶梯递进",
+        "vertical": "纵向递进"
+      }
+    },
+    {
+      "logic": "organisation",
+      "component": "org-chart",
+      "page_types": [
+        "knowledge"
+      ],
+      "variant_names": {
+        "top-down": "纵向组织结构",
+        "left-right": "横向组织结构"
+      }
+    },
+    {
+      "logic": "series",
+      "component": "data-chart",
+      "page_types": [
+        "data"
+      ],
+      "variant_names": {
+        "bar": "柱状对比",
+        "line": "折线趋势"
+      }
+    },
+    {
+      "logic": "metrics",
+      "component": "kpi-dashboard",
+      "page_types": [
+        "data"
+      ],
+      "variant_names": {
+        "tiles": "指标分组",
+        "band": "横向指标"
+      }
+    },
+    {
+      "logic": "quadrants",
+      "component": "matrix-quadrants",
+      "page_types": [
+        "data"
+      ],
+      "variant_names": {
+        "quadrants": "坐标四象限",
+        "grouped": "分组读数"
+      }
+    },
+    {
+      "logic": "conversion",
+      "component": "funnel",
+      "page_types": [
+        "data"
+      ],
+      "variant_names": {
+        "trapezoids": "梯形漏斗",
+        "bars": "条形漏斗"
+      }
+    },
+    {
+      "logic": "heat",
+      "component": "heatmap",
+      "page_types": [
+        "data"
+      ],
+      "variant_names": {
+        "grid": "矩阵热力",
+        "row-bands": "行分组热力"
+      }
+    },
+    {
+      "logic": "rank",
+      "component": "ranking-score",
+      "page_types": [
+        "data"
+      ],
+      "variant_names": {
+        "bars": "条形排名",
+        "dots": "点阵排名"
+      }
+    },
+    {
+      "logic": "chronology",
+      "component": "timeline",
+      "page_types": [
+        "knowledge",
+        "data"
+      ],
+      "variant_names": {
+        "horizontal": "日历时间间隔",
+        "vertical": "事件顺序"
+      }
+    },
+    {
+      "logic": "schedule",
+      "component": "gantt",
+      "page_types": [
+        "knowledge",
+        "data"
+      ],
+      "variant_names": {
+        "bars": "任务条形",
+        "swimlane": "分组泳道"
+      }
+    },
+    {
+      "logic": "roadmap",
+      "component": "strategic-roadmap",
+      "page_types": [
+        "knowledge"
+      ],
+      "variant_names": {
+        "columns": "分阶段路线",
+        "lanes": "跨阶段路线"
+      }
+    },
+    {
+      "logic": "pyramid",
+      "component": "pyramid",
+      "page_types": [
+        "knowledge"
+      ],
+      "variant_names": {
+        "triangle": "金字塔层级",
+        "stacked": "堆叠层级"
+      }
+    },
+    {
+      "logic": "annotate",
+      "component": "interface-annotation",
+      "page_types": [
+        "software"
+      ],
+      "variant_names": {
+        "pins": "截图旁注",
+        "sidecar": "截图与说明"
+      }
+    },
+    {
+      "logic": "detail",
+      "component": "zoom-detail",
+      "page_types": [
+        "software"
+      ],
+      "variant_names": {
+        "inset": "原图内放大",
+        "split": "原图与局部并列"
+      }
+    },
+    {
+      "logic": "comparison",
+      "component": "before-after",
+      "page_types": [
+        "comparison"
+      ],
+      "variant_names": {
+        "side-by-side": "同页对比",
+        "separate": "独立大图"
+      }
+    },
+    {
+      "logic": "showcase",
+      "component": "full-result",
+      "page_types": [
+        "software",
+        "full-result"
+      ],
+      "variant_names": {
+        "contain": "完整原图",
+        "caption": "大图与说明"
+      }
+    },
+    {
+      "logic": "prompt",
+      "component": "prompt-panel",
+      "page_types": [
+        "knowledge"
+      ],
+      "variant_names": {
+        "blocks": "分段提示词",
+        "annotated": "分组提示词"
+      }
+    },
+    {
+      "logic": "dialogue",
+      "component": "ai-conversation",
+      "page_types": [
+        "knowledge"
+      ],
+      "variant_names": {
+        "bubbles": "顺序问答",
+        "columns": "成对问答"
+      }
+    },
+    {
+      "logic": "video",
+      "component": "video",
+      "page_types": [
+        "software",
+        "full-result"
+      ],
+      "variant_names": {
+        "poster": "大幅视频",
+        "caption": "视频与说明"
+      }
+    },
+    {
+      "logic": "table",
+      "component": "comparison-table",
+      "page_types": [
+        "comparison",
+        "data"
+      ],
+      "variant_names": {
+        "plain": "结构化对比",
+        "highlight": "重点行对比"
+      }
+    }
+  ]
+}

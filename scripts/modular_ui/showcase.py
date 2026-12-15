@@ -12,12 +12,13 @@ from xml.etree import ElementTree as ET
 import zipfile
 
 from jsonschema import Draft202012Validator
-from palette import resolve
-from relations import build
-from analytics import build as build_data
-from planning import build as build_time
-from media import build as build_media
-from html_scene import render
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from modular_ui.palette import resolve
+from modular_ui.relations import build
+from modular_ui.analytics import build as build_data
+from modular_ui.planning import build as build_time
+from modular_ui.media import build as build_media
+from modular_ui.html_scene import render
 
 ROOT=Path(__file__).resolve().parents[2]
 CONFIG=ROOT/'design-systems/modular-ui'

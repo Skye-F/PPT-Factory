@@ -5,6 +5,10 @@ WIDTH, HEIGHT = 1280, 720
 BODY = {'x':64, 'y':168, 'w':1152, 'h':480}
 
 
+class LayoutFitError(ValueError):
+    """Content is valid but cannot safely fit this particular layout."""
+
+
 def plain(value, maximum=80):
     if not isinstance(value,str) or not value.strip() or len(value)>maximum:
         raise ValueError(f'Use nonempty plain text up to {maximum} characters; split dense content')
@@ -37,10 +41,10 @@ class Page:
             if char=='\n':lines+=1;used=0;continue
             # One em also bounds wide Latin glyphs; average Latin width could hide clipping.
             advance=em*(.55 if char==' ' else 2.2 if char=='\t' else 1)
-            if advance>w:raise ValueError('Text density exceeds layout; split content')
+            if advance>w:raise LayoutFitError('Text density exceeds layout; split content')
             if used+advance>w:lines+=1;used=0
             used+=advance
-        if lines*em*1.2>h+2:raise ValueError('Text density exceeds selected layout; split page or shorten the field')
+        if lines*em*1.2>h+2:raise LayoutFitError('Text density exceeds selected layout; split page or shorten the field')
         return self.add('text',value=value,x=x,y=y,w=w,h=h,
                         fontFace=self.font,fontSize=size,color=color or self.colors['ink'],bold=bold,align=align)
 

@@ -1,6 +1,6 @@
 """Calendar-accurate plans and explicitly non-quantitative strategy structures."""
 from datetime import date,timedelta
-from scene import Page,plain
+from modular_ui.scene import Page,plain,LayoutFitError
 
 
 def calendar(value):
@@ -15,9 +15,9 @@ def build(kind,data,variant,colors,title):
         if any(a>b for a,b in zip(dates,dates[1:])):raise ValueError('Confirm chronological order before timeline layout')
         if variant=='horizontal':
             span=(dates[-1]-dates[0]).days
-            if not span:raise ValueError('Same-day events need the vertical variant')
+            if not span:raise LayoutFitError('Same-day events need the vertical variant')
             centers=[162+(d-dates[0]).days/span*956 for d in dates]
-            if any(b-a<208 for a,b in zip(centers,centers[1:])):raise ValueError('Calendar dates too dense; choose vertical or split')
+            if any(b-a<208 for a,b in zip(centers,centers[1:])):raise LayoutFitError('Calendar dates too dense; choose vertical or split')
             p.text('横向位置按日历日期间隔映射',64,172,1152,30,12,color=colors['muted']);p.line(162,360,1118,360)
             for x,event in zip(centers,events):
                 p.text(event['date'],x-98,292,196,34,13,align='center')
@@ -51,10 +51,10 @@ def build(kind,data,variant,colors,title):
                 p.shape(x,y+20,w,24,fill=colors['knowledge'])
         else:
             lanes=list(dict.fromkeys(v[0]['lane'] for v in parsed))
-            if len(lanes)>3:raise ValueError('Swimlane supports three lanes; choose bars or split')
+            if len(lanes)>3:raise LayoutFitError('Swimlane supports three lanes; choose bars or split')
             for i,lane in enumerate(lanes):
                 row=[v for v in parsed if v[0]['lane']==lane];ordered=sorted(row,key=lambda v:v[1])
-                if any(a[2]>=b[1] for a,b in zip(ordered,ordered[1:])):raise ValueError('Overlapping tasks in the same swimlane; choose bars')
+                if any(a[2]>=b[1] for a,b in zip(ordered,ordered[1:])):raise LayoutFitError('Overlapping tasks in the same swimlane; choose bars')
                 y=246+i*342/len(lanes);p.text(lane,64,y+14,260,50,18,bold=True)
                 for task,start,end in row:
                     x,w=position(start,end);p.shape(x,y+6,w,4,fill=colors['knowledge']);p.box(task['label'],x,y+10,w,46,size=15)

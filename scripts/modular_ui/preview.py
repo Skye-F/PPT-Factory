@@ -8,7 +8,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from palette import resolve
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from modular_ui.palette import resolve
 
 ROOT=Path(__file__).resolve().parents[2]
 CONFIG=ROOT/'design-systems/modular-ui'

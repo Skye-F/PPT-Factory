@@ -1,6 +1,6 @@
 """First six component builders. Both renderers consume the resulting shared scene."""
 import math
-from scene import Page, plain
+from modular_ui.scene import Page, plain,LayoutFitError
 
 
 def array(value,low,high):
@@ -103,10 +103,10 @@ def build(kind,data,variant,colors,title):
         nodes,children,root,depth,leaves=tree_data(data)
         if kind=='file-hierarchy' and variant=='columns':
             branches=children[root]
-            if len(branches)>3:raise ValueError('Columns supports at most three top-level branches')
+            if len(branches)>3:raise LayoutFitError('Columns supports at most three top-level branches')
             root_id=p.box(nodes[root]['label'],416,180,448,66,size=21);w=(1152-(len(branches)-1)*32)/len(branches)
             for i,k in enumerate(branches):
-                if len(children[k])>2:raise ValueError('Columns supports two children per branch; split dense content')
+                if len(children[k])>2:raise LayoutFitError('Columns supports two children per branch; split dense content')
                 x=64+i*(w+32);child_id=p.box(nodes[k]['label'],x,296,w,72,size=18);p.edge(root_id,child_id,[(640,246,x+w/2,296)])
                 for j,c in enumerate(children[k]):
                     cy=400+j*88

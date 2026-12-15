@@ -85,10 +85,10 @@
     {
       "id": "modular-ui",
       "name": "内容驱动模块化视觉系统",
-      "entry": "scripts/modular_ui/showcase.py",
+      "entry": "scripts/modular_ui/run.py",
       "status": "in_progress",
-      "evidence": "docs/implementation/20261215_1255_PPT-Factory_R02M2媒体与整库交接.md",
-      "limits": "M1/M2本地已验24类48变体49页；原生图表/表格与媒体、实际PowerPoint渲染/Player API分别验；M3布局/HTML衔接、M4引导Skill、M5培训应用待完成"
+      "evidence": "docs/implementation/20261215_1325_PPT-Factory_R02M3交接.md",
+      "limits": "M1/M2已发布24类48变体49页；M3显式布局/HTML到实际预览/登记prepare与固定SHA复制已本地验证；M4引导Skill、M5培训应用与完整QA待完成"
     },
     {
       "id": "workbuddy",
@@ -160,6 +160,7 @@
   "modular_ui_progress": {
     "batch_verified_classes": 24,
     "target_classes": 24,
-    "full_release_verified": false
+    "full_release_verified": false,
+    "layout_confirmation_chain_verified": true
   }
 }

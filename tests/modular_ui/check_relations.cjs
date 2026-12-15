@@ -15,6 +15,13 @@ function stage(name,detail={}){fs.appendFileSync(out+'/stages.jsonl',JSON.string
   for(const [name,width,height] of [['desktop',1440,1000],['tablet',820,1180],['phone',390,844]]){
    stage('viewport',{name,width,height});await page.setViewportSize({width,height});await page.goto(pathToFileURL(file).href,{timeout:10000});
    assert.equal(await page.locator('.canvas').count(),scene.slides.length);
+   if(scene.mode==='modular-ui'){
+    const navigation=page.locator('nav[aria-label="页面导航"] a');assert.equal(await navigation.count(),scene.slides.length);
+    await navigation.last().click();assert.equal(await page.evaluate(()=>decodeURIComponent(location.hash.slice(1))),scene.slides.at(-1).id);
+    assert.ok(await page.locator('section').last().evaluate(e=>e.getBoundingClientRect().top>=-1&&e.getBoundingClientRect().top<innerHeight));
+    await page.evaluate(()=>scrollTo(0,0));stage('navigation_verified',{viewport:name});
+    await page.screenshot({path:out+'/navigation-'+name+'.png'});
+   }
    const wrongFonts=await page.evaluate(expected=>[...document.querySelectorAll('.scene-text')].filter(e=>Math.abs(parseFloat(getComputedStyle(e).fontSize)-expected[e.dataset.node])>.1).map(e=>e.dataset.node),textSizes);
    assert.deepEqual(wrongFonts,[],'HTML point size must match the shared native scene');
    const over=await page.evaluate(()=>[...document.querySelectorAll('.scene-text,[data-cell]')].filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1).map(e=>({id:e.dataset.node||e.dataset.cell,text:e.textContent,h:e.clientHeight,scroll:e.scrollHeight})));
@@ -31,6 +38,14 @@ function stage(name,detail={}){fs.appendFileSync(out+'/stages.jsonl',JSON.string
    await page.selectOption('#view','natural');
    if(name==='phone')assert.ok(await page.locator('.frame').first().evaluate(e=>{e.scrollLeft=400;return e.scrollLeft>0}));
    measurements.push({viewport:name,text_clipping:over.length,fit:'thumbnail',natural_pan:'available'});
+  }
+  const actual=path.join(path.dirname(file),'actual.html');
+  if(scene.mode==='modular-ui'&&fs.existsSync(actual)){
+   await page.setViewportSize({width:1440,height:1000});await page.locator('a[href="actual.html"]').click();await page.waitForLoadState('domcontentloaded');
+   assert.equal(page.url(),pathToFileURL(actual).href);
+   assert.equal(await page.locator('img').count(),scene.slides.length);
+   await page.locator('img').evaluateAll(async images=>{await Promise.all(images.map(i=>i.decode()));if(images.some(i=>!i.naturalWidth))throw Error('Actual render image failed to decode')});
+   await page.locator('img').first().screenshot({path:out+'/actual-first.png'});stage('actual_render_preview_verified',{pages:scene.slides.length});
   }
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
   fs.writeFileSync(out+'/browser.json',JSON.stringify({status:'passed',pages:scene.slides.length,measurements,errors,external_requests:requests,visual:'separate'},null,2));

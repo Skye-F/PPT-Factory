@@ -1,7 +1,7 @@
 """Data components: all inputs retain units, sources and original numeric values."""
 import math
-from scene import Page, plain
-from palette import blend, contrast
+from modular_ui.scene import Page, plain,LayoutFitError
+from modular_ui.palette import blend, contrast
 
 
 def number(value,low=0,high=1e9):
@@ -31,7 +31,7 @@ def build(kind,data,variant,colors,title):
         series(data)
         slot=970/len(data['labels'])
         if any(max(len(label),len(str(value)))*14*4/3>slot for label,value in zip(data['labels'],data['values'])):
-            raise ValueError('Chart labels exceed layout density; split the series')
+            raise LayoutFitError('Chart labels exceed layout density; split the series')
         p.chart(data['labels'],data['values'],110,208,1070,368,variant)
     elif kind=='kpi-dashboard':
         metrics=data['metrics'];count=len(metrics)
@@ -62,11 +62,11 @@ def build(kind,data,variant,colors,title):
             labels=[]
             for index,point in enumerate(points):
                 cx=190+point['x']*900;cy=568-point['y']*350;lx=cx+14 if point['x']<.75 else cx-176;ly=max(228,min(cy-18,514));rect=(lx,ly,162,54)
-                if any(not(lx+162<=x or x+w<=lx or ly+54<=y or y+h<=ly) for x,y,w,h in labels):raise ValueError('Dense matrix labels; split or use grouped variant')
+                if any(not(lx+162<=x or x+w<=lx or ly+54<=y or y+h<=ly) for x,y,w,h in labels):raise LayoutFitError('Dense matrix labels; split or use grouped variant')
                 for j,other in enumerate(points):
                     ox,oy=190+other['x']*900,568-other['y']*350
                     if j!=index and lx-6<ox<lx+168 and ly-6<oy<ly+60:
-                        raise ValueError('Matrix label would cover a data point; use grouped variant or split')
+                        raise LayoutFitError('Matrix label would cover a data point; use grouped variant or split')
                 labels.append(rect);p.shape(cx-6,cy-6,12,12,fill=colors['knowledge'],shape='ellipse')
                 p.shape(*rect,fill=colors['surface'],stroke=colors['surface']);p.text(point['label'],*rect,15)
             p.text(data['x_label']+' →（0—1，中线0.5）',300,578,760,30,14,align='center')

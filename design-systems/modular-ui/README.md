@@ -1,6 +1,6 @@
 # Modular UI Slides：基础设计契约
 
-这是显式选择的设计能力，不替换PPT-Factory现有默认路线。M1的六种HTML基础原语保留；M2已验24类、48种变体，共49页HTML及原生PPTX组件展示候选；M3布局衔接、M4引导Skill及M5培训完整应用回归仍待完成，不将组件验收当作整条制作流程已验。
+这是显式选择的设计能力，不替换PPT-Factory现有默认路线。M1的六种HTML基础原语保留；M2已验24类、48种变体，共49页HTML及原生PPTX组件展示候选；M3布局与确认衔接已本地验证，M4引导Skill及M5培训完整应用回归仍待完成，不将组件验收当作整条制作流程已验。
 
 ## 视觉规则
 
@@ -28,7 +28,7 @@ foundation.json记录概念、流程/闭环、两层层级、非负统计、结�
 .venv/Scripts/python.exe scripts/modular_ui/showcase.py --batch relations --output-dir projects/<任务ID>/preview/<全新目录>
 ```
 
-输出同一scene的preview.html、components.pptx及build.json哈希回执；文字、形状、线条原生可编辑，连接线不自动吸附/重排。此命令只做候选，不代表用户已批准正式交付。参数schema上限不是任意布局都必然放得下；保守文字容量检查不通过时要求拆页/缩短，随后仍需浏览器和真实PowerPoint复核。完整内容驱动分页归M3，未在本批假定完成。
+输出同一scene的preview.html、components.pptx及build.json哈希回执；文字、形状、线条原生可编辑，连接线不自动吸附/重排。此命令只做候选，不代表用户已批准正式交付。参数schema上限不是任意布局都必然放得下；保守文字容量检查不通过时要求拆页/缩短，随后仍需浏览器和真实PowerPoint复核。M3可按内容选择同语义布局并将对比实际拆为两页；任意长文自动分页未承诺，无法容纳时须拆分内容。
 
 图片按原比例contain，截图细字另做独立放大和标注；重要内容不得为凑版式裁切。演示页媒体目标70%—85%以正文区域为分母，真实可见素材内容为分子，缺素材占位不算实际面积。M1没有真实图片输入和占比验证，不能声称已达到该目标。极端长图/多图优先完整展示、拆页并披露例外。
 
@@ -45,3 +45,5 @@ tests/modular_ui/test_m1.py验证配色覆盖/拒绝、不合法输入、HTML转
 媒体批用--batch media，整库用--batch all（默认all）。素材路径限定本项目任务/测试/原创示例资产目录，PNG/JPEG及短MP4；URL、共享和链接不读取。缺素材明确占位，原图contain，focus只裁独立放大副本且实际倍率必须>1。截图标注输入确认的bounds和其中point，重合锚点拒绝；框外同号关联，避免挡控件或长线穿字。全幅caption用大图加侧栏；before-after/separate返回两页，消费者须保留完整页列表。
 
 视频为内嵌本地媒体，封面与视频实际解码比例一致；实际HTML播放、PowerPoint渲染和原生Player API推进分别记录，不等于WorkBuddy/接收方通过，也不声称已观察有声播放。结构化对比表为原生可编辑表格，逐格校验。比例是排除重复放大和占位后的矩形估算，未扣细线和动态播放器控件，不是逐像素可见下界；并排双图可明确例外并建议拆页。示例资产均为本项目真实原创产物及合成公开内容，来源见examples/modular-ui/assets/provenance.json。
+
+M3新稿入口为scripts/modular_ui/run.py inspect/prepare/generate，明确选择modular-ui:v1并复用现有TaskStore；详见docs/implementation/20261215_1322_PPT-Factory_ModularUI制作衔接说明.md。HTML近似预览与真实PowerPoint渲染分开，正式确认绑定登记prepare的固定manifest/候选SHA；素材换字节、模板及库变化须重新确认。参数语义错误不得用其他变体吞掉，仅明确的LayoutFitError可自动选择同语义布局。
