@@ -1,151 +1,152 @@
 {
   "target_classes": 24,
   "completed_classes": 24,
-  "stage": "M2_library_verified_full_M3_M4_M5_pending",
+  "stage": "M1_M5_software_verified_real_host_separate",
   "components": [
     {
       "id": "concept-card",
       "name": "概念卡片",
       "full_implementation": "M2_relations_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "process-loop",
       "name": "流程图与闭环图",
       "full_implementation": "M2_relations_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "radial-relation",
       "name": "中心关系图",
       "full_implementation": "M2_relations_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "file-hierarchy",
       "name": "文件树与层级图",
       "full_implementation": "M2_relations_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "step-ladder",
       "name": "阶梯递进图",
       "full_implementation": "M2_relations_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "org-chart",
       "name": "组织架构图",
       "full_implementation": "M2_relations_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "data-chart",
       "name": "数据统计图表",
       "full_implementation": "M2_data_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "kpi-dashboard",
       "name": "KPI指标仪表盘",
       "full_implementation": "M2_data_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "matrix-quadrants",
       "name": "矩阵及四象限图",
       "full_implementation": "M2_data_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "funnel",
       "name": "漏斗图",
       "full_implementation": "M2_data_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "heatmap",
       "name": "热力图",
       "full_implementation": "M2_data_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "ranking-score",
       "name": "排名及评分对比图",
       "full_implementation": "M2_data_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "timeline",
       "name": "时间轴",
       "full_implementation": "M2_time_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "gantt",
       "name": "甘特图",
       "full_implementation": "M2_time_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "strategic-roadmap",
       "name": "战略路线图",
       "full_implementation": "M2_time_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "pyramid",
       "name": "战略金字塔",
       "full_implementation": "M2_time_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "interface-annotation",
       "name": "软件界面标注",
       "full_implementation": "M2_media_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "zoom-detail",
       "name": "局部放大图",
       "full_implementation": "M2_media_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "before-after",
       "name": "前后成果对比",
       "full_implementation": "M2_media_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "full-result",
       "name": "全幅成果展示",
       "full_implementation": "M2_media_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "prompt-panel",
       "name": "提示词展示区",
       "full_implementation": "M2_media_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "ai-conversation",
       "name": "AI对话展示组件",
       "full_implementation": "M2_media_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "video",
       "name": "视频展示组件",
       "full_implementation": "M2_media_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     },
     {
       "id": "comparison-table",
       "name": "结构化对比表",
       "full_implementation": "M2_media_batch_verified",
-      "native_pptx_acceptance": "real_PowerPoint_and_Player_API_verified_full_M5_pending"
+      "native_pptx_acceptance": "M5_current_49page_real_PowerPoint_and_native_structure_verified"
     }
-  ]
+  ],
+  "evidence": "docs/implementation/20261215_1930_PPT-Factory_R02M5验收与交接.md"
 }

@@ -1,0 +1,2 @@
+# Keep reviewed distribution bytes and their SHA256 manifest stable across Git platforms.
+examples/modular-ui/showcase/* -text

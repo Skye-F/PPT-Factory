@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "kind": "public_distribution_not_approval_receipt",
+  "source_baseline": "f509e94bbeddbf5a6cce57b2aa47ecd604b4a083 plus reviewed R02/M5 patch",
+  "library_fingerprint": "e578b938355ca3ffa6adb5569a3d96071e787bbfdefd45bc5370b75efb461f18",
+  "candidate_sha256": "4be19df4628182ece3c60735702c43796bd82ae1476e3dceac8d43d2f22ecd50",
+  "classes": 24,
+  "variants": 48,
+  "pages": 49,
+  "files": [
+    {
+      "path": "actual.html",
+      "sha256": "511dec9f82fd884f4bf640ca4ec111bb054ef145c384903e4be26321170713c1",
+      "bytes": 3042380
+    },
+    {
+      "path": "content.json",
+      "sha256": "55b1cbd47cf7b5e5ec7c24f875ba8a7a842087ae232eb5eccfaeab040935d8ef",
+      "bytes": 47264
+    },
+    {
+      "path": "design.json",
+      "sha256": "ffc8bce1703d3b1275af81b2bb715526a4dc62164d083eee16193561a7671a73",
+      "bytes": 647
+    },
+    {
+      "path": "ModularUI-24类组件.pptx",
+      "sha256": "4be19df4628182ece3c60735702c43796bd82ae1476e3dceac8d43d2f22ecd50",
+      "bytes": 1665564
+    },
+    {
+      "path": "preview.html",
+      "sha256": "f6f1fbc60b1cc4919faf3d17e486ca0724097ada8c36d50ce4148798843e41b1",
+      "bytes": 1105316
+    },
+    {
+      "path": "README.md",
+      "sha256": "0ce116cac6837f054f8afca993c7842ae64f34f8a8203e0940506224212b5a3e",
+      "bytes": 1199
+    }
+  ],
+  "license": "MIT project originals",
+  "media_parts": [
+    {
+      "part": "ppt/media/image-33-1.png",
+      "sha256": "9a77290f8e7fca1f27b1680033a734ddf2bf4d425f1b9f2099a86d0b254a5da4"
+    },
+    {
+      "part": "ppt/media/image-34-1.png",
+      "sha256": "9a77290f8e7fca1f27b1680033a734ddf2bf4d425f1b9f2099a86d0b254a5da4"
+    },
+    {
+      "part": "ppt/media/image-35-1.png",
+      "sha256": "9a77290f8e7fca1f27b1680033a734ddf2bf4d425f1b9f2099a86d0b254a5da4"
+    },
+    {
+      "part": "ppt/media/image-35-2.png",
+      "sha256": "9a77290f8e7fca1f27b1680033a734ddf2bf4d425f1b9f2099a86d0b254a5da4"
+    },
+    {
+      "part": "ppt/media/image-36-1.png",
+      "sha256": "9a77290f8e7fca1f27b1680033a734ddf2bf4d425f1b9f2099a86d0b254a5da4"
+    },
+    {
+      "part": "ppt/media/image-36-2.png",
+      "sha256": "9a77290f8e7fca1f27b1680033a734ddf2bf4d425f1b9f2099a86d0b254a5da4"
+    },
+    {
+      "part": "ppt/media/image-37-1.png",
+      "sha256": "a707960e4813450b8a89a0c3bb5d526c2f94f3b7c28acf3072dcb2855af0120d"
+    },
+    {
+      "part": "ppt/media/image-37-2.png",
+      "sha256": "f9c42fb8bef552d697049bb03b8c9c2f2aed9029ba9483f2bdec01d32ad2b0b8"
+    },
+    {
+      "part": "ppt/media/image-38-1.png",
+      "sha256": "a707960e4813450b8a89a0c3bb5d526c2f94f3b7c28acf3072dcb2855af0120d"
+    },
+    {
+      "part": "ppt/media/image-39-1.png",
+      "sha256": "f9c42fb8bef552d697049bb03b8c9c2f2aed9029ba9483f2bdec01d32ad2b0b8"
+    },
+    {
+      "part": "ppt/media/image-40-1.png",
+      "sha256": "a707960e4813450b8a89a0c3bb5d526c2f94f3b7c28acf3072dcb2855af0120d"
+    },
+    {
+      "part": "ppt/media/image-41-1.png",
+      "sha256": "a707960e4813450b8a89a0c3bb5d526c2f94f3b7c28acf3072dcb2855af0120d"
+    },
+    {
+      "part": "ppt/media/media-46-1.mp4",
+      "sha256": "d6886296b75c7b7c7eff4ca4d4749064a0d933a77ce04ea90627e917a6322bf5"
+    },
+    {
+      "part": "ppt/media/image-46-3.png",
+      "sha256": "a707960e4813450b8a89a0c3bb5d526c2f94f3b7c28acf3072dcb2855af0120d"
+    },
+    {
+      "part": "ppt/media/media-47-1.mp4",
+      "sha256": "d6886296b75c7b7c7eff4ca4d4749064a0d933a77ce04ea90627e917a6322bf5"
+    },
+    {
+      "part": "ppt/media/image-47-3.png",
+      "sha256": "a707960e4813450b8a89a0c3bb5d526c2f94f3b7c28acf3072dcb2855af0120d"
+    }
+  ],
+  "private_business_assets_included": false
+}

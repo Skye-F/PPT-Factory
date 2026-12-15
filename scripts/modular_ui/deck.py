@@ -19,7 +19,7 @@ LAYOUTS=CONFIG/'layouts.json'
 
 def library_fingerprint():
     files=[CONFIG/n for n in ['components.json','theme.json','layouts.json']]+[ROOT/'schemas/modular-ui.deck.schema.json']
-    files += [Path(__file__).with_name(n) for n in ['deck.py','run.py','template.py','scene.py','assets.py','relations.py','analytics.py','planning.py','media.py','palette.py','html_scene.py','native.cjs']]+[ROOT/'scripts/adapters/approved.py']
+    files += [Path(__file__).with_name(n) for n in ['deck.py','run.py','template.py','scene.py','assets.py','relations.py','analytics.py','planning.py','media.py','palette.py','html_scene.py','native.cjs','identities.py']]+[ROOT/'scripts/adapters/approved.py']
     payload=[(p.relative_to(ROOT).as_posix(),hashlib.sha256(p.read_bytes()).hexdigest()) for p in files]
     return hashlib.sha256(json.dumps(payload,separators=(',',':')).encode()).hexdigest()
 

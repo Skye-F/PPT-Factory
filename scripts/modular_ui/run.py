@@ -11,6 +11,7 @@ import importlib.util
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from modular_ui.deck import compose,design_seed,ROOT,STYLE_ID
 from modular_ui.showcase import inspect_pptx
+from modular_ui.identities import normalize
 from modular_ui.html_scene import render
 sys.path.insert(0,str(ROOT/'scripts'));sys.path.insert(0,str(ROOT/'scripts/adapters'));sys.path.insert(0,str(ROOT/'scripts/workflow'))
 from approved import digest,output_entry,write_json,validate_run_id,snapshot as task_snapshot,generate as generate_approved
@@ -57,8 +58,9 @@ def prepare(store,state,run_id,html_only=False):
         if not package.get('available'):raise RuntimeError('Existing PptxGenJS unavailable; no automatic installation')
         result=subprocess.run([environment['node']['executable'],str(Path(__file__).with_name('native.cjs')),package['path'],str(scene_path),str(candidate)],capture_output=True,timeout=60);(job/'native.log').write_bytes(result.stdout+result.stderr)
         if result.returncode:raise RuntimeError('Native renderer failed; inspect native.log')
+        stage='normalize_native_ids';write_json(job/'native-identities.json',normalize(candidate,scene))
         stage='native_readback';objects=inspect_pptx(candidate,scene);write_json(job/'objects.json',objects)
-        paths=[scene_path,preview,candidate,job/'objects.json',job/'native.log'];render_status='not_run'
+        paths=[scene_path,preview,candidate,job/'objects.json',job/'native.log',job/'native-identities.json'];render_status='not_run'
         if not html_only:
             stage='powerpoint_render';code,report=run_worker(candidate,job/'render')
             if code or report.get('status')!='passed' or report.get('slide_count')!=len(scene['slides']):raise RuntimeError('PowerPoint render failed: '+str(report.get('error',report.get('stage'))))

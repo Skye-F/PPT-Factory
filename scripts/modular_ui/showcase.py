@@ -19,6 +19,7 @@ from modular_ui.analytics import build as build_data
 from modular_ui.planning import build as build_time
 from modular_ui.media import build as build_media
 from modular_ui.html_scene import render
+from modular_ui.identities import normalize
 
 ROOT=Path(__file__).resolve().parents[2]
 CONFIG=ROOT/'design-systems/modular-ui'
@@ -50,6 +51,8 @@ def inspect_pptx(path,scene):
         if len(slidefiles)!=len(scene['slides']):raise ValueError('PPTX page count changed')
         for index,page in enumerate(scene['slides'],1):
             tree=ET.fromstring(archive.read(f'ppt/slides/slide{index}.xml'))
+            identities=[n.attrib['id'] for n in tree.findall('.//p:cNvPr',ns)]
+            if len(identities)!=len(set(identities)):raise ValueError('Native object IDs must be unique within each slide')
             text=[e.text or '' for e in tree.findall('.//a:t',ns)]
             for node in page['elements']:
                 if node['type']=='text' and node['value'] not in '\n'.join(text):raise ValueError('PPTX omitted text')
@@ -143,6 +146,7 @@ def showcase(output,deck_palette=None,batch='all'):
         result=subprocess.run(command,capture_output=True,timeout=60)
         (target/'native.log').write_bytes(result.stdout+result.stderr)
         if result.returncode:raise RuntimeError('Native renderer failed; see native.log')
+        stage='normalize_native_ids';identity_report=normalize(target/'components.pptx',scene);(target/'native-identities.json').write_text(json.dumps(identity_report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         stage='native_readback';objects=inspect_pptx(target/'components.pptx',scene)
         hashes={n:hashlib.sha256((target/n).read_bytes()).hexdigest() for n in ['scene.json','preview.html','components.pptx']}
         report={'stage':'component_showcase','timestamp':datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(),'status':'built_structurally_checked_not_host_or_visually_approved','components':len(specs),'batch':batch,'pages':len(pages),'duration_seconds':round(time.monotonic()-started,3),'files':hashes,'native_objects':objects,'powerpoint':'not_run','visual':'not_run','formal_delivery':'not_approved','palette':palette}

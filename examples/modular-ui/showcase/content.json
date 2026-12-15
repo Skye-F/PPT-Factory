@@ -1,0 +1,1458 @@
+{
+  "deck": {
+    "title": "Modular UI Slides · 24类组件展示",
+    "brand": "PPT-Factory · 原生组件展示",
+    "slides": [
+      {
+        "id": "concept-card-open",
+        "title": "概念卡片 · 开放排布",
+        "page_type": "knowledge",
+        "logic": "concepts",
+        "variant": "open",
+        "data": {
+          "items": [
+            {
+              "title": "目标",
+              "body": "先明确听众要理解什么"
+            },
+            {
+              "title": "证据",
+              "body": "让关键材料可以追溯"
+            },
+            {
+              "title": "表达",
+              "body": "按内容关系选择视觉组件"
+            }
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "concept-card-card",
+        "title": "概念卡片 · 概念分组",
+        "page_type": "knowledge",
+        "logic": "concepts",
+        "variant": "card",
+        "data": {
+          "items": [
+            {
+              "title": "目标",
+              "body": "先明确听众要理解什么"
+            },
+            {
+              "title": "证据",
+              "body": "让关键材料可以追溯"
+            },
+            {
+              "title": "表达",
+              "body": "按内容关系选择视觉组件"
+            }
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "process-loop-horizontal",
+        "title": "流程图与闭环图 · 线性流程",
+        "page_type": "knowledge",
+        "logic": "flow",
+        "variant": "horizontal",
+        "data": {
+          "steps": [
+            "输入",
+            "处理",
+            "核验",
+            "交付"
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "process-loop-closed",
+        "title": "流程图与闭环图 · 闭环流程",
+        "page_type": "knowledge",
+        "logic": "flow",
+        "variant": "closed",
+        "data": {
+          "steps": [
+            "输入",
+            "处理",
+            "核验",
+            "交付"
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "radial-relation-radial",
+        "title": "中心关系图 · 中心辐射",
+        "page_type": "knowledge",
+        "logic": "hub",
+        "variant": "radial",
+        "data": {
+          "root": "可靠交付",
+          "children": [
+            "目标",
+            "材料",
+            "结构",
+            "视觉",
+            "验证"
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "radial-relation-columns",
+        "title": "中心关系图 · 分列关系",
+        "page_type": "knowledge",
+        "logic": "hub",
+        "variant": "columns",
+        "data": {
+          "root": "可靠交付",
+          "children": [
+            "目标",
+            "材料",
+            "结构",
+            "视觉",
+            "验证"
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "file-hierarchy-tree",
+        "title": "文件树与层级图 · 树形层级",
+        "page_type": "knowledge",
+        "logic": "hierarchy",
+        "variant": "tree",
+        "data": {
+          "nodes": [
+            {
+              "id": "r",
+              "label": "项目资料"
+            },
+            {
+              "id": "a",
+              "parent": "r",
+              "label": "输入材料"
+            },
+            {
+              "id": "b",
+              "parent": "r",
+              "label": "制作产物"
+            },
+            {
+              "id": "a1",
+              "parent": "a",
+              "label": "来源记录"
+            },
+            {
+              "id": "b1",
+              "parent": "b",
+              "label": "演示文稿"
+            },
+            {
+              "id": "b2",
+              "parent": "b",
+              "label": "检查证据"
+            }
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "file-hierarchy-columns",
+        "title": "文件树与层级图 · 分列层级",
+        "page_type": "knowledge",
+        "logic": "hierarchy",
+        "variant": "columns",
+        "data": {
+          "nodes": [
+            {
+              "id": "r",
+              "label": "项目资料"
+            },
+            {
+              "id": "a",
+              "parent": "r",
+              "label": "输入材料"
+            },
+            {
+              "id": "b",
+              "parent": "r",
+              "label": "制作产物"
+            },
+            {
+              "id": "a1",
+              "parent": "a",
+              "label": "来源记录"
+            },
+            {
+              "id": "b1",
+              "parent": "b",
+              "label": "演示文稿"
+            },
+            {
+              "id": "b2",
+              "parent": "b",
+              "label": "检查证据"
+            }
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "step-ladder-staircase",
+        "title": "阶梯递进图 · 阶梯递进",
+        "page_type": "knowledge",
+        "logic": "steps",
+        "variant": "staircase",
+        "data": {
+          "steps": [
+            "明确目标",
+            "整理证据",
+            "组织表达",
+            "验证交付"
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "step-ladder-vertical",
+        "title": "阶梯递进图 · 纵向递进",
+        "page_type": "knowledge",
+        "logic": "steps",
+        "variant": "vertical",
+        "data": {
+          "steps": [
+            "明确目标",
+            "整理证据",
+            "组织表达",
+            "验证交付"
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "org-chart-top-down",
+        "title": "组织架构图 · 纵向组织结构",
+        "page_type": "knowledge",
+        "logic": "organisation",
+        "variant": "top-down",
+        "data": {
+          "nodes": [
+            {
+              "id": "r",
+              "label": "项目负责人"
+            },
+            {
+              "id": "a",
+              "parent": "r",
+              "label": "内容制作"
+            },
+            {
+              "id": "b",
+              "parent": "r",
+              "label": "质量检查"
+            },
+            {
+              "id": "a1",
+              "parent": "a",
+              "label": "资料整理"
+            },
+            {
+              "id": "a2",
+              "parent": "a",
+              "label": "视觉制作"
+            },
+            {
+              "id": "b1",
+              "parent": "b",
+              "label": "独立复核"
+            }
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "org-chart-left-right",
+        "title": "组织架构图 · 横向组织结构",
+        "page_type": "knowledge",
+        "logic": "organisation",
+        "variant": "left-right",
+        "data": {
+          "nodes": [
+            {
+              "id": "r",
+              "label": "项目负责人"
+            },
+            {
+              "id": "a",
+              "parent": "r",
+              "label": "内容制作"
+            },
+            {
+              "id": "b",
+              "parent": "r",
+              "label": "质量检查"
+            },
+            {
+              "id": "a1",
+              "parent": "a",
+              "label": "资料整理"
+            },
+            {
+              "id": "a2",
+              "parent": "a",
+              "label": "视觉制作"
+            },
+            {
+              "id": "b1",
+              "parent": "b",
+              "label": "独立复核"
+            }
+          ]
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "data-chart-bar",
+        "title": "数据统计图表 · 柱状对比",
+        "page_type": "data",
+        "logic": "series",
+        "variant": "bar",
+        "data": {
+          "labels": [
+            "A组",
+            "B组",
+            "C组",
+            "D组"
+          ],
+          "values": [
+            24,
+            40,
+            32,
+            52
+          ],
+          "unit": "条（合成）",
+          "source": "公开合成示例，非企业业绩"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "data-chart-line",
+        "title": "数据统计图表 · 折线趋势",
+        "page_type": "data",
+        "logic": "series",
+        "variant": "line",
+        "data": {
+          "labels": [
+            "A组",
+            "B组",
+            "C组",
+            "D组"
+          ],
+          "values": [
+            24,
+            40,
+            32,
+            52
+          ],
+          "unit": "条（合成）",
+          "source": "公开合成示例，非企业业绩"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "kpi-dashboard-tiles",
+        "title": "KPI指标仪表盘 · 指标分组",
+        "page_type": "data",
+        "logic": "metrics",
+        "variant": "tiles",
+        "data": {
+          "metrics": [
+            {
+              "label": "已整理",
+              "value": 72,
+              "target": 100,
+              "unit": "份"
+            },
+            {
+              "label": "已复核",
+              "value": 48,
+              "target": 60,
+              "unit": "份"
+            },
+            {
+              "label": "已交付",
+              "value": 30,
+              "target": 40,
+              "unit": "份"
+            }
+          ],
+          "unit": "按各指标标注",
+          "source": "公开合成示例，非实际目标"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "kpi-dashboard-band",
+        "title": "KPI指标仪表盘 · 横向指标",
+        "page_type": "data",
+        "logic": "metrics",
+        "variant": "band",
+        "data": {
+          "metrics": [
+            {
+              "label": "已整理",
+              "value": 72,
+              "target": 100,
+              "unit": "份"
+            },
+            {
+              "label": "已复核",
+              "value": 48,
+              "target": 60,
+              "unit": "份"
+            },
+            {
+              "label": "已交付",
+              "value": 30,
+              "target": 40,
+              "unit": "份"
+            }
+          ],
+          "unit": "按各指标标注",
+          "source": "公开合成示例，非实际目标"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "matrix-quadrants-quadrants",
+        "title": "矩阵及四象限图 · 坐标四象限",
+        "page_type": "data",
+        "logic": "quadrants",
+        "variant": "quadrants",
+        "data": {
+          "x_label": "投入",
+          "y_label": "影响",
+          "points": [
+            {
+              "label": "方向A",
+              "x": 0.2,
+              "y": 0.78
+            },
+            {
+              "label": "方向B",
+              "x": 0.8,
+              "y": 0.75
+            },
+            {
+              "label": "方向C",
+              "x": 0.25,
+              "y": 0.2
+            },
+            {
+              "label": "方向D",
+              "x": 0.78,
+              "y": 0.22
+            }
+          ],
+          "unit": "归一化分值",
+          "source": "公开合成坐标，无业务优劣结论"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "matrix-quadrants-grouped",
+        "title": "矩阵及四象限图 · 分组读数",
+        "page_type": "data",
+        "logic": "quadrants",
+        "variant": "grouped",
+        "data": {
+          "x_label": "投入",
+          "y_label": "影响",
+          "points": [
+            {
+              "label": "方向A",
+              "x": 0.2,
+              "y": 0.78
+            },
+            {
+              "label": "方向B",
+              "x": 0.8,
+              "y": 0.75
+            },
+            {
+              "label": "方向C",
+              "x": 0.25,
+              "y": 0.2
+            },
+            {
+              "label": "方向D",
+              "x": 0.78,
+              "y": 0.22
+            }
+          ],
+          "unit": "归一化分值",
+          "source": "公开合成坐标，无业务优劣结论"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "funnel-trapezoids",
+        "title": "漏斗图 · 梯形漏斗",
+        "page_type": "data",
+        "logic": "conversion",
+        "variant": "trapezoids",
+        "data": {
+          "labels": [
+            "进入",
+            "筛选",
+            "确认",
+            "完成"
+          ],
+          "values": [
+            120,
+            90,
+            60,
+            30
+          ],
+          "unit": "项（合成）",
+          "source": "公开合成流程，非转化业绩"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "funnel-bars",
+        "title": "漏斗图 · 条形漏斗",
+        "page_type": "data",
+        "logic": "conversion",
+        "variant": "bars",
+        "data": {
+          "labels": [
+            "进入",
+            "筛选",
+            "确认",
+            "完成"
+          ],
+          "values": [
+            120,
+            90,
+            60,
+            30
+          ],
+          "unit": "项（合成）",
+          "source": "公开合成流程，非转化业绩"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "heatmap-grid",
+        "title": "热力图 · 矩阵热力",
+        "page_type": "data",
+        "logic": "heat",
+        "variant": "grid",
+        "data": {
+          "rows": [
+            "维度A",
+            "维度B",
+            "维度C"
+          ],
+          "columns": [
+            "组1",
+            "组2",
+            "组3",
+            "组4"
+          ],
+          "values": [
+            [
+              20,
+              45,
+              70,
+              85
+            ],
+            [
+              35,
+              60,
+              55,
+              90
+            ],
+            [
+              75,
+              40,
+              65,
+              30
+            ]
+          ],
+          "unit": "分（0—100）",
+          "source": "公开合成矩阵，颜色不判定好坏"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "heatmap-row-bands",
+        "title": "热力图 · 行分组热力",
+        "page_type": "data",
+        "logic": "heat",
+        "variant": "row-bands",
+        "data": {
+          "rows": [
+            "维度A",
+            "维度B",
+            "维度C"
+          ],
+          "columns": [
+            "组1",
+            "组2",
+            "组3",
+            "组4"
+          ],
+          "values": [
+            [
+              20,
+              45,
+              70,
+              85
+            ],
+            [
+              35,
+              60,
+              55,
+              90
+            ],
+            [
+              75,
+              40,
+              65,
+              30
+            ]
+          ],
+          "unit": "分（0—100）",
+          "source": "公开合成矩阵，颜色不判定好坏"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "ranking-score-bars",
+        "title": "排名及评分对比图 · 条形排名",
+        "page_type": "data",
+        "logic": "rank",
+        "variant": "bars",
+        "data": {
+          "items": [
+            {
+              "label": "方案A",
+              "value": 86
+            },
+            {
+              "label": "方案B",
+              "value": 71
+            },
+            {
+              "label": "方案C",
+              "value": 54
+            },
+            {
+              "label": "方案D",
+              "value": 42
+            }
+          ],
+          "unit": "分",
+          "source": "公开合成评分，非实际推荐"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "ranking-score-dots",
+        "title": "排名及评分对比图 · 点阵排名",
+        "page_type": "data",
+        "logic": "rank",
+        "variant": "dots",
+        "data": {
+          "items": [
+            {
+              "label": "方案A",
+              "value": 86
+            },
+            {
+              "label": "方案B",
+              "value": 71
+            },
+            {
+              "label": "方案C",
+              "value": 54
+            },
+            {
+              "label": "方案D",
+              "value": 42
+            }
+          ],
+          "unit": "分",
+          "source": "公开合成评分，非实际推荐"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "timeline-horizontal",
+        "title": "时间轴 · 日历时间间隔",
+        "page_type": "knowledge",
+        "logic": "chronology",
+        "variant": "horizontal",
+        "data": {
+          "events": [
+            {
+              "date": "2027-01-04",
+              "label": "明确目标"
+            },
+            {
+              "date": "2027-01-11",
+              "label": "内容确认"
+            },
+            {
+              "date": "2027-01-18",
+              "label": "视觉检查"
+            },
+            {
+              "date": "2027-01-25",
+              "label": "交付归档"
+            }
+          ],
+          "source": "公开合成日程，非实际项目排期"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "timeline-vertical",
+        "title": "时间轴 · 事件顺序",
+        "page_type": "knowledge",
+        "logic": "chronology",
+        "variant": "vertical",
+        "data": {
+          "events": [
+            {
+              "date": "2027-01-04",
+              "label": "明确目标"
+            },
+            {
+              "date": "2027-01-11",
+              "label": "内容确认"
+            },
+            {
+              "date": "2027-01-18",
+              "label": "视觉检查"
+            },
+            {
+              "date": "2027-01-25",
+              "label": "交付归档"
+            }
+          ],
+          "source": "公开合成日程，非实际项目排期"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "gantt-bars",
+        "title": "甘特图 · 任务条形",
+        "page_type": "knowledge",
+        "logic": "schedule",
+        "variant": "bars",
+        "data": {
+          "tasks": [
+            {
+              "label": "资料整理",
+              "lane": "内容",
+              "start": "2027-01-04",
+              "end": "2027-01-08"
+            },
+            {
+              "label": "内容确认",
+              "lane": "内容",
+              "start": "2027-01-11",
+              "end": "2027-01-15"
+            },
+            {
+              "label": "视觉设计",
+              "lane": "制作",
+              "start": "2027-01-11",
+              "end": "2027-01-15"
+            },
+            {
+              "label": "原生制作",
+              "lane": "制作",
+              "start": "2027-01-18",
+              "end": "2027-01-22"
+            }
+          ],
+          "source": "公开合成任务，含结束日和周末"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "gantt-swimlane",
+        "title": "甘特图 · 分组泳道",
+        "page_type": "knowledge",
+        "logic": "schedule",
+        "variant": "swimlane",
+        "data": {
+          "tasks": [
+            {
+              "label": "资料整理",
+              "lane": "内容",
+              "start": "2027-01-04",
+              "end": "2027-01-08"
+            },
+            {
+              "label": "内容确认",
+              "lane": "内容",
+              "start": "2027-01-11",
+              "end": "2027-01-15"
+            },
+            {
+              "label": "视觉设计",
+              "lane": "制作",
+              "start": "2027-01-11",
+              "end": "2027-01-15"
+            },
+            {
+              "label": "原生制作",
+              "lane": "制作",
+              "start": "2027-01-18",
+              "end": "2027-01-22"
+            }
+          ],
+          "source": "公开合成任务，含结束日和周末"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "strategic-roadmap-columns",
+        "title": "战略路线图 · 分阶段路线",
+        "page_type": "knowledge",
+        "logic": "roadmap",
+        "variant": "columns",
+        "data": {
+          "phases": [
+            {
+              "label": "目标对齐",
+              "period": "阶段一",
+              "items": [
+                "明确受众",
+                "确认材料"
+              ]
+            },
+            {
+              "label": "试点验证",
+              "period": "阶段二",
+              "items": [
+                "制作样张",
+                "收集反馈"
+              ]
+            },
+            {
+              "label": "扩展应用",
+              "period": "阶段三",
+              "items": [
+                "复用组件",
+                "记录质量"
+              ]
+            }
+          ],
+          "source": "公开结构示意，非企业战略承诺"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "strategic-roadmap-lanes",
+        "title": "战略路线图 · 跨阶段路线",
+        "page_type": "knowledge",
+        "logic": "roadmap",
+        "variant": "lanes",
+        "data": {
+          "phases": [
+            {
+              "label": "目标对齐",
+              "period": "阶段一",
+              "items": [
+                "明确受众",
+                "确认材料"
+              ]
+            },
+            {
+              "label": "试点验证",
+              "period": "阶段二",
+              "items": [
+                "制作样张",
+                "收集反馈"
+              ]
+            },
+            {
+              "label": "扩展应用",
+              "period": "阶段三",
+              "items": [
+                "复用组件",
+                "记录质量"
+              ]
+            }
+          ],
+          "source": "公开结构示意，非企业战略承诺"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "pyramid-triangle",
+        "title": "战略金字塔 · 金字塔层级",
+        "page_type": "knowledge",
+        "logic": "pyramid",
+        "variant": "triangle",
+        "data": {
+          "levels": [
+            {
+              "label": "方向层",
+              "body": "明确共同目标与边界"
+            },
+            {
+              "label": "策略层",
+              "body": "选择实现目标的路径"
+            },
+            {
+              "label": "执行层",
+              "body": "落实行动并保留证据"
+            }
+          ],
+          "source": "公开层级示意，非实际组织战略"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "pyramid-stacked",
+        "title": "战略金字塔 · 堆叠层级",
+        "page_type": "knowledge",
+        "logic": "pyramid",
+        "variant": "stacked",
+        "data": {
+          "levels": [
+            {
+              "label": "方向层",
+              "body": "明确共同目标与边界"
+            },
+            {
+              "label": "策略层",
+              "body": "选择实现目标的路径"
+            },
+            {
+              "label": "执行层",
+              "body": "落实行动并保留证据"
+            }
+          ],
+          "source": "公开层级示意，非实际组织战略"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "interface-annotation-pins",
+        "title": "软件界面标注 · 截图旁注",
+        "page_type": "software",
+        "logic": "annotate",
+        "variant": "pins",
+        "data": {
+          "image": "examples/modular-ui/assets/interface.png",
+          "annotations": [
+            {
+              "label": "切换查看尺寸",
+              "point": [
+                0.2,
+                0.105
+              ],
+              "bounds": [
+                0.143,
+                0.091,
+                0.114,
+                0.028
+              ]
+            }
+          ],
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "interface-annotation-sidecar",
+        "title": "软件界面标注 · 截图与说明",
+        "page_type": "software",
+        "logic": "annotate",
+        "variant": "sidecar",
+        "data": {
+          "image": "examples/modular-ui/assets/interface.png",
+          "annotations": [
+            {
+              "label": "切换查看尺寸",
+              "point": [
+                0.2,
+                0.105
+              ],
+              "bounds": [
+                0.143,
+                0.091,
+                0.114,
+                0.028
+              ]
+            }
+          ],
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "zoom-detail-inset",
+        "title": "局部放大图 · 原图内放大",
+        "page_type": "software",
+        "logic": "detail",
+        "variant": "inset",
+        "data": {
+          "image": "examples/modular-ui/assets/interface.png",
+          "focus": [
+            0.14,
+            0.085,
+            0.13,
+            0.045
+          ],
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "zoom-detail-split",
+        "title": "局部放大图 · 原图与局部并列",
+        "page_type": "software",
+        "logic": "detail",
+        "variant": "split",
+        "data": {
+          "image": "examples/modular-ui/assets/interface.png",
+          "focus": [
+            0.14,
+            0.085,
+            0.13,
+            0.045
+          ],
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "before-after-side-by-side",
+        "title": "前后成果对比 · 同页对比",
+        "page_type": "comparison",
+        "logic": "comparison",
+        "variant": "side-by-side",
+        "data": {
+          "before": "examples/modular-ui/assets/before.png",
+          "after": "examples/modular-ui/assets/after.png",
+          "before_label": "横向时间轴",
+          "after_label": "纵向时间轴",
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "before-after-separate",
+        "title": "前后成果对比 · 独立大图",
+        "page_type": "comparison",
+        "logic": "comparison",
+        "variant": "separate",
+        "data": {
+          "before": "examples/modular-ui/assets/before.png",
+          "after": "examples/modular-ui/assets/after.png",
+          "before_label": "横向时间轴",
+          "after_label": "纵向时间轴",
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "full-result-contain",
+        "title": "全幅成果展示 · 完整原图",
+        "page_type": "full-result",
+        "logic": "showcase",
+        "variant": "contain",
+        "data": {
+          "image": "examples/modular-ui/assets/before.png",
+          "caption": "原生时间轴渲染",
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "full-result-caption",
+        "title": "全幅成果展示 · 大图与说明",
+        "page_type": "full-result",
+        "logic": "showcase",
+        "variant": "caption",
+        "data": {
+          "image": "examples/modular-ui/assets/before.png",
+          "caption": "原生时间轴渲染",
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "prompt-panel-blocks",
+        "title": "提示词展示区 · 分段提示词",
+        "page_type": "knowledge",
+        "logic": "prompt",
+        "variant": "blocks",
+        "data": {
+          "sections": [
+            {
+              "label": "目标",
+              "text": "整理公开资料，形成三点结论。"
+            },
+            {
+              "label": "证据",
+              "text": "每点标注资料来源和未知项。"
+            },
+            {
+              "label": "输出",
+              "text": "先给结构，再确认视觉方向。"
+            }
+          ],
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "prompt-panel-annotated",
+        "title": "提示词展示区 · 分组提示词",
+        "page_type": "knowledge",
+        "logic": "prompt",
+        "variant": "annotated",
+        "data": {
+          "sections": [
+            {
+              "label": "目标",
+              "text": "整理公开资料，形成三点结论。"
+            },
+            {
+              "label": "证据",
+              "text": "每点标注资料来源和未知项。"
+            },
+            {
+              "label": "输出",
+              "text": "先给结构，再确认视觉方向。"
+            }
+          ],
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "ai-conversation-bubbles",
+        "title": "AI对话展示组件 · 顺序问答",
+        "page_type": "knowledge",
+        "logic": "dialogue",
+        "variant": "bubbles",
+        "data": {
+          "messages": [
+            {
+              "role": "user",
+              "text": "请先检查资料还缺什么。"
+            },
+            {
+              "role": "assistant",
+              "text": "请补充听众、时间和可公开的证据。"
+            },
+            {
+              "role": "user",
+              "text": "先使用公开示例演示结构。"
+            },
+            {
+              "role": "assistant",
+              "text": "以下展示对话结构，不代表真实业务结果。"
+            }
+          ],
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "ai-conversation-columns",
+        "title": "AI对话展示组件 · 成对问答",
+        "page_type": "knowledge",
+        "logic": "dialogue",
+        "variant": "columns",
+        "data": {
+          "messages": [
+            {
+              "role": "user",
+              "text": "请先检查资料还缺什么。"
+            },
+            {
+              "role": "assistant",
+              "text": "请补充听众、时间和可公开的证据。"
+            },
+            {
+              "role": "user",
+              "text": "先使用公开示例演示结构。"
+            },
+            {
+              "role": "assistant",
+              "text": "以下展示对话结构，不代表真实业务结果。"
+            }
+          ],
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "video-poster",
+        "title": "视频展示组件 · 大幅视频",
+        "page_type": "software",
+        "logic": "video",
+        "variant": "poster",
+        "data": {
+          "video": "examples/modular-ui/assets/component-preview.mp4",
+          "poster": "examples/modular-ui/assets/before.png",
+          "caption": "本系统两页原生组件导出的2秒演示视频",
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "video-caption",
+        "title": "视频展示组件 · 视频与说明",
+        "page_type": "software",
+        "logic": "video",
+        "variant": "caption",
+        "data": {
+          "video": "examples/modular-ui/assets/component-preview.mp4",
+          "poster": "examples/modular-ui/assets/before.png",
+          "caption": "本系统两页原生组件导出的2秒演示视频",
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "comparison-table-plain",
+        "title": "结构化对比表 · 结构化对比",
+        "page_type": "comparison",
+        "logic": "table",
+        "variant": "plain",
+        "data": {
+          "headers": [
+            "维度",
+            "并排展示",
+            "独立演示页"
+          ],
+          "rows": [
+            [
+              "上下文",
+              "一页对照",
+              "一页聚焦"
+            ],
+            [
+              "图片比例",
+              "空间受限时披露",
+              "大图优先"
+            ],
+            [
+              "编辑方式",
+              "原图独立可替换",
+              "原图独立可替换"
+            ]
+          ],
+          "widths": [
+            0.25,
+            0.375,
+            0.375
+          ],
+          "highlight_row": 1,
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      },
+      {
+        "id": "comparison-table-highlight",
+        "title": "结构化对比表 · 重点行对比",
+        "page_type": "comparison",
+        "logic": "table",
+        "variant": "highlight",
+        "data": {
+          "headers": [
+            "维度",
+            "并排展示",
+            "独立演示页"
+          ],
+          "rows": [
+            [
+              "上下文",
+              "一页对照",
+              "一页聚焦"
+            ],
+            [
+              "图片比例",
+              "空间受限时披露",
+              "大图优先"
+            ],
+            [
+              "编辑方式",
+              "原图独立可替换",
+              "原图独立可替换"
+            ]
+          ],
+          "widths": [
+            0.25,
+            0.375,
+            0.375
+          ],
+          "highlight_row": 1,
+          "source": "PPT-Factory原创公开示例；非业务成果"
+        },
+        "notes": "公开原生组件展示。文字、常规形状、数据图表和表格为原生对象；图像与视频为独立媒体。内部测试确认不代表用户业务稿批准。",
+        "sources": [
+          "PPT-Factory原创公开组件与素材；非企业数据"
+        ]
+      }
+    ]
+  }
+}

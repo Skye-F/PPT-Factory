@@ -1,0 +1,12 @@
+{
+  "spec": {
+    "style": "modular-ui:v1",
+    "library_fingerprint": "e578b938355ca3ffa6adb5569a3d96071e787bbfdefd45bc5370b75efb461f18",
+    "asset_bindings": {
+      "examples/modular-ui/assets/interface.png": "9a77290f8e7fca1f27b1680033a734ddf2bf4d425f1b9f2099a86d0b254a5da4",
+      "examples/modular-ui/assets/before.png": "a707960e4813450b8a89a0c3bb5d526c2f94f3b7c28acf3072dcb2855af0120d",
+      "examples/modular-ui/assets/after.png": "f9c42fb8bef552d697049bb03b8c9c2f2aed9029ba9483f2bdec01d32ad2b0b8",
+      "examples/modular-ui/assets/component-preview.mp4": "d6886296b75c7b7c7eff4ca4d4749064a0d933a77ce04ea90627e917a6322bf5"
+    }
+  }
+}

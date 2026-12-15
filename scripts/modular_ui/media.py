@@ -97,7 +97,7 @@ def build(kind,data,variant,colors,title):
             return pages
         for i,(asset,label) in enumerate(zip(assets,labels)):
             x=64+i*588;p.text(label,x,174,564,40,20,bold=True);picture(p,asset,(x,226,564,400))
-        note(p,'同尺度容器、原比例；并排显示空间不足时，选择 separate 拆为两页。')
+        note(p,'同尺度容器、原比例；并排显示空间不足时，选择独立大图拆为两页。')
     elif kind=='prompt-panel':
         sections=data['sections']
         for i,item in enumerate(sections):

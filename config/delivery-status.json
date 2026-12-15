@@ -86,9 +86,9 @@
       "id": "modular-ui",
       "name": "内容驱动模块化视觉系统",
       "entry": "scripts/modular_ui/run.py",
-      "status": "in_progress",
-      "evidence": "docs/implementation/20261215_1750_PPT-Factory_R02M4交接.md",
-      "limits": "M1/M2组件及M3布局确认链已发布；M4主动引导、素材识别和自有设计Skill已本地/独立行为验，M5培训应用及完整QA待完成；新宿主发现/WorkBuddy调用另验"
+      "status": "software_verified_host_separate",
+      "evidence": "docs/implementation/20261215_1930_PPT-Factory_R02M5验收与交接.md",
+      "limits": "M1—M5软件/真实PowerPoint/独立复核通过；24类48变体49页公开展示及私有培训另存回归，配色随整稿/模板、组件随内容；WorkBuddy/接收方/真人标准试点未验"
     },
     {
       "id": "workbuddy",
