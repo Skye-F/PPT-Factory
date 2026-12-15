@@ -1060,8 +1060,388 @@
         "输入过密时拒绝并提示拆页，不静默裁切"
       ],
       "verification": "data 12-page native/browser/PowerPoint; full M5 integration pending"
+    },
+    {
+      "id": "timeline",
+      "version": "1.0.0",
+      "batch": "time",
+      "name": "时间轴",
+      "when": "有真实日期与先后顺序的里程碑。",
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "parameter_rules": "2—5事件，日期合法且非递减；horizontal按日历间距且拒绝密集/同日，vertical仅按事件顺序等距并明示。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "date",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "events",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "events": [
+          {
+            "date": "2027-01-04",
+            "label": "明确目标"
+          },
+          {
+            "date": "2027-01-11",
+            "label": "内容确认"
+          },
+          {
+            "date": "2027-01-18",
+            "label": "视觉检查"
+          },
+          {
+            "date": "2027-01-25",
+            "label": "交付归档"
+          }
+        ],
+        "source": "公开合成日程，非实际项目排期"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "native_text",
+        "native_shape",
+        "native_line"
+      ],
+      "limits": [
+        "真实日期不会为避让而移动；布局过密拒绝/拆页",
+        "顺序与层级不等同量化面积或真实业务成果"
+      ],
+      "verification": "time 8-page browser/native/PowerPoint, full M5 integration pending"
+    },
+    {
+      "id": "gantt",
+      "version": "1.0.0",
+      "batch": "time",
+      "name": "甘特图",
+      "when": "按日历日期查看任务时长与泳道。",
+      "variants": [
+        "bars",
+        "swimlane"
+      ],
+      "parameter_rules": "2—5任务，结束≥开始，总跨度≤366日；bars每任务一行，swimlane最多三泳道且同泳道不能日期重叠；过密拒绝拆页。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10,
+                  "pattern": "\\S"
+                },
+                "lane": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8,
+                  "pattern": "\\S"
+                },
+                "start": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "end": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                }
+              },
+              "required": [
+                "label",
+                "lane",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "tasks",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "tasks": [
+          {
+            "label": "资料整理",
+            "lane": "内容",
+            "start": "2027-01-04",
+            "end": "2027-01-08"
+          },
+          {
+            "label": "内容确认",
+            "lane": "内容",
+            "start": "2027-01-11",
+            "end": "2027-01-15"
+          },
+          {
+            "label": "视觉设计",
+            "lane": "制作",
+            "start": "2027-01-11",
+            "end": "2027-01-15"
+          },
+          {
+            "label": "原生制作",
+            "lane": "制作",
+            "start": "2027-01-18",
+            "end": "2027-01-22"
+          }
+        ],
+        "source": "公开合成任务，含结束日和周末"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "native_text",
+        "native_shape",
+        "native_line"
+      ],
+      "limits": [
+        "真实日期不会为避让而移动；布局过密拒绝/拆页",
+        "顺序与层级不等同量化面积或真实业务成果"
+      ],
+      "verification": "time 8-page browser/native/PowerPoint, full M5 integration pending"
+    },
+    {
+      "id": "strategic-roadmap",
+      "version": "1.0.0",
+      "batch": "time",
+      "name": "战略路线图",
+      "when": "阶段与行动的顺序关系，不伪造日期。",
+      "variants": [
+        "columns",
+        "lanes"
+      ],
+      "parameter_rules": "2—4阶段，各1—3行动；只编码输入顺序，period为已给文本，不等同真实时长。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "phases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12,
+                  "pattern": "\\S"
+                },
+                "period": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12,
+                  "pattern": "\\S"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16,
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "label",
+                "period",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "phases",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "phases": [
+          {
+            "label": "目标对齐",
+            "period": "阶段一",
+            "items": [
+              "明确受众",
+              "确认材料"
+            ]
+          },
+          {
+            "label": "试点验证",
+            "period": "阶段二",
+            "items": [
+              "制作样张",
+              "收集反馈"
+            ]
+          },
+          {
+            "label": "扩展应用",
+            "period": "阶段三",
+            "items": [
+              "复用组件",
+              "记录质量"
+            ]
+          }
+        ],
+        "source": "公开结构示意，非企业战略承诺"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "native_text",
+        "native_shape",
+        "native_line"
+      ],
+      "limits": [
+        "真实日期不会为避让而移动；布局过密拒绝/拆页",
+        "顺序与层级不等同量化面积或真实业务成果"
+      ],
+      "verification": "time 8-page browser/native/PowerPoint, full M5 integration pending"
+    },
+    {
+      "id": "pyramid",
+      "version": "1.0.0",
+      "batch": "time",
+      "name": "战略金字塔",
+      "when": "策略层级与分解，面积不代表数量。",
+      "variants": [
+        "triangle",
+        "stacked"
+      ],
+      "parameter_rules": "3—5层，按输入从上到下；triangle为原生三角形/分隔线/标注，stacked为分层矩形；不作面积量化。",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12,
+                  "pattern": "\\S"
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "label",
+                "body"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 3,
+            "maxItems": 5
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "levels",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "levels": [
+          {
+            "label": "方向层",
+            "body": "明确共同目标与边界"
+          },
+          {
+            "label": "策略层",
+            "body": "选择实现目标的路径"
+          },
+          {
+            "label": "执行层",
+            "body": "落实行动并保留证据"
+          }
+        ],
+        "source": "公开层级示意，非实际组织战略"
+      },
+      "implementation": "batch_verified",
+      "native_editability": [
+        "native_text",
+        "native_shape",
+        "native_line"
+      ],
+      "limits": [
+        "真实日期不会为避让而移动；布局过密拒绝/拆页",
+        "顺序与层级不等同量化面积或真实业务成果"
+      ],
+      "verification": "time 8-page browser/native/PowerPoint, full M5 integration pending"
     }
   ],
-  "batch_verified_count": 12,
-  "remaining_unimplemented_count": 12
+  "batch_verified_count": 16,
+  "remaining_unimplemented_count": 8
 }

@@ -32,6 +32,10 @@ def render(scene):
                 style+=f'font-family:"{esc(n["fontFace"])}",Arial,sans-serif;font-size:{n["fontSize"]}pt;color:{n["color"]};font-weight:{700 if n["bold"] else 400};text-align:{n["align"]};'
                 nodes.append(f'<div class="scene-text" data-node="{name}" style="{esc(style)}">{esc(n["value"])}</div>')
             elif n['type']=='shape':
+                if n['shape']=='triangle':
+                    w,h=n['w'],n['h']
+                    nodes.append(f'<svg class="scene-shape" data-node="{name}" viewBox="0 0 {w} {h}" style="{esc(style)}"><polygon points="{w/2},0 {w},{h} 0,{h}" fill="{n["fill"]}" stroke="{n["stroke"]}"/></svg>')
+                    continue
                 if n['shape']=='trapezoid':
                     w,h=n['w'],n['h']
                     inset=n['trapezoid_inset_px']

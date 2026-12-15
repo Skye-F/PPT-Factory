@@ -14,21 +14,21 @@ function stage(name,detail={}){fs.appendFileSync(out+'/stages.jsonl',JSON.string
   const measurements=[];
   for(const [name,width,height] of [['desktop',1440,1000],['tablet',820,1180],['phone',390,844]]){
    stage('viewport',{name,width,height});await page.setViewportSize({width,height});await page.goto(pathToFileURL(file).href,{timeout:10000});
-   assert.equal(await page.locator('.canvas').count(),12);
+   assert.equal(await page.locator('.canvas').count(),scene.slides.length);
    const wrongFonts=await page.evaluate(expected=>[...document.querySelectorAll('.scene-text')].filter(e=>Math.abs(parseFloat(getComputedStyle(e).fontSize)-expected[e.dataset.node])>.1).map(e=>e.dataset.node),textSizes);
    assert.deepEqual(wrongFonts,[],'HTML point size must match the shared native scene');
    const over=await page.evaluate(()=>[...document.querySelectorAll('.scene-text')].filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1).map(e=>({id:e.dataset.node,text:e.textContent,h:e.clientHeight,scroll:e.scrollHeight})));
    assert.deepEqual(over,[],'Text must fit without clipping');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(name==='desktop'){
-    for(let i=0;i<12;i++){stage('screenshot',{page:i+1});await page.locator('.frame').nth(i).screenshot({path:out+'/page-'+String(i+1).padStart(2,'0')+'.png',timeout:8000})}
-   }else await page.locator('.frame').nth(4).screenshot({path:out+'/'+name+'.png'});
+    for(let i=0;i<scene.slides.length;i++){stage('screenshot',{page:i+1});await page.locator('.frame').nth(i).screenshot({path:out+'/page-'+String(i+1).padStart(2,'0')+'.png',timeout:8000})}
+   }else await page.locator('.frame').nth(Math.min(4,scene.slides.length-1)).screenshot({path:out+'/'+name+'.png'});
    await page.selectOption('#view','natural');
    if(name==='phone')assert.ok(await page.locator('.frame').first().evaluate(e=>{e.scrollLeft=400;return e.scrollLeft>0}));
    measurements.push({viewport:name,text_clipping:over.length,fit:'thumbnail',natural_pan:'available'});
   }
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
-  fs.writeFileSync(out+'/browser.json',JSON.stringify({status:'passed',pages:12,measurements,errors,external_requests:requests,visual:'separate'},null,2));
+  fs.writeFileSync(out+'/browser.json',JSON.stringify({status:'passed',pages:scene.slides.length,measurements,errors,external_requests:requests,visual:'separate'},null,2));
   stage('complete');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

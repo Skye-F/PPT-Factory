@@ -34,12 +34,13 @@ def resolve(fallback,template=None,deck=None,override=None):
         colors['surface']=colors['paper'];sources['surface']='derived_from_selected_background'
     variables=dict(colors)
     muted=blend(colors['ink'],colors['paper'],.8)
-    variables['muted']=muted if contrast(muted,colors['paper'])>=4.5 else colors['ink']
+    variables['muted']=muted if min(contrast(muted,colors[s]) for s in ['paper','surface'])>=4.5 else colors['ink']
     variables['border']=blend(colors['ink'],colors['paper'],.22)
     # Preserve brand accents as fills; use readable text/connector colours separately.
     for role in ['knowledge','execution','notice']:
-        variables[role+'-text']=colors[role] if contrast(colors[role],colors['paper'])>=4.5 else colors['ink']
-        variables[role+'-stroke']=colors[role] if contrast(colors[role],colors['paper'])>=3 else colors['ink']
+        variables[role+'-text']=colors[role] if min(contrast(colors[role],colors[s]) for s in ['paper','surface'])>=4.5 else colors['ink']
+        variables[role+'-stroke']=colors[role] if min(contrast(colors[role],colors[s]) for s in ['paper','surface'])>=3 else colors['ink']
     return {'colors':colors,'css_variables':variables,'sources':sources,
             'policy':'explicit override > established deck palette > template mapping > example fallback',
-            'template_extraction':'not_performed_here; template input is a reviewed semantic mapping'}
+            'template_extraction':'not_performed_here; template input is a reviewed semantic mapping',
+            'readability_policy':'derived text/muted >=4.5 and connectors >=3 on both paper and surface; original brand fills retained'}

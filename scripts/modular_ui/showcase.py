@@ -15,6 +15,7 @@ from jsonschema import Draft202012Validator
 from palette import resolve
 from relations import build
 from analytics import build as build_data
+from planning import build as build_time
 from html_scene import render
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -35,7 +36,7 @@ def component(identity,data,variant,colors):
     if variant not in spec['variants']:raise ValueError('Unknown component variant')
     for error in Draft202012Validator(spec['schema']).iter_errors(data):
         raise ValueError('Parameter '+'.'.join(map(str,error.absolute_path))+': violates '+str(error.validator))
-    builder=build_data if spec.get('batch')=='data' else build
+    builder=build_data if spec.get('batch')=='data' else build_time if spec.get('batch')=='time' else build
     return builder(identity,data,variant,colors,spec['name'])
 
 

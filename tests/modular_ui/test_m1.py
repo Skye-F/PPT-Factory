@@ -25,6 +25,13 @@ class Foundation(unittest.TestCase):
         self.assertEqual(dark['colors']['paper'],'#141B23')
         light=preview.resolve(fallback,override={'notice':'#FFEE99'})
         self.assertEqual(light['css_variables']['notice-text'],light['colors']['ink'])
+        from palette import contrast
+        for resolved in [result,dark,light,preview.resolve(fallback)]:
+            for surface in ['paper','surface']:
+                for role in ['knowledge','execution','notice']:
+                    self.assertGreaterEqual(contrast(resolved['css_variables'][role+'-text'],resolved['colors'][surface]),4.5)
+                    self.assertGreaterEqual(contrast(resolved['css_variables'][role+'-stroke'],resolved['colors'][surface]),3)
+                self.assertGreaterEqual(contrast(resolved['css_variables']['muted'],resolved['colors'][surface]),4.5)
         with self.assertRaises(ValueError):preview.resolve(fallback,override={'ink':'#FFFFFF'})
         with self.assertRaises(ValueError):preview.resolve(fallback,override={'knowledge':'url(https://invalid)'})
 

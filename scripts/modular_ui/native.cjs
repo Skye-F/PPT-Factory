@@ -25,7 +25,7 @@ const [library,input,output]=process.argv.slice(2);
     });
    }
    else if(n.type==='shape'){
-    if(!['rect','roundRect','ellipse','trapezoid'].includes(n.shape))throw new Error('Unsupported shape');
+    if(!['rect','roundRect','ellipse','trapezoid','triangle'].includes(n.shape))throw new Error('Unsupported shape');
     slide.addShape(deck.ShapeType[n.shape],{...box,...(n.shape==='roundRect'?{rectRadius:n.radius_px/96}:{}),...(n.shape==='trapezoid'?{flipV:true}:{}),fill:{color:n.fill.slice(1)},line:{color:n.stroke.slice(1),width:.75}});
    }else throw new Error('Unsupported native node '+n.type);
   }

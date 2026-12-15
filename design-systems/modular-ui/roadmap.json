@@ -1,7 +1,7 @@
 {
   "target_classes": 24,
-  "completed_classes": 12,
-  "stage": "M2_relations_data_verified_full_M5_pending",
+  "completed_classes": 16,
+  "stage": "M2_three_batches_verified_full_M5_pending",
   "components": [
     {
       "id": "concept-card",
@@ -78,26 +78,26 @@
     {
       "id": "timeline",
       "name": "时间轴",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_time_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
     },
     {
       "id": "gantt",
       "name": "甘特图",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_time_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
     },
     {
       "id": "strategic-roadmap",
       "name": "战略路线图",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_time_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
     },
     {
       "id": "pyramid",
       "name": "战略金字塔",
-      "full_implementation": "planned_M2",
-      "native_pptx_acceptance": "pending_M5"
+      "full_implementation": "M2_time_batch_verified",
+      "native_pptx_acceptance": "real_PowerPoint_batch_verified_full_M5_pending"
     },
     {
       "id": "interface-annotation",
