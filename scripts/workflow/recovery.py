@@ -30,6 +30,7 @@ def inspect(workspace, task_id, expected_revision=None):
     before = hashlib.sha256(state_path.read_bytes()).hexdigest()
     state = store.read(task_id)
     problems = []
+    warnings = []
     if expected_revision is not None and expected_revision != state['revision']:
         problems.append({'stage': 'revision', 'reason': 'revision_mismatch'})
     changed = changed_materials(directory, state)
@@ -71,8 +72,10 @@ def inspect(workspace, task_id, expected_revision=None):
             from html_reports.adapter import compose
             live = fingerprint(compose(store, state)[-1])
             joint['live_input_matches_prepare'] = live == prepared['input_hash']
+            joint['generation_from_existing_prepare'] = 'fingerprint_matches' if joint['live_input_matches_prepare'] else 'requires_new_prepare'
             if not joint['live_input_matches_prepare']:
-                problems.append({'stage': 'prepare', 'reason': 'inputs_or_code_changed_prepare_again_before_generation'})
+                drift = {'stage': 'prepare', 'reason': 'inputs_or_code_changed_prepare_again_before_generation'}
+                (warnings if state['status'] == 'complete' else problems).append(drift)
             if state['status'] == 'complete':
                 delivered(store, state)
                 joint['fixed_delivery'] = 'verified'
@@ -90,7 +93,7 @@ def inspect(workspace, task_id, expected_revision=None):
             'task_status': state['status'], 'confirmations': sorted(state['confirmations']),
             'state_sha256_before': before, 'state_sha256_after': after,
             'registered_outputs_checked': len(outputs), 'current_qa_receipts': len(qa),
-            'approved_bundle': joint, 'issues': problems,
+            'approved_bundle': joint, 'issues': problems, 'warnings': warnings,
             'duration_seconds': round(time.monotonic() - started, 3), 'changes': [],
             'scope': 'read_only_registered_evidence_not_visual_or_semantic_or_host_acceptance',
             'next': 'Retrieve existing delivery; do not regenerate' if state['status'] == 'complete' and not problems

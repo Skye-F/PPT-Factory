@@ -32,7 +32,8 @@ class RecoveryJourney(unittest.TestCase):
 
     def complete(self):
         for name in ('content', 'design', 'preview'):
-            self.mutate('confirm', {'section': name, 'data': {}, 'evidence': '合成工程夹具，不代表业务批准'})
+            data = {'candidate_sha256': 'b'*64} if name == 'preview' else {}
+            self.mutate('confirm', {'section': name, 'data': data, 'evidence': '合成工程夹具，不代表业务批准'})
         for run_id, gate, output in [('generate', 'execution', self.output('content/final.txt', b'final')),
                                       ('qa', 'qa', self.output('qa/report.json', b'{"synthetic":true}'))]:
             self.mutate('record-run', {'run_id': run_id, 'capability': 'synthetic:' + gate,
@@ -121,6 +122,30 @@ class RecoveryJourney(unittest.TestCase):
         entry = self.output('preview/fake.json', b'{}')
         self.mutate('confirm', {'section': 'preview', 'data': {'manifest_path': entry['path'], 'manifest_sha256': entry['sha256'], 'candidate_sha256': 'a'*64}, 'evidence': '工程夹具'})
         self.assertEqual(self.check()['approved_bundle']['status'], 'needs_attention')
+
+    def test_completed_delivery_code_drift_warns_without_losing_saved_delivery(self):
+        self.complete()
+        # Deterministic decision regression; actual gate/file checks are separately exercised.
+        with patch('html_delivery.enabled', return_value=True), \
+             patch('html_delivery.manifest', return_value={'run_id': 'saved', 'input_hash': '0'*64}), \
+             patch('html_delivery.delivered', return_value={}), \
+             patch('html_reports.adapter.compose', return_value=(None, None, None, None, {'new': 'code'})):
+            result = self.check()
+        self.assertEqual(result['status'], 'verified')
+        self.assertEqual(result['approved_bundle']['fixed_delivery'], 'verified')
+        self.assertEqual(result['approved_bundle']['generation_from_existing_prepare'], 'requires_new_prepare')
+        self.assertEqual(result['warnings'][0]['stage'], 'prepare')
+        self.assertEqual(result['issues'], [])
+
+    def test_unfinished_preview_code_drift_blocks_continuation(self):
+        self.mutate('confirm', {'section': 'preview', 'data': {'candidate_sha256': 'b'*64}, 'evidence': '工程夹具'})
+        with patch('html_delivery.enabled', return_value=True), \
+             patch('html_delivery.manifest', return_value={'run_id': 'saved', 'input_hash': '0'*64}), \
+             patch('html_reports.adapter.compose', return_value=(None, None, None, None, {'new': 'code'})):
+            result = self.check()
+        self.assertEqual(result['status'], 'needs_attention')
+        self.assertEqual(result['issues'][0]['stage'], 'prepare')
+        self.assertEqual(result['warnings'], [])
 
 
 if __name__ == '__main__':

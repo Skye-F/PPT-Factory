@@ -41,7 +41,7 @@ python factory/packaging/workbuddy/bootstrap.py check --root "<包根目录>/fac
 
 命令应在同一选定根目录执行。recovery退出0表示所列证据一致，2表示材料/产物/版本或未完成运行需处理，1表示读取/结构/路径失败。输出含revision、当前阶段、确认类别、登记产物数、QA及固定批准包核验，不改任务。它不自动对所有引擎检查实时生成代码；限定HTML/联合路线额外检查成功prepare、固定SHA和代码/输入指纹。
 
-已delivery/complete且核验通过时提供现有成品，不重复generate；未完成则报告原失败边界，不创建假成功回执。发生材料变化先更新台账并重新确认；代码/输入漂移时重新prepare与预览，不挪用旧SHA。并发变化先重读，不抢写、不清锁、不关闭用户PowerPoint。后续实际写操作仍携带最新revision。诊断通过不能替代用户完整预览批准、语言、视觉或独立复核。
+已delivery/complete且核验通过时提供现有成品，不重复generate；未完成则报告原失败边界，不创建假成功回执。发生材料变化先更新台账并重新确认；代码/输入漂移时重新prepare与预览，不挪用旧SHA。已交付任务若仅实时代码指纹变化，现存批准包及QA仍一致，诊断把变化记为warnings，并标generation_from_existing_prepare=requires_new_prepare：可以取回旧成品，但不允许据旧prepare再生成。未完成任务遇同样漂移则退出2。并发变化先重读，不抢写、不清锁、不关闭用户PowerPoint。后续实际写操作仍携带最新revision。诊断通过不能替代用户完整预览批准、语言、视觉或独立复核。
 
 ## 同事试用记录
 
