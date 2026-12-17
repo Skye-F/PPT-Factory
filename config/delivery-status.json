@@ -129,6 +129,14 @@
       "status": "software_verified_host_separate",
       "evidence": "docs/implementation/20261217_1540_PPT-Factory_资产候选包远端核验.md",
       "limits": "preview.3固定解压38项及资产浏览复制流程已验；最新V4呈现/自由填充/独立/宿主与接收方另验"
+    },
+    {
+      "id": "faceted-gallery",
+      "name": "多维模板馆与真实配色版本",
+      "entry": "scripts/catalog/faceted_gallery.py",
+      "status": "software_verified_host_separate",
+      "evidence": "docs/implementation/20261217_1629_PPT-Factory_模板馆集成验收.md",
+      "limits": "私有6系列17真实配色文件/49项回归/桌面手机及分页已验；源快照内嵌，内容自由填充/完整M3/独立/宿主与接收方另验"
     }
   ],
   "installed_skills": [
@@ -208,5 +216,6 @@
     "status": "actual_host_execution_artifacts_verified",
     "evidence": "docs/implementation/20261217_1608_PPT-Factory_真实宿主联合交付核验.md",
     "limits": "one source-workspace scenario; operator partial visual review, independent/receiver/full matrix pending"
-  }
+  },
+  "candidate_metadata_policy": "Candidate fields are historical publication metadata; an installed package must use its own MANIFEST.json source_commit and file hashes"
 }

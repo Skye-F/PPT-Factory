@@ -28,3 +28,5 @@ description: 为员工制作和更新可编辑PowerPoint，按需共创内容、
 金额按逐条预算上限比较且需要双稿时，按factory/docs/2.0-budget-story.md主动推荐budget-story-v1，不要求逐个手选组件。它在同一套确认设计下生成丰富图表、完整证据页和三形态网页；通过设计确认在design中显式保存variant，不改变未选择任务的原布局。先实际查看完整渲染，不能用旧基础样例的确认批准新版。专家仍使用当前宿主模型；记录实际可见模型、实际技能/工具与版本，未知写未知。此路线不自动生图；不要把配置里提到ImageGen当作已使用或已验证。
 
 用户要浏览或保存私人模板时按factory/docs/2.0-assets.md使用catalog/assets.py和asset_gallery.py；库、源文件、预览与历史证据只放私人任务目录。初次安装空库不等于缺少公开模板文件，不导入开发者业务记录。六层档案与原版复制见factory/docs/2.0-design-profile.md；档案提取不代表自由重排或多模板融合已验收。常规新稿可用catalog/auto_layout.py按结构化内容匹配24类组件，Agent负责理解自然语言与补充真实参数，用户无需逐个手选；旧稿/翻译保留原布局。模板选择不是内容/设计/完整预览批准。该资产工具路线不替换用户已选图库或默认制作入口。
+
+需要Slidesgo式行业/风格/配色型号/尺寸浏览时，按factory/docs/2.0-faceted-gallery.md使用catalog/faceted_gallery.py。配色必须对应有证据的实际文件和版本，不能从图中含色虚构型号；切色同步预览、选择和下载。只读取明确的私人库/配色族，生成页包含私人源快照，不自动分享。导出选择用该库assets.py select复核，Reference继续先检查原稿；不要交给旧catalog/select.py协议，也不把选择登记成生产批准。没有HTML模板时如实显示空，更多合法素材和自由内容适配另验。

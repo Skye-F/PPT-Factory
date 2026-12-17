@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[2]
 PREFIXES=('scripts/','config/','schemas/','web/','tests/fixtures/public/','tests/e2e/','packaging/workbuddy/','.agents/skills/')
 TOP={'install.py','smoke.py','LICENSE','THIRD_PARTY_NOTICES.md','README.md','AGENTS.md'}
 PUBLIC_DOCS={'docs/'+name for name in ('2.0-intake.md','2.0-html-reports.md','2.0-metric-reports.md','2.0-joint-preview.md','2.0-joint-delivery.md','2.0-budget-story.md','2.0-delivery-retest.md','2.0-metric-localization.md','workbuddy-first-release.md')}
-PUBLIC_DOCS.update({'docs/2.0-assets.md','docs/2.0-design-profile.md'})
+PUBLIC_DOCS.update({'docs/2.0-assets.md','docs/2.0-design-profile.md','docs/2.0-faceted-gallery.md'})
 # Exact public dependency closure; never include a user's gallery registry or templates.
 PUBLIC_DESIGN={f'design-systems/modular-ui/{name}' for name in ('README.md','components.json','foundation.json','layouts.json','roadmap.json','theme.json')}
 PUBLIC_DESIGN.add('examples/modular-ui/showcase/content.json')

@@ -15,6 +15,7 @@
     "metric_content_localization": "scripts/reports/localize_metrics.py",
     "private_asset_library": "scripts/catalog/assets.py",
     "private_asset_gallery": "scripts/catalog/asset_gallery.py",
+    "faceted_asset_gallery": "scripts/catalog/faceted_gallery.py",
     "design_profile": "scripts/native/design_profile.py",
     "automatic_component_plan": "scripts/catalog/auto_layout.py"
   },
