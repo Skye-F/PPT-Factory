@@ -4,6 +4,8 @@
 
 安装包是本地源码及入口Skill；模型由你使用的宿主提供。包本身不包含账号、密钥、业务素材、Python/Node运行环境或PowerPoint。本地验证与WorkBuddy UI验收请查compatibility.json及发布清单，当前不宣称WorkBuddy已实测通过。
 
+当前接收、只读恢复、升级回退和同事试用步骤见`factory/docs/workbuddy-receiver-runbook.md`；专家增补入口为`factory/packaging/workbuddy/expert/runtime-guide.md`。新版提供解压登记文件完整性检查及任务恢复诊断；只读核验通过不代表已部署到现有私有专家。预算同源双稿单场景真实宿主结果见factory/packaging/workbuddy/host-acceptance.json，完整矩阵/接收方/市场上架另验，后文历史预览说明保留历史语义。
+
 1. 核对ZIP旁的SHA256，再用`python factory/packaging/workbuddy/build.py verify --package <ZIP文件>`核对文件清单。不要从未知来源运行脚本。
 2. 在WorkBuddy的“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”选择Skill ZIP，依宿主提示检查来源和权限。这是[官方当前入口](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)，核对于2026-12-06。若无法导入，保留错误与版本，使用源码工作区路径，不手改宿主私有配置。
 3. 在新对话说：“使用PPT-Factory，先检查环境，用公开样例做三页工作计划。每次只问我一个关键问题，先看内容和样张再生成。” 若Skill不在当前对话可用，查看已安装/启用状态并新建对话。不能把手动解压当作宿主发现已通过。
