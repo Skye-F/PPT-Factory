@@ -8,8 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,7 +62,7 @@ process.stdout.write(JSON.stringify({version: process.version, packages}));
         packages = node_data["packages"]
         node_version = node_data["version"]
     python_packages = {}
-    for name in ("python-pptx", "Pillow", "jsonschema"):
+    for name in ("python-pptx", "Pillow", "jsonschema", "lxml", "openpyxl", "tzdata"):
         try:
             python_packages[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
@@ -84,14 +83,20 @@ process.stdout.write(JSON.stringify({version: process.version, packages}));
         "pptxgenjs": packages.get("pptxgenjs", {}).get("available", False),
         "powerpoint": bool(powerpoint),
     }
+    checks.update({name: bool(python_packages[name]) for name in ('Pillow', 'jsonschema', 'lxml', 'openpyxl', 'tzdata')})
+    checks['playwright'] = packages.get('playwright', {}).get('available', False)
+    checks['python_supported'] = (3, 13) <= sys.version_info[:2] < (3, 15)
     return {
-        "stage": "environment", "timestamp": datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(),
+        # Diagnostics must still work before tzdata (needed by production workflows) exists.
+        "stage": "environment", "timestamp": datetime.now(timezone(timedelta(hours=8))).isoformat(),
         "status": "ready" if all(checks.values()) else "incomplete",
         "python": {"executable": sys.executable, "version": sys.version.split()[0], "packages": python_packages},
         "node": {"executable": node, "version": node_version, "packages": packages},
         "powerpoint": {"executable": powerpoint, "com_verified": False},
         "checks": checks,
-        "issues": [{"component": name, "reason": "not_found"} for name, ok in checks.items() if not ok],
+        "issues": [{"component": name, "reason": "unsupported_python_version" if name == 'python_supported' else "not_found"} for name, ok in checks.items() if not ok],
+        "scope": "existence_only_not_real_render_or_host_acceptance",
+        "changes": [],
     }
 
 

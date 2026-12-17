@@ -1,6 +1,6 @@
 """Read-only checks by default; explicitly selected project-local setup steps."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import importlib.metadata
 import json
 import os
@@ -26,15 +26,18 @@ def check(root=ROOT, python=None, node_modules=None):
     probe='import importlib.metadata,json;names='+repr(needed)+';d={};\nfor n in names:\n try:d[n]=importlib.metadata.version(n)\n except importlib.metadata.PackageNotFoundError:d[n]=None\nprint(json.dumps(d))'
     versions=subprocess.run([python,'-c',probe],capture_output=True,text=True,timeout=20,check=True)
     dependencies=json.loads(versions.stdout)
-    status='ready' if report.get('status')=='ready' and not missing and all(extras.values()) and all(dependencies.values()) else 'incomplete'
-    return {'stage':'workbuddy_environment','status':status,'timestamp':datetime.now().astimezone().isoformat(),
+    status='ready' if report.get('status')=='ready' and all(extras.values()) and all(dependencies.values()) else 'incomplete'
+    return {'stage':'workbuddy_environment','status':status,'timestamp':datetime.now(timezone(timedelta(hours=8))).isoformat(),
             'root':str(root),'python':python,'python_dependencies':dependencies,'missing_skills':missing,'routes':extras,
-            'toolchain':report,'workbuddy_ui':'not_verified','changes':[]}
+            'toolchain':report,'workbuddy_ui':'not_verified','changes':[],
+            'readiness_scope':'core_toolchain_presence_not_real_render_or_all_optional_skills',
+            'optional_skills_status':'incomplete' if missing else 'present',
+            'next_action':'Use the explicit project-local installation plan only after approval' if status!='ready' else 'Run the selected workflow; disclose missing optional skills'}
 
 
 def setup(component):
     if component=='base':
-        if sys.version_info[:2] != (3,14):raise RuntimeError('Use existing Python 3.14; no global upgrade is performed')
+        if not (3,13) <= sys.version_info[:2] < (3,15):raise RuntimeError('Use existing Python 3.13 or 3.14; no global upgrade is performed')
         python=ROOT/'.venv/Scripts/python.exe'
         if not python.exists():subprocess.run([sys.executable,'-m','venv',str(ROOT/'.venv')],check=True)
         subprocess.run([str(python),'-m','pip','install','--only-binary=:all:','-r',str(Path(__file__).with_name('requirements-base.txt'))],check=True)

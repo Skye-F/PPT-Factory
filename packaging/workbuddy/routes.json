@@ -6,6 +6,7 @@
     "recovery_check": "scripts/workflow/recovery.py",
     "installation_integrity": "packaging/workbuddy/verify_installation.py",
     "employee_portal_build": "scripts/employee_portal/build.py",
+    "employee_workspace": "packaging/workbuddy/employee_workspace.py",
     "gallery": "scripts/catalog/build_gallery.py",
     "gallery_selection": "scripts/catalog/select.py",
     "new_deck": "scripts/adapters/pptxgenjs/run.py",

@@ -1,6 +1,6 @@
 """Check an extracted Skill's registered files without executing or repairing them."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import hashlib
 import importlib.util
 import json
@@ -8,7 +8,6 @@ from pathlib import Path, PurePosixPath
 import re
 import sys
 import time
-from zoneinfo import ZoneInfo
 
 
 def linked(path):
@@ -94,7 +93,7 @@ def inspect(directory, expected_source=None, expected_manifest_sha256=None):
                 problems.append({'stage': 'file', 'path': name, 'reason': 'sha256_mismatch'})
     if manifest_path.read_bytes() != raw:
         problems.append({'stage': 'concurrency', 'reason': 'manifest_changed_during_check'})
-    return {'stage': 'workbuddy_installation_integrity', 'timestamp': datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(),
+    return {'stage': 'workbuddy_installation_integrity', 'timestamp': datetime.now(timezone(timedelta(hours=8))).isoformat(),
             'status': 'needs_attention' if problems else 'verified', 'source_commit': manifest['source_commit'],
             'release_status': manifest.get('release_status', 'unknown'), 'manifest_sha256': manifest_sha,
             'files_checked': len(files), 'issues': problems, 'changes': [],

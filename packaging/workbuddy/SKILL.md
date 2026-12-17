@@ -13,6 +13,8 @@ description: 为员工制作和更新可编辑PowerPoint，按需共创内容、
 
 员工本地首页与模板展台见factory/docs/employee-local-edition.md。这是无需安装即可浏览/下载的静态资源包，AI制作继续使用当前宿主和已核验环境；不能把展台称作内置模型的软件。来源文件若在工作区外，先按用户明确选择复制进新任务inputs、核对SHA，再走原稿保护和内容/设计/完整预览流程。只处理明确选定文件，不扫描其他目录。用户要维护展台时才使用employee_portal/build.py及显式分发允许清单，私人和受限模板不导出。
 
+员工包根目录不是工厂根目录。按factory/docs/employee-engine-startup.md定位显式工作副本；employee_workspace.py从固定新版ZIP创建新副本，WORKSPACE.json中的factory才是制作根目录。不要静默调用旧f917464；只读check缺依赖时先列缺项，不能把模板SHA可读当环境通过。可明确复用本人已有环境，或先提出仅项目本地安装计划，未经确认不安装。核心链和可选上游Skills分开记账。只读要求不额外写日志；保存QA须按任务写入授权执行。
+
 开始或继续任务时读取factory/.agents/skills/ppt-factory-guide/SKILL.md，按需使用report-coauthor或presentation-localizer。不要默认加载全部能力。一次问一个最关键问题，复用用户已给出的目标、听众、用途和证据。主动提示内容共创、全部风格、旧稿复用、独立英韩版；拒绝或跳过的功能不反复推荐。原生对象小改直接走对应适配器。
 
 用factory/scripts/workflow/state.py create/resume/guide保存对话状态，写操作携带最新revision。恢复时读取state.json与已登记文件哈希，不能只依赖上一次聊天记忆。内容、设计、完整预览分别获得明确确认，主题选择文件不自动当作确认。旧稿先native/inspect.py读取、保护对象和映射确认，再由native-edit/run.py另存；翻译先确认术语和语言，由localization/run.py提取整段上下文，模型按request生成完整翻译bundle，英韩分开保存，必要时用fit.py与原译对照。

@@ -9,7 +9,9 @@
 1. 核对ZIP旁的SHA256，再用`python factory/packaging/workbuddy/build.py verify --package <ZIP文件>`核对文件清单。不要从未知来源运行脚本。
 2. 在WorkBuddy的“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”选择Skill ZIP，依宿主提示检查来源和权限。这是[官方当前入口](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)，核对于2026-12-06。若无法导入，保留错误与版本，使用源码工作区路径，不手改宿主私有配置。
 3. 在新对话说：“使用PPT-Factory，先检查环境，用公开样例做三页工作计划。每次只问我一个关键问题，先看内容和样张再生成。” 若Skill不在当前对话可用，查看已安装/启用状态并新建对话。不能把手动解压当作宿主发现已通过。
-4. 让助手只读运行`python factory/packaging/workbuddy/bootstrap.py check`。缺依赖先说明再确认安装。Python3.14、Node和PowerPoint由用户已有安装提供，不更改全局环境。
+4. 让助手只读运行`python factory/packaging/workbuddy/bootstrap.py check`。缺依赖先说明再确认安装。Python3.13/3.14、Node和PowerPoint由用户已有安装提供，不更改全局环境。
+
+员工包和正确制作根目录按`factory/docs/employee-engine-startup.md`接续；employee_workspace.py只从固定新版ZIP建立新工作副本，不覆盖旧已安装Skill。缺tzdata也可运行诊断，核心链与可选上游Skill分别显示。存在性就绪不替代实际生成和渲染。
 
 依赖安装采用独立步骤，已有环境不重复安装：`bootstrap.py base`只创建factory/.venv并安装最小Python锁；`bootstrap.py skills`使用已有install.py下载八项固定源码、保留第三方许可证，且该旧安装器还会安装完整Python锁，应先看其清单；`bootstrap.py node`只安装项目.runtime/node的精确Node锁，禁生命周期脚本、浏览器下载、audit和fund。首次依赖下载来自PyPI/npm/GitHub；不要自动执行这些安装步骤。Slidev另用config/slidev锁，详情见其README。
 
