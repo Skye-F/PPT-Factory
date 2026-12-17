@@ -11,6 +11,8 @@ description: 为员工制作和更新可编辑PowerPoint，按需共创内容、
 
 接收/升级/回退与新对话恢复看factory/docs/workbuddy-receiver-runbook.md，专家可按需读取factory/packaging/workbuddy/expert/runtime-guide.md作为原主体指令的入口增补。安装完整性可用verify_installation.py核对可信manifest及登记文件；恢复可用scripts/workflow/recovery.py只读核对明确任务。两者不代替环境/真实宿主/视觉或用户批准，不自动修复、不重生成、不扫描私人目录。
 
+员工本地首页与模板展台见factory/docs/employee-local-edition.md。这是无需安装即可浏览/下载的静态资源包，AI制作继续使用当前宿主和已核验环境；不能把展台称作内置模型的软件。来源文件若在工作区外，先按用户明确选择复制进新任务inputs、核对SHA，再走原稿保护和内容/设计/完整预览流程。只处理明确选定文件，不扫描其他目录。用户要维护展台时才使用employee_portal/build.py及显式分发允许清单，私人和受限模板不导出。
+
 开始或继续任务时读取factory/.agents/skills/ppt-factory-guide/SKILL.md，按需使用report-coauthor或presentation-localizer。不要默认加载全部能力。一次问一个最关键问题，复用用户已给出的目标、听众、用途和证据。主动提示内容共创、全部风格、旧稿复用、独立英韩版；拒绝或跳过的功能不反复推荐。原生对象小改直接走对应适配器。
 
 用factory/scripts/workflow/state.py create/resume/guide保存对话状态，写操作携带最新revision。恢复时读取state.json与已登记文件哈希，不能只依赖上一次聊天记忆。内容、设计、完整预览分别获得明确确认，主题选择文件不自动当作确认。旧稿先native/inspect.py读取、保护对象和映射确认，再由native-edit/run.py另存；翻译先确认术语和语言，由localization/run.py提取整段上下文，模型按request生成完整翻译bundle，英韩分开保存，必要时用fit.py与原译对照。
