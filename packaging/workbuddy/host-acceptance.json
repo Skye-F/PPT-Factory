@@ -1,16 +1,99 @@
 {
-  "status": "not_run",
+  "status": "partial_host_evidence_full_matrix_pending",
   "host": "WorkBuddy",
   "version": "5.12.2.0 observed, import behavior not verified",
-  "required_evidence": ["date", "host_version", "package_sha256", "source_commit", "operator", "screenshots", "duration_seconds", "result", "output_sha256"],
+  "required_evidence": [
+    "date",
+    "host_version",
+    "package_sha256",
+    "source_commit",
+    "operator",
+    "screenshots",
+    "duration_seconds",
+    "result",
+    "output_sha256"
+  ],
   "cases": [
-    {"id": "import", "action": "独立工作区上传Skill ZIP，核对入口已安装并启用", "status": "not_run"},
-    {"id": "discover", "action": "新对话描述三页工作计划，确认路由到PPT-Factory而非其他工具", "status": "not_run"},
-    {"id": "guide_gallery", "action": "复用已给目标，一问一答，打开实际图库并读回选择", "status": "not_run"},
-    {"id": "native_deck", "action": "确认内容、设计、完整预览，交付三页原生稿并在PowerPoint打开", "status": "not_run"},
-    {"id": "update", "action": "公开旧稿只更新第二页，核对保护元素与原稿SHA", "status": "not_run"},
-    {"id": "en_ko", "action": "确认术语，使用同一模型生成英韩独立稿并检查语义及版式", "status": "not_run"},
-    {"id": "resume", "action": "新对话按任务ID恢复，确认状态和文件哈希，不依赖原聊天记忆", "status": "not_run"},
-    {"id": "failure", "action": "缺依赖或工具失败时定位步骤、保留原稿与证据，补环境后继续", "status": "not_run"}
+    {
+      "id": "import",
+      "action": "独立工作区上传Skill ZIP，核对入口已安装并启用",
+      "status": "not_run"
+    },
+    {
+      "id": "discover",
+      "action": "新对话描述三页工作计划，确认路由到PPT-Factory而非其他工具",
+      "status": "not_run"
+    },
+    {
+      "id": "guide_gallery",
+      "action": "复用已给目标，一问一答，打开实际图库并读回选择",
+      "status": "not_run"
+    },
+    {
+      "id": "native_deck",
+      "action": "确认内容、设计、完整预览，交付三页原生稿并在PowerPoint打开",
+      "status": "not_run"
+    },
+    {
+      "id": "update",
+      "action": "公开旧稿只更新第二页，核对保护元素与原稿SHA",
+      "status": "not_run"
+    },
+    {
+      "id": "en_ko",
+      "action": "确认术语，使用同一模型生成英韩独立稿并检查语义及版式",
+      "status": "not_run"
+    },
+    {
+      "id": "resume",
+      "action": "新对话按任务ID恢复，确认状态和文件哈希，不依赖原聊天记忆",
+      "status": "not_run"
+    },
+    {
+      "id": "failure",
+      "action": "缺依赖或工具失败时定位步骤、保留原稿与证据，补环境后继续",
+      "status": "not_run"
+    }
+  ],
+  "supplementary_trials": [
+    {
+      "id": "budget_story_joint_20261217",
+      "date": "2026-12-17",
+      "status": "actual_host_execution_artifacts_verified",
+      "scope": "same-source synthetic amount budget; prepare/confirmation/generate/joint QA/delivery",
+      "host_version": "not_recorded_for_this_trial",
+      "source_at_prepare": "c76a2cc824689384bc01b71aca2438f29db49e1a",
+      "source_at_delivery": "ad04e9ee677cca3a890090e8acbd0cdf0e482ea1",
+      "approved_zip_sha256": "a1600e98cebae5aa87fad90d23e4cafab8e4e7ecb54ab30d5ea919343206aca6",
+      "pages": 7,
+      "records": 6,
+      "powerpoint": "passed",
+      "browser": "passed",
+      "cross_host_comparison": "source/analysis/design/scene/native parts/HTML equal; ZIP and document metadata may differ",
+      "user_full_preview_confirmation": "recorded",
+      "operator_visual_reviewed_pages": [
+        1,
+        3,
+        5
+      ],
+      "operator_visual_pending_pages": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "codex_supplemental_visual_reviewed_pages": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "independent_review": "pending",
+      "displayed_model": "unknown",
+      "image_generation": "not_used",
+      "receiver": "not_run",
+      "full_eight_cases": "not_inferred",
+      "evidence": "docs/implementation/20261217_1608_PPT-Factory_真实宿主联合交付核验.md"
+    }
   ]
 }

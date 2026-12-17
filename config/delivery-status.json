@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-17",
   "project": "PPT-Factory",
   "target_release": "PPT-Factory Expert 1.0.0-rc.1",
   "target_release_status": "planned_not_delivered",
@@ -94,9 +94,9 @@
       "id": "workbuddy",
       "name": "WorkBuddy专家与执行包",
       "entry": "packaging/workbuddy/SKILL.md",
-      "status": "software_verified_host_not_run",
+      "status": "software_verified_one_joint_host_trial",
       "evidence": "docs/implementation/20261206_0006_PPT-Factory_S12交接.md",
-      "limits": "现有ZIP为源码/Skill预览；不是已合格专家包，8项宿主not_run"
+      "limits": "私有专家发现/只读诊断及预算叙事同源双稿单场景真实执行已留证；八项矩阵/干净接收方/市场上架仍未完成"
     },
     {
       "id": "pilot",
@@ -105,6 +105,30 @@
       "status": "tools_verified_human_pilot_not_run",
       "evidence": "docs/implementation/20261206_0024_PPT-Factory_S13交接.md",
       "limits": "工具五项通过，标准真人试点0，既有业务使用经历不冒充12格对照"
+    },
+    {
+      "id": "asset-library",
+      "name": "私有设计资产登记与选择",
+      "entry": "scripts/catalog/assets.py",
+      "status": "software_verified_host_separate",
+      "evidence": "docs/implementation/20261217_1540_PPT-Factory_资产候选包远端核验.md",
+      "limits": "preview.3固定解压38项及资产浏览复制流程已验；最新V4呈现/自由填充/独立/宿主与接收方另验"
+    },
+    {
+      "id": "design-profile",
+      "name": "六层档案与原生精确副本",
+      "entry": "scripts/native/design_profile.py",
+      "status": "software_verified_host_separate",
+      "evidence": "docs/implementation/20261217_1540_PPT-Factory_资产候选包远端核验.md",
+      "limits": "preview.3固定解压38项及资产浏览复制流程已验；最新V4呈现/自由填充/独立/宿主与接收方另验"
+    },
+    {
+      "id": "automatic-component-plan",
+      "name": "24类结构化组件规划",
+      "entry": "scripts/catalog/auto_layout.py",
+      "status": "software_verified_host_separate",
+      "evidence": "docs/implementation/20261217_1540_PPT-Factory_资产候选包远端核验.md",
+      "limits": "preview.3固定解压38项及资产浏览复制流程已验；最新V4呈现/自由填充/独立/宿主与接收方另验"
     }
   ],
   "installed_skills": [
@@ -125,7 +149,11 @@
   "host_acceptance": {
     "entry": "packaging/workbuddy/host-acceptance.json",
     "completed": 0,
-    "planned": 8
+    "planned": 8,
+    "supplementary_trials": [
+      "budget_story_joint_20261217"
+    ],
+    "count_semantics": "Original eight-case matrix unchanged; one extra budget-story joint host trial verified separately"
   },
   "human_pilot": {
     "entry": "benchmarks/protocol.json",
@@ -165,5 +193,20 @@
     "layout_confirmation_chain_verified": true,
     "guidance_skill_software_verified": true,
     "skill_host_discovery": "not_verified_fresh_Codex_or_WorkBuddy"
+  },
+  "current_package_source_semantics": "R01 historical installed Skill baseline; not the latest candidate ZIP",
+  "latest_candidate": {
+    "name": "PPT-Factory-2.0.0-preview.3.zip",
+    "source_commit": "dbb2f82cc50ba6e2a007d2bdc21ec59eba8398ca",
+    "sha256": "5022274f3ac9ffa94089630de5cf71ada690e3ba678a4b072a052c14a080ee21",
+    "status": "source_locked_software_verified_not_final_expert",
+    "files": 288,
+    "evidence": "docs/implementation/20261217_1540_PPT-Factory_资产候选包远端核验.md"
+  },
+  "latest_host_trial": {
+    "id": "budget_story_joint_20261217",
+    "status": "actual_host_execution_artifacts_verified",
+    "evidence": "docs/implementation/20261217_1608_PPT-Factory_真实宿主联合交付核验.md",
+    "limits": "one source-workspace scenario; operator partial visual review, independent/receiver/full matrix pending"
   }
 }
