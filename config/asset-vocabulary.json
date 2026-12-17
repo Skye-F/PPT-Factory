@@ -1,0 +1,13 @@
+{
+  "types": ["design_system", "deck_template", "page_layout", "chart_component", "diagram_component", "visual_asset", "interactive_component", "motion_pattern", "business_template", "user_template"],
+  "statuses": ["Reference", "Imported", "Adapted", "Verified", "Deprecated"],
+  "styles": ["editorial", "corporate", "technical", "minimal", "expressive", "modular"],
+  "industries": ["general", "manufacturing", "environment", "training"],
+  "scenarios": ["monthly_report", "executive_review", "training", "research", "project_plan"],
+  "relations": ["trend", "comparison", "composition", "hierarchy", "process", "timeline", "evidence"],
+  "page_functions": ["cover", "overview", "data", "evidence", "conclusion"],
+  "density": ["low", "medium", "high"],
+  "outputs": ["pptx", "html"],
+  "languages": ["zh", "en", "ko"],
+  "links": ["uses", "adapts", "derived_from", "compatible_with"]
+}

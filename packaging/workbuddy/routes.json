@@ -12,7 +12,11 @@
     "fit_translation": "scripts/localization/fit.py",
     "web_slides": "scripts/adapters/slidev/run.py",
     "metric_html_and_joint": "scripts/html_reports/adapter.py",
-    "metric_content_localization": "scripts/reports/localize_metrics.py"
+    "metric_content_localization": "scripts/reports/localize_metrics.py",
+    "private_asset_library": "scripts/catalog/assets.py",
+    "private_asset_gallery": "scripts/catalog/asset_gallery.py",
+    "design_profile": "scripts/native/design_profile.py",
+    "automatic_component_plan": "scripts/catalog/auto_layout.py"
   },
   "workflow_rules": "config/workflow-rules.md",
   "entry_skill": ".agents/skills/ppt-factory-guide/SKILL.md",

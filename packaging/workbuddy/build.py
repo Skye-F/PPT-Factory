@@ -13,6 +13,11 @@ ROOT=Path(__file__).resolve().parents[2]
 PREFIXES=('scripts/','config/','schemas/','web/','tests/fixtures/public/','tests/e2e/','packaging/workbuddy/','.agents/skills/')
 TOP={'install.py','smoke.py','LICENSE','THIRD_PARTY_NOTICES.md','README.md','AGENTS.md'}
 PUBLIC_DOCS={'docs/'+name for name in ('2.0-intake.md','2.0-html-reports.md','2.0-metric-reports.md','2.0-joint-preview.md','2.0-joint-delivery.md','2.0-budget-story.md','2.0-delivery-retest.md','2.0-metric-localization.md','workbuddy-first-release.md')}
+PUBLIC_DOCS.update({'docs/2.0-assets.md','docs/2.0-design-profile.md'})
+# Exact public dependency closure; never include a user's gallery registry or templates.
+PUBLIC_DESIGN={f'design-systems/modular-ui/{name}' for name in ('README.md','components.json','foundation.json','layouts.json','roadmap.json','theme.json')}
+PUBLIC_DESIGN.add('examples/modular-ui/showcase/content.json')
+PUBLIC_DESIGN.update({f'examples/modular-ui/assets/{name}' for name in ('interface.png','before.png','after.png','component-preview.mp4','provenance.json')})
 
 
 def digest(data):return hashlib.sha256(data).hexdigest()
@@ -25,7 +30,7 @@ def public(path):
     if path.startswith('tests/e2e/output/'):return False
     if path.startswith('packaging/workbuddy/releases/'):return False
     if path.endswith(('.pyc','.env','.pem','.key')):return False
-    return path in TOP or path in PUBLIC_DOCS or path.startswith(PREFIXES)
+    return path in TOP or path in PUBLIC_DOCS or path in PUBLIC_DESIGN or path.startswith(PREFIXES)
 
 
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)

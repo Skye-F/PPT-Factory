@@ -1,0 +1,77 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+async function run(library,browserPath,file,expectedFile,output){
+  fs.mkdirSync(output,{recursive:true});
+  const expected=JSON.parse(fs.readFileSync(expectedFile,'utf8'));
+  const browser=await require(library).chromium.launch({headless:true,executablePath:browserPath});
+  try{
+    const context=await browser.newContext({offline:true,viewport:{width:1440,height:1100},acceptDownloads:true});
+    const page=await context.newPage(),errors=[],network=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url());});
+    await page.goto(pathToFileURL(file).href);
+    assert.equal(await page.locator('#results article').count(),6);
+    const parity=await page.evaluate(cases=>cases.map(c=>AssetRecommendation.rank(assets,c.request,payload.recommendation_policy)),expected.cases);
+    expected.cases.forEach((c,i)=>{const {unavailable,...wanted}=c.expected;assert.deepEqual(parity[i],wanted);});
+    await page.getByText('按这次工作推荐模板',{exact:true}).click();
+    const input=page.getByLabel('这次要做什么',{exact:true});
+    const outputSelect=page.getByLabel('推荐交付形式',{exact:true});
+    const useSelect=page.getByLabel('推荐使用方式',{exact:true});
+    async function recommend(text,outputFormat='pptx',use='reference'){
+      await input.fill(text);await outputSelect.selectOption(outputFormat);await useSelect.selectOption(use);
+      await page.getByRole('button',{name:'推荐模板',exact:true}).click();
+    }
+    await recommend('极简AI培训，截图');
+    const first=page.locator('.recommend-card').first();
+    assert.equal(await first.getAttribute('data-id'),'custom-ai-training');
+    assert.ok((await first.textContent()).includes('培训与教学'));
+    await page.screenshot({path:path.join(output,'recommend-desktop.png'),fullPage:true});
+    await first.getByRole('button',{name:'查看推荐预览',exact:true}).click();
+    assert.equal(await page.locator('dialog img').count(),4);
+    await page.getByText('使用说明、可编辑范围与版本',{exact:true}).click();
+    assert.ok(await page.getByRole('heading',{name:'可编辑范围',exact:true}).isVisible());
+    assert.ok((await page.locator('#details').textContent()).includes('可编辑范围待原稿检查'));
+    assert.ok((await page.locator('#details').textContent()).includes('动效及交互未在本路径验收'));
+    await page.screenshot({path:path.join(output,'asset-details-desktop.png')});
+    await page.getByText('使用说明、可编辑范围与版本',{exact:true}).click();
+    const seedTitle=await page.locator('#title').textContent();
+    await page.locator('#related button').first().click();
+    assert.notEqual(await page.locator('#title').textContent(),seedTitle);
+    await page.keyboard.press('Escape');
+    const historyEvent=page.waitForEvent('download');
+    await first.getByRole('button',{name:'选作本次参考',exact:true}).click();
+    await (await historyEvent).saveAs(path.join(output,'history-selection.json'));
+    const history=JSON.parse(fs.readFileSync(path.join(output,'history-selection.json'),'utf8'));
+    assert.equal(history.version,2);assert.equal(history.fingerprint,expected.new_history_version);
+    await recommend('培训','html');assert.equal(await page.locator('.recommend-card').count(),0);
+    assert.ok((await page.locator('#recommend-status').textContent()).includes('没有满足条件'));
+    await recommend('培训','pptx','native_copy');assert.equal(await page.locator('.recommend-card').count(),0);
+    await recommend('月报 趋势','pptx','native_copy');assert.equal(await page.locator('.recommend-card').count(),1);
+    const nativeEvent=page.waitForEvent('download');
+    await page.locator('.recommend-card').getByRole('button',{name:'导出选择',exact:true}).click();
+    await (await nativeEvent).saveAs(path.join(output,'native-selection.json'));
+    const native=JSON.parse(fs.readFileSync(path.join(output,'native-selection.json'),'utf8'));
+    const match=expected.cases[3].expected.matches[0];
+    assert.deepEqual(native,{resource_id:match.resource_id,version:match.version,fingerprint:match.fingerprint});
+    await recommend('不要极简，极简培训');assert.equal(await page.locator('.recommend-card').count(),0);
+    assert.ok((await page.locator('#recommend-status').textContent()).includes('冲突'));
+    await recommend('科技培训');assert.ok((await page.locator('#recommend-results').textContent()).includes('未匹配偏好：科技展示'));
+    await recommend('极简AI培训，截图');
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.screenshot({path:path.join(output,'recommend-phone.png'),fullPage:true});
+    await page.locator('.recommend-card').first().getByRole('button',{name:'查看推荐预览'}).click();
+    assert.ok(await page.evaluate(()=>document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1));
+    await page.screenshot({path:path.join(output,'asset-details-phone.png')});
+    await page.keyboard.press('Escape');
+    await page.getByRole('button',{name:/自定义模板/}).click();
+    assert.equal(await page.locator('#results article').count(),4);
+    await page.getByLabel('PPT风格筛选',{exact:true}).selectOption('minimal');
+    assert.equal(await page.locator('#results article').count(),3);
+    assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
+    fs.writeFileSync(path.join(output,'browser-result.json'),JSON.stringify({status:'passed',asset_count:6,rule_parity_cases:expected.cases.length,style_and_custom_regression:true,history_selection:history,native_selection:native,hard_constraints:true,missing_preferences:true,similar_navigation:true,metadata_boundary:true,offline:true,viewports:[1440,390],errors,network},null,2));
+  }finally{await browser.close();}
+}
+run(...process.argv.slice(2)).catch(error=>{console.error(error);process.exitCode=1;});

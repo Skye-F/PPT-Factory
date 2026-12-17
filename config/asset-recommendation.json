@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "types": ["deck_template", "business_template", "user_template"],
+  "scopes": {
+    "templates": ["deck_template", "business_template", "user_template"],
+    "components": ["page_layout", "chart_component", "diagram_component"]
+  },
+  "weights": {"scenario": 12, "content_relation": 6, "style": 5, "keyword": 2, "native": 1},
+  "aliases": {
+    "scenario": {
+      "monthly_report": ["月报", "月度", "monthly"],
+      "executive_review": ["经营", "战略", "复盘", "executive"],
+      "training": ["培训", "教学", "课程", "授课", "training"],
+      "research": ["研究", "调研", "research"],
+      "project_plan": ["工作计划", "项目计划", "路线图", "进度计划", "project plan"]
+    },
+    "style": {
+      "editorial": ["杂志", "叙事", "editorial"],
+      "corporate": ["商务", "正式", "corporate"],
+      "technical": ["科技", "技术风", "technical"],
+      "minimal": ["极简", "简约", "minimal"],
+      "expressive": ["创意", "大胆", "expressive"],
+      "modular": ["模块化", "信息图", "modular"]
+    },
+    "content_relation": {
+      "trend": ["趋势", "走势", "trend"],
+      "comparison": ["对比", "比较", "comparison"],
+      "composition": ["构成", "占比", "composition"],
+      "hierarchy": ["层级", "hierarchy"],
+      "process": ["流程", "闭环", "process"],
+      "timeline": ["时间轴", "timeline"],
+      "evidence": ["截图", "证据", "evidence"]
+    }
+  },
+  "labels": {
+    "monthly_report": "月度汇报", "executive_review": "经营与战略汇报", "training": "培训与教学",
+    "research": "研究报告", "project_plan": "项目计划", "editorial": "杂志叙事", "corporate": "商务正式",
+    "technical": "科技展示", "minimal": "品牌极简", "expressive": "创意表达", "modular": "模块化信息图",
+    "trend": "趋势", "comparison": "对比", "composition": "构成", "hierarchy": "层级",
+    "process": "流程", "timeline": "时间轴", "evidence": "证据"
+  }
+}
