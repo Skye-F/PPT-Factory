@@ -24,3 +24,5 @@ description: 为员工制作和更新可编辑PowerPoint，按需共创内容、
 明确需要金额/分子分母报告时，先看factory/docs/2.0-metric-reports.md；HTML-only选operations-metrics-html，明确同时要PPT和网页时看factory/docs/2.0-joint-delivery.md，选create/quick/both和operations-metrics-joint。guide提示当前步骤，scripts/html_reports/adapter.py完成inspect/prepare/generate/qa。prepare实际浏览器与PowerPoint均通过后，用户确认完整双产物和固定ZIP SHA，再原样复制、联合QA和交付；不把候选ZIP或工程夹具当业务批准。
 
 英韩原PPT仍按原本地化流程；新指标JSON内容增强见factory/docs/2.0-metric-localization.md，只是内容层，通用界面仍中文、专业语言另审。当前适配只覆盖明确列出的契约，其他内容、复杂图片和未支持的字段先说明，不静默遗漏。
+
+金额按逐条预算上限比较且需要双稿时，按factory/docs/2.0-budget-story.md主动推荐budget-story-v1，不要求逐个手选组件。它在同一套确认设计下生成丰富图表、完整证据页和三形态网页；通过设计确认在design中显式保存variant，不改变未选择任务的原布局。先实际查看完整渲染，不能用旧基础样例的确认批准新版。专家仍使用当前宿主模型；记录实际可见模型、实际技能/工具与版本，未知写未知。此路线不自动生图；不要把配置里提到ImageGen当作已使用或已验证。

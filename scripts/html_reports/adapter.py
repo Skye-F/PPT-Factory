@@ -25,6 +25,16 @@ def renderer(state):
         return joint_adapter.layout_data,joint_adapter.build,joint_adapter.engine_digest
     raise ValueError('Select a supported explicit HTML engine')
 
+def design_variant(state):
+    design=state['confirmations']['design']['data']
+    if 'variant' not in design:return None
+    if design['engine']!='operations-metrics-joint' or design['variant']!='budget-story-v1':
+        raise ValueError('Unsupported design variant for this engine; do not silently discard it')
+    return design['variant']
+
+def browser_script(variant=None):
+    return ROOT/'scripts/reports/story_browser.cjs' if variant=='budget-story-v1' else Path(__file__).with_name('browser.cjs')
+
 def scope(store,state):
     directory=store.directory(state['task_id'])
     for part in [directory,*directory.parents]:
@@ -39,7 +49,8 @@ def compose(store,state):
     if not enabled(state):raise ValueError('Select a matching supported HTML engine for the HTML-only work plan')
     content=state['confirmations']['content']['data'];design=state['confirmations']['design']['data']
     if (set(content)!={'engine','source','source_sha256','synthetic'} or type(content['synthetic']) is not bool
-            or not {'engine','profile'}<=set(design)<= {'engine','profile','hero'}):raise ValueError('Confirmed HTML fields are incomplete or unsupported; do not silently drop them')
+            or not {'engine','profile'}<=set(design)<= {'engine','profile','hero','variant'}):raise ValueError('Confirmed HTML fields are incomplete or unsupported; do not silently drop them')
+    variant=design_variant(state)
     path=local(directory,content['source'],'inputs')
     if not path.is_file() or path.stat().st_size>1024*1024:raise ValueError('Provide a small explicit JSON data source')
     raw=path.read_bytes();sha=hashlib.sha256(raw).hexdigest()
@@ -60,9 +71,12 @@ def compose(store,state):
                 or not any(f['path']==hero['path'] and f['sha256']==hero['sha256'] for f in files)):
             raise StateConflict('Approved image changed, is unsupported or is not registered in the material ledger')
     data=json.loads(raw);validate_input,_,digest_engine=renderer(state);validate_input(data);theme=resolve_design(design['profile'])
+    if variant:
+        from scripts.reports.story_model import make_model
+        make_model(data,design['profile'],synthetic=content['synthetic'],source_sha256=sha)
     if design['profile'].get('palette')=='custom' and len(design['profile']['colors']['series'])<len({r['group'] for r in data['rows']}):
         raise ValueError('Every confirmed group needs an explicit custom series color')
-    inputs={'task_snapshot':snapshot(state),'source_sha256':sha,'engine_sha256':digest_engine(),'adapter_sha256':digest(Path(__file__)),'browser_code_sha256':digest(Path(__file__).with_name('browser.cjs'))}
+    inputs={'task_snapshot':snapshot(state),'source_sha256':sha,'engine_sha256':digest_engine(),'adapter_sha256':digest(Path(__file__)),'browser_code_sha256':digest(browser_script(variant))}
     return directory,path,data,theme,inputs
 
 def existing_browser():
@@ -73,7 +87,7 @@ def existing_browser():
     candidates=[Path(os.environ.get('ProgramFiles(x86)',r'C:\Program Files (x86)'))/'Microsoft/Edge/Application/msedge.exe',Path(os.environ.get('ProgramFiles',r'C:\Program Files'))/'Microsoft/Edge/Application/msedge.exe']
     return next((str(p) for p in candidates if p.is_file()),None)
 
-def browser_check(job,data,theme,sha):
+def browser_check(job,data,theme,sha,variant=None):
     environment=inspect_environment();package=environment['node']['packages'].get('playwright',{})
     browser=existing_browser()
     if not package.get('available') or not browser or not Path(browser).is_file():
@@ -83,7 +97,7 @@ def browser_check(job,data,theme,sha):
         from html_reports.metrics import analyze
         expected['analysis']=analyze(data)
     request=job/'browser-input.json';write_json(request,expected)
-    result=subprocess.run([environment['node']['executable'],str(Path(__file__).with_name('browser.cjs')),package['path'],browser,str(job/'views'),str(request),str(job/'browser')],capture_output=True,timeout=90)
+    result=subprocess.run([environment['node']['executable'],str(browser_script(variant)),package['path'],browser,str(job/'views'),str(request),str(job/'browser')],capture_output=True,timeout=90)
     (job/'browser.log').write_bytes(result.stdout+result.stderr)
     if result.returncode:raise RuntimeError('Actual browser verification failed; inspect browser/result.json and browser.log')
     receipt=json.loads((job/'browser/result.json').read_text(encoding='utf-8'))
@@ -106,14 +120,15 @@ def prepare(store,state,run_id):
     try:
         job.mkdir(exist_ok=False)
         design=state['confirmations']['design']['data']
+        extra={'variant':design_variant(state)} if 'variant' in design else {}
         generated=build_views(source,job/'views',synthetic=state['confirmations']['content']['data']['synthetic'],design=design['profile'],
-                        hero_path=directory/design['hero']['path'] if design.get('hero') else None)
+                        hero_path=directory/design['hero']['path'] if design.get('hero') else None,**extra)
         if generated['source_sha256']!=inputs['source_sha256']:raise StateConflict('Source changed during generation')
         if design.get('hero') and generated['asset']['sha256']!=design['hero']['sha256']:raise StateConflict('Image changed during generation')
         if design.get('hero'):
             generated['asset']['rights_evidence']=design['hero']['rights']
             write_json(job/'views/manifest.json',generated)
-        stage='browser';browser_check(job,data,theme,inputs['source_sha256'])
+        stage='browser';browser_check(job,data,theme,inputs['source_sha256'],design_variant(state))
         powerpoint_status=None
         if engine=='operations-metrics-joint':
             stage='powerpoint'
@@ -204,6 +219,11 @@ def main():
         store=TaskStore(args.workspace);state=store.read(args.task_id)
         if args.action=='inspect':
             _,_,data,theme,inputs=compose(store,state);result={'status':'passed','stage':'inspect','records':len(data['rows']),'design':theme,'input_hash':fingerprint(inputs),'approval':False}
+            if state['confirmations']['content']['data']['engine']=='operations-metrics-joint':
+                from scripts.reports.story_model import supported
+                result['recommended_variant']='budget-story-v1' if supported(data) and len(data['title'])<=48 else None
+                result['selected_variant']=design_variant(state)
+                result['recommendation_requires_design_confirmation']=True
         else:
             if state['revision']!=args.expected_revision:raise StateConflict('Revision changed; resume before retrying')
             if not args.run_id:raise ValueError('A run ID is required')
