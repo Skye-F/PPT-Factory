@@ -47,13 +47,13 @@ class GuidanceJourney(unittest.TestCase):
                 self.call("create", mode=mode)
                 result = self.guide({"intent": intent})
                 self.assertEqual(result["route"], route)
-                self.assertLessEqual(len(result["questions"]), 3)
+                self.assertLessEqual(len(result["questions"]), 1)
                 self.assertEqual(self.state["confirmations"], {})
                 self.call("resume")
                 self.assertEqual(self.state["history"][-2]["guidance"], result)
                 again = self.guide({})
                 self.assertFalse(set(item["id"] for item in result["questions"]) & set(item["id"] for item in again["questions"]))
-                self.assertLessEqual(len(again["questions"]), 3)
+                self.assertLessEqual(len(again["questions"]), 1)
                 self.assertEqual(again["options"], [])
 
     def test_declined_choice_is_not_repeated_but_explicit_request_reopens(self):
@@ -111,6 +111,16 @@ class GuidanceJourney(unittest.TestCase):
         self.call("resume")
         self.assertEqual(self.guide({})["questions"], [])
         self.assertTrue(self.guide({"skip_questions": False})["questions"])
+
+    def test_content_discussion_is_explicit_reuses_context_and_never_confirms_or_generates(self):
+        self.task_id=self._testMethodName;self.call('create');self.call('update',{'audience':'内部培训者'})
+        self.guide({'intent':'theme','answers':{'purpose':'先讨论培训结构','evidence':'已有两种案例但来源需核实','desired_action':'比较结构取舍'},'choices':{'gallery':'declined','modular_ui':'accepted'}})
+        result=self.guide({'intent':'discuss'});self.assertEqual(result['route'],'coauthor');self.assertEqual(result['execution_policy'],'content_only_no_generation');self.assertEqual(result['questions'],[]);self.assertEqual(result['options'],[]);self.assertNotIn('modular',result)
+        self.call('resume');again=self.guide({});self.assertEqual(again['execution_policy'],'content_only_no_generation');self.assertEqual(again['answers'],result['answers']);self.assertEqual(self.state['confirmations'],{});self.assertEqual(self.state['runs'],{});self.assertFalse(list((WORKSPACE/self.task_id).rglob('*.pptx')))
+        production=self.guide({'intent':'materials'});self.assertNotIn('execution_policy',production);self.assertEqual(production['questions'],[]);self.assertNotIn('gallery',[o['id'] for o in production['options']]);self.assertIn('modular',production)
+
+    def test_discussion_does_not_retype_an_existing_protected_edit_task(self):
+        self.task_id=self._testMethodName;self.call('create',mode='edit');path=WORKSPACE/self.task_id/'state.json';before=path.read_bytes();self.call('guide',{'intent':'discuss'},expect=1);self.assertEqual(path.read_bytes(),before)
 
 
 if __name__ == "__main__":

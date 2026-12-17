@@ -14,6 +14,7 @@ import time
 from zoneinfo import ZoneInfo
 
 from jsonschema import validate, ValidationError
+from intake import changed_materials, material_ledger, require_updated_claims, validate_plan
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,8 +42,13 @@ def fingerprint(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
+def intake_context(state):
+    return {key: state[key] for key in ('work_plan', 'material_ledger') if key in state}
+
+
 def context_hash(state):
     data = {key: state[key] for key in ("mode", "goal", "audience", "sources", "selection")}
+    data.update(intake_context(state))
     data["confirmations"] = {key: value["data"] for key, value in state["confirmations"].items()}
     return fingerprint(data)
 
@@ -199,9 +205,22 @@ class TaskStore:
             state = self.read(task_id)
             if state["revision"] != expected_revision:
                 raise StateConflict(f"Revision mismatch: expected {expected_revision}, current {state['revision']}")
+            if action in ('confirm', 'select', 'record-run', 'advance'):
+                self.verify_materials(directory, state)
             if action == "guide":
                 from guidance import guide
                 state["history"].append({"event": "guidance", "guidance": guide(state, payload), "at": now()})
+            elif action in ('plan', 'materials'):
+                key = 'work_plan' if action == 'plan' else 'material_ledger'
+                value = validate_plan(state['mode'], payload) if action == 'plan' else material_ledger(directory, payload)
+                previous = state.get(key)
+                if previous == value:
+                    return state
+                if action == 'materials':
+                    require_updated_claims(previous or {}, value)
+                state['history'].append({'event': key + '_changed', 'previous': previous,
+                                         'confirmations': state['confirmations'], 'selection': state['selection'], 'at': now()})
+                state.update({key: value, 'confirmations': {}, 'selection': None, 'stage': 'intake', 'status': 'draft'})
             elif action == "update":
                 if set(payload) - {"goal", "audience", "sources", "issues"}:
                     raise ValueError("Unsupported task update fields")
@@ -271,6 +290,16 @@ class TaskStore:
                 target = payload["stage"]
                 if target not in STAGES:
                     raise ValueError("Unknown workflow stage")
+                output = state.get('work_plan', {}).get('output')
+                if ((output in ('html','both') and target == 'generation')
+                        or (output in ('html', 'both') and target == 'delivery')):
+                    from html_delivery import enabled as html_enabled,manifest as html_manifest,delivered as html_delivered
+                    if not html_enabled(state):
+                        raise StateConflict('Standalone HTML delivery is pending the M5 engine; a preview is not final delivery')
+                    try:
+                        html_delivered(self,state) if target=='delivery' else html_manifest(self,state)
+                    except (ValueError,OSError,KeyError,TypeError) as error:
+                        raise StateConflict('HTML delivery gate: '+str(error)) from error
                 if pending_runs(state):
                     raise StateConflict("Finish or retry current-context runs before advancing")
                 stage_requirements = {"design": ("content",), "preview": ("content", "design"), "generation": ("content", "design", "preview")}
@@ -304,11 +333,16 @@ class TaskStore:
             self.write(directory, state)
             return state
 
+    def verify_materials(self, directory, state):
+        changes = changed_materials(directory, state)
+        if changes:
+            raise StateConflict('Material changed or is unavailable: ' + ', '.join(changes) + '; refresh the ledger and reconfirm')
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=ROOT / "projects")
-    parser.add_argument("action", choices=["create", "show", "resume", "update", "confirm", "select", "record-run", "advance", "guide"])
+    parser.add_argument("action", choices=["create", "show", "resume", "update", "confirm", "select", "record-run", "advance", "guide", "plan", "materials"])
     parser.add_argument("--task-id", required=True)
     parser.add_argument("--expected-revision", type=int)
     parser.add_argument("--goal", default="")
@@ -327,7 +361,10 @@ def main():
                 raise ValueError("Mutation requires --expected-revision and --data")
             payload = json.loads(args.data.read_text(encoding="utf-8"))
             state = store.mutate(args.task_id, args.expected_revision, args.action, payload)
-        print(json.dumps({"stage": "workflow", "status": "passed", "task": state}, ensure_ascii=False))
+        result = {"stage": "workflow", "status": "passed", "task": state}
+        if args.action in ('show', 'resume') and 'material_ledger' in state:
+            result['changed_materials'] = changed_materials(store.directory(args.task_id), state)
+        print(json.dumps(result, ensure_ascii=False))
         return 0
     except Exception as error:
         message = error.message + " at " + "/".join(map(str, error.absolute_path)) if isinstance(error, ValidationError) else str(error)

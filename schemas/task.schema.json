@@ -11,6 +11,15 @@
     "stage": {"enum": ["intake", "content", "design", "preview", "generation", "localization", "qa", "delivery"]},
     "status": {"enum": ["draft", "ready", "running", "failed", "complete"]},
     "sources": {"type": "array", "items": {"type": "object"}},
+    "work_plan": {"type": "object", "required": ["workflow", "output"], "additionalProperties": false, "properties": {
+      "workflow": {"enum": ["quick", "coauthor", "update", "localize", "html_report"]},
+      "output": {"enum": ["pptx", "html", "both"]}
+    }},
+    "material_ledger": {"type": "object", "required": ["files", "claims", "gaps"], "additionalProperties": false, "properties": {
+      "files": {"type": "array", "maxItems": 32, "items": {"type": "object", "required": ["id", "path", "reader", "size", "sha256", "provenance", "usage"], "properties": {"id": {"type": "string"}, "path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+      "claims": {"type": "array", "maxItems": 100, "items": {"type": "object", "required": ["id", "statement", "status", "references"]}},
+      "gaps": {"type": "array", "maxItems": 32, "items": {"type": "object", "required": ["id", "question"], "properties": {"id": {"type": "string"}, "question": {"type": "string"}}}}
+    }},
     "confirmations": {"type": "object", "additionalProperties": {
       "type": "object", "required": ["evidence", "at", "data"],
       "properties": {"evidence": {"type": "string", "minLength": 1}, "at": {"type": "string"}, "data": {"type": "object"}}

@@ -39,3 +39,11 @@ QA 的问题包含页码、位置、严重度、证据、建议、处理状态�
 用户明确选择Modular时，使用scripts/modular_ui/run.py的只读inspect、prepare和generate，复用TaskStore与原有内容/设计/完整预览确认；不能把组件展示样例当用户批准。五类页面按内容逻辑/素材/密度选24类组件，用户覆盖优先，多义或语义错误明确补充/拒绝。图片和品牌/来源/备注保留，实际PowerPoint渲染通过后才可确认固定manifest/候选SHA正式复制。HTML-only只探索，素材或模板/库变化重新确认，不替代旧稿/翻译路线，不改变未选择Modular的默认流程。入口契约见docs/implementation/20261215_1322_PPT-Factory_ModularUI制作衔接说明.md。
 
 Modular素材与设计引导可按需读取项目自有modular-ui-design。guide保存未确认草稿快照，恢复时不用重发；正式内容确认优先，草稿不替代批准。可用actions.py styles先做实际视觉方向，颜色随已有模板/整稿，用户拒绝画廊与接受组件搭配独立。布局/配色/图表的明确修改及原话证据通过actions.py revise验证后写新revision，失效旧预览；脚本不负责理解自然语言，Agent按语境解释后再提交具体改动。
+
+## 2.0金额与分子分母比例网页
+
+M5-A明确选择`operations-metrics-html`时，使用[指标网页契约](../docs/2.0-metric-reports.md)生成演示、分析、阅读三形态。金额按定点精确汇总，比例按分子分母加权；目标方向与单条口径明确，零分母未判定，不对百分比求和。它与原`operations-html`计数契约分开，prepare/完整预览固定SHA/generate/当前QA仍复用原TaskStore。其他业务、负金额/增长率、PPTX＋HTML联合交付及未选择此引擎的任务不因本切片自动放宽。
+
+金额/分子分母比例且明确选择双产物时，按[正式联合交付](../docs/2.0-joint-delivery.md)选择`operations-metrics-joint`、create/quick/both；guide提示当前步骤。prepare须同时通过真实浏览器与PowerPoint，用户确认同一联合ZIP后原样generate；当前联合QA必须包含两种格式的实际证据。未支持的图片等确认字段明确拒绝，其他both需求仍不自动放宽。
+
+2.0新指标JSON的英韩内容可按[内容本地化说明](../docs/2.0-metric-localization.md)提取并绑定翻译单位，再分别走生成/检查；旧稿继续localization/run.py。内容翻译、全界面国际化、语义复核和空间检查分别记账。

@@ -1,10 +1,12 @@
 {
   "schema_version": 1,
   "intents": {
+    "discuss": {"route": "coauthor", "questions": ["purpose", "audience", "evidence", "desired_action"]},
     "theme": {"route": "coauthor", "questions": ["purpose", "audience", "evidence", "desired_action"]},
     "materials": {"route": "content_review", "questions": ["purpose", "audience", "desired_action"]},
     "edit": {"route": "native_inspect", "questions": ["reuse_mode", "change_scope"]},
-    "translate": {"route": "localization", "questions": ["target_languages", "terminology"]}
+    "translate": {"route": "localization", "questions": ["target_languages", "terminology"]},
+    "html_report": {"route": "html_report_planning", "questions": ["purpose", "audience", "html_interaction", "desired_action"]}
   },
   "questions": {
     "purpose": "这次汇报要解决哪个具体问题？",
@@ -14,13 +16,17 @@
     "reuse_mode": "旧稿选哪种处理：原版更新、继承品牌重新排版，还是重新设计？",
     "change_scope": "哪些页和内容要改，哪些 Logo、角标、格式和对象必须保留？",
     "target_languages": "需要英语、韩语，还是分别生成两种版本？",
-    "terminology": "是否有必须采用的企业术语或译名？没有也可以先标为待确认。"
+    "terminology": "是否有必须采用的企业术语或译名？没有也可以先标为待确认。",
+    "html_interaction": "读者需要翻页演示、筛选数据，还是连续浏览专题内容？"
   },
   "features": {
     "brainstorm": {"title": "一起梳理思路", "intents": ["theme", "materials"], "stages": ["intake", "content"], "next_action": "比较不同结构并讨论依据、反例和素材缺口", "availability": "agent_workflow"},
     "gallery": {"title": "浏览全部设计风格", "intents": ["theme", "materials", "edit"], "stages": ["intake", "content", "design", "preview"], "next_action": "构建本地资源浏览页；先看六组仍可继续换批和查看全库，导出选择后校验写入任务", "availability": "catalog_cli_and_offline_gallery_ready"},
     "reuse": {"title": "参考或更新以前的 PPT", "intents": ["theme", "materials", "edit"], "stages": ["intake", "content"], "next_action": "提供原稿后先只读检查、确认内容映射和保护对象", "availability": "native_inspect_and_confirmed_edit_ready"},
     "translation": {"title": "生成英语或韩语版本", "intents": ["theme", "materials", "edit", "translate"], "stages": ["intake", "preview", "qa", "delivery"], "next_action": "先选择语言和术语，再翻译、检查排版并分别交付", "availability": "en_ko_localization_and_fit_ready"},
-    "modular_ui": {"title": "按内容搭配可视化组件", "intents": ["theme", "materials"], "stages": ["intake", "content", "design", "preview"], "next_action": "按模板/整稿色调预览组件方向，识别真实素材缺口；用户选择后再进入对应确认链", "availability": "modular_M1_M4_software_verified_M5_training_pending"}
+    "modular_ui": {"title": "按内容搭配可视化组件", "intents": ["theme", "materials"], "stages": ["intake", "content", "design", "preview"], "next_action": "按模板/整稿色调预览组件方向，识别真实素材缺口；用户选择后再进入对应确认链", "availability": "modular_M1_M5_software_verified_host_separate"},
+    "html_report": {"title": "规划独立HTML汇报或PPTX与HTML双交付", "intents": ["theme", "materials", "html_report"], "stages": ["design", "preview"], "next_action": "核对读者操作、离线与数据要求；独立网页报告交付需M5正式引擎", "availability": "planning_only_M5_pending", "planned_only": true},
+    "speaker_notes": {"title": "整理演讲稿和精简版", "intents": ["theme", "materials", "edit"], "stages": ["qa", "delivery"], "next_action": "根据已确认的内容和时长整理讲稿或另存精简版，保留原稿", "availability": "agent_workflow", "planned_only": true},
+    "save_design": {"title": "沉淀经许可的设计或业务模板", "intents": ["theme", "materials", "edit", "html_report"], "stages": ["delivery"], "next_action": "先确认可复用范围与敏感内容处理，业务模板版本管理待M3", "availability": "layout_descriptor_ready_business_template_pending_M3", "planned_only": true}
   }
 }

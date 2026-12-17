@@ -9,7 +9,7 @@ import sys
 import tempfile
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/workflow'))
-from state import StateConflict,fingerprint
+from state import StateConflict,fingerprint,intake_context
 
 
 def digest(path):
@@ -19,7 +19,7 @@ def digest(path):
 def snapshot(state):
     return {"mode": state["mode"], "goal": state["goal"], "audience": state["audience"], "sources": state["sources"],
             "selection": state["selection"], "content": state["confirmations"].get("content", {}).get("data"),
-            "design": state["confirmations"].get("design", {}).get("data")}
+            "design": state["confirmations"].get("design", {}).get("data"), **intake_context(state)}
 
 
 def output_entry(directory, path):
@@ -45,6 +45,7 @@ def generate(store, state, run_id, *, compose, snapshot_fn=snapshot,
     validate_run_id(run_id)
     compose(state)  # Revalidate confirmed bindings and every live resource fingerprint.
     directory = store.directory(state["task_id"])
+    store.verify_materials(directory,state)
     preview = state["confirmations"].get("preview", {}).get("data", {})
     if set(preview) != {"manifest_path", "manifest_sha256", "candidate_sha256"}:
         raise ValueError("Confirm the exact prepared manifest and candidate after reviewing all real slides")

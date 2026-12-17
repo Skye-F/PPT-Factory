@@ -4,9 +4,25 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 
 SCRIPT = Path(__file__).with_name("render_powerpoint.ps1")
+
+
+def exit_wait_command(pid, start_ticks=None):
+    """Wait only for the original PowerPoint process, not a recycled Windows PID."""
+    identity = (f" -or $p.StartTime.ToUniversalTime().Ticks -ne {int(start_ticks)}" if start_ticks is not None else "")
+    return (
+        f"$p=Get-Process -Id {int(pid)} -ErrorAction SilentlyContinue; "
+        "if ($null -eq $p) { Write-Output 'original_process_gone'; exit 0 }; "
+        f"if ($p.ProcessName -ne 'POWERPNT'{identity}) {{ Write-Output 'original_process_gone_pid_reused'; exit 0 }}; "
+        "$observation=@{pid=$p.Id;name=$p.ProcessName;start_ticks=$p.StartTime.ToUniversalTime().Ticks;window_handle=$p.MainWindowHandle}; "
+        "try { if ($p.WaitForExit(60000)) { Write-Output 'original_process_exited'; exit 0 } "
+        "else { $observation | ConvertTo-Json -Compress; exit 1 } } "
+        f"catch {{ if ($null -eq (Get-Process -Id {int(pid)} -ErrorAction SilentlyContinue)) "
+        "{ Write-Output 'original_process_gone'; exit 0 }; Write-Error $_; exit 2 }"
+    )
 
 
 def run_worker(source, destination, timeout=90, command=None):
@@ -52,25 +68,29 @@ def run_worker(source, destination, timeout=90, command=None):
         report["worker_stderr"] = result.stderr.decode(errors="replace")
         return result.returncode, report
     if "powerpoint_pid" in report:
-        wait_command = (
-            f"$p=Get-Process -Id {int(report['powerpoint_pid'])} -ErrorAction SilentlyContinue; "
-            "if ($null -eq $p) { exit 0 }; "
-            "try { if ($p.WaitForExit(30000)) { exit 0 } else { exit 1 } } "
-            f"catch {{ if ($null -eq (Get-Process -Id {int(report['powerpoint_pid'])} -ErrorAction SilentlyContinue)) "
-            "{ exit 0 }; Write-Error $_; exit 2 }"
-        )
+        state_path = destination / "worker-state.json"
+        state = json.loads(state_path.read_text(encoding="utf-8-sig")) if state_path.exists() else {}
+        ticks = state.get("start_ticks") if state.get("powerpoint_pid") == report["powerpoint_pid"] else None
+        wait_command = exit_wait_command(report["powerpoint_pid"], ticks)
+        wait_started = time.monotonic()
+        report["exit_wait_limit_seconds"] = 60
         try:
             wait = subprocess.run(["powershell", "-NoProfile", "-Command", wait_command],
-                                  capture_output=True, timeout=35)
+                                  capture_output=True, timeout=65)
             wait_error = wait.stderr.decode(errors="replace") if wait.returncode else None
+            report["exit_observation"] = wait.stdout.decode(errors="replace").strip()
             if wait.returncode and not wait_error:
-                wait_error = "Owned process did not exit within 30 seconds"
+                wait_error = "Owned process did not exit within 60 seconds"
         except (OSError, subprocess.TimeoutExpired) as error:
             wait_error = type(error).__name__ + ": " + str(error)
+        report["exit_wait_elapsed_seconds"] = round(time.monotonic() - wait_started, 3)
         if wait_error:
             report.update(status="failed", stage="powerpoint_exit", error=wait_error)
             report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             return 1, report
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if json.loads(report_path.read_text(encoding="utf-8")) != report:
+            raise ValueError("Exit observation read-back mismatch")
     return 0, report
 
 
