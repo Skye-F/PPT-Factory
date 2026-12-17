@@ -65,10 +65,17 @@ def compose(store,state):
     inputs={'task_snapshot':snapshot(state),'source_sha256':sha,'engine_sha256':digest_engine(),'adapter_sha256':digest(Path(__file__)),'browser_code_sha256':digest(Path(__file__).with_name('browser.cjs'))}
     return directory,path,data,theme,inputs
 
+def existing_browser():
+    config=ROOT/'config/runtime-paths.json'
+    configured=json.loads(config.read_text(encoding='utf-8')) if config.is_file() else {}
+    selected=os.environ.get('PPT_FACTORY_BROWSER') or configured.get('browser')
+    if selected:return selected
+    candidates=[Path(os.environ.get('ProgramFiles(x86)',r'C:\Program Files (x86)'))/'Microsoft/Edge/Application/msedge.exe',Path(os.environ.get('ProgramFiles',r'C:\Program Files'))/'Microsoft/Edge/Application/msedge.exe']
+    return next((str(p) for p in candidates if p.is_file()),None)
+
 def browser_check(job,data,theme,sha):
     environment=inspect_environment();package=environment['node']['packages'].get('playwright',{})
-    config_path=ROOT/'config/runtime-paths.json';configured=json.loads(config_path.read_text(encoding='utf-8')) if config_path.is_file() else {}
-    browser=os.environ.get('PPT_FACTORY_BROWSER') or configured.get('browser')
+    browser=existing_browser()
     if not package.get('available') or not browser or not Path(browser).is_file():
         raise RuntimeError('Existing Playwright/browser unavailable; configure an installed runtime; no automatic install')
     expected={'data':data,'design':theme,'source_sha256':sha}

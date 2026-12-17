@@ -10,7 +10,9 @@
     "edit_old": "scripts/adapters/native-edit/run.py",
     "localize": "scripts/localization/run.py",
     "fit_translation": "scripts/localization/fit.py",
-    "web_slides": "scripts/adapters/slidev/run.py"
+    "web_slides": "scripts/adapters/slidev/run.py",
+    "metric_html_and_joint": "scripts/html_reports/adapter.py",
+    "metric_content_localization": "scripts/reports/localize_metrics.py"
   },
   "workflow_rules": "config/workflow-rules.md",
   "entry_skill": ".agents/skills/ppt-factory-guide/SKILL.md",

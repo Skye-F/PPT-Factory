@@ -1,5 +1,7 @@
 # WorkBuddy 安装与首次试用
 
+2.0候选先看`factory/docs/workbuddy-first-release.md`。实际源码版本以本包根目录MANIFEST.json的source_commit为准；后文f917464及releases目录为历史预览，不代表当前包或已完成真实宿主验收。新候选增加限定指标PPT＋HTML联合交付；新JSON英韩增强仅内容层，界面仍中文。
+
 安装包是本地源码及入口Skill；模型由你使用的宿主提供。包本身不包含账号、密钥、业务素材、Python/Node运行环境或PowerPoint。本地验证与WorkBuddy UI验收请查compatibility.json及发布清单，当前不宣称WorkBuddy已实测通过。
 
 1. 核对ZIP旁的SHA256，再用`python factory/packaging/workbuddy/build.py verify --package <ZIP文件>`核对文件清单。不要从未知来源运行脚本。

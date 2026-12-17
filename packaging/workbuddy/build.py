@@ -12,6 +12,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 ROOT=Path(__file__).resolve().parents[2]
 PREFIXES=('scripts/','config/','schemas/','web/','tests/fixtures/public/','tests/e2e/','packaging/workbuddy/','.agents/skills/')
 TOP={'install.py','smoke.py','LICENSE','THIRD_PARTY_NOTICES.md','README.md','AGENTS.md'}
+PUBLIC_DOCS={'docs/'+name for name in ('2.0-intake.md','2.0-html-reports.md','2.0-metric-reports.md','2.0-joint-preview.md','2.0-joint-delivery.md','2.0-metric-localization.md','workbuddy-first-release.md')}
 
 
 def digest(data):return hashlib.sha256(data).hexdigest()
@@ -24,7 +25,7 @@ def public(path):
     if path.startswith('tests/e2e/output/'):return False
     if path.startswith('packaging/workbuddy/releases/'):return False
     if path.endswith(('.pyc','.env','.pem','.key')):return False
-    return path in TOP or path.startswith(PREFIXES)
+    return path in TOP or path in PUBLIC_DOCS or path.startswith(PREFIXES)
 
 
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
