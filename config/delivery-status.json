@@ -137,6 +137,22 @@
       "status": "software_verified_host_separate",
       "evidence": "docs/implementation/20261217_1629_PPT-Factory_模板馆集成验收.md",
       "limits": "私有6系列17真实配色文件/49项回归/桌面手机及分页已验；源快照内嵌，内容自由填充/完整M3/独立/宿主与接收方另验"
+    },
+    {
+      "id": "recovery-check",
+      "name": "只读任务恢复证据诊断",
+      "entry": "scripts/workflow/recovery.py",
+      "status": "software_verified_host_separate",
+      "evidence": "docs/implementation/20261217_1701_PPT-Factory_恢复版本漂移边界回归.md",
+      "limits": "11项恢复及16项workflow回归；已交付固定包可取回，代码漂移需新prepare后才能再次生成；不代替用户新对话宿主实测"
+    },
+    {
+      "id": "installation-integrity",
+      "name": "解压安装完整性核验",
+      "entry": "packaging/workbuddy/verify_installation.py",
+      "status": "software_verified_receiver_separate",
+      "evidence": "docs/implementation/20261217_1705_PPT-Factory_恢复接收候选包验收记录.md",
+      "limits": "核验可信manifest及登记文件；不检查未登记额外文件、不代表环境就绪或干净接收机通过"
     }
   ],
   "installed_skills": [
@@ -204,12 +220,13 @@
   },
   "current_package_source_semantics": "R01 historical installed Skill baseline; not the latest candidate ZIP",
   "latest_candidate": {
-    "name": "PPT-Factory-2.0.0-preview.3.zip",
-    "source_commit": "dbb2f82cc50ba6e2a007d2bdc21ec59eba8398ca",
-    "sha256": "5022274f3ac9ffa94089630de5cf71ada690e3ba678a4b072a052c14a080ee21",
+    "name": "PPT-Factory-2.0.0-preview.6.zip",
+    "source_commit": "d8ccf5ec02307abb3769635c1b1848c6ee378dc0",
+    "sha256": "f5a20ed34058e9f4a72459bcfbe524cf2bc6650b99641fcabf32986393e6b0e3",
+    "manifest_sha256": "90d3a4c58004e95401506337bb483f4083521340e2b28975462d976e48d09b2c",
     "status": "source_locked_software_verified_not_final_expert",
-    "files": 288,
-    "evidence": "docs/implementation/20261217_1540_PPT-Factory_资产候选包远端核验.md"
+    "files": 300,
+    "evidence": "docs/implementation/20261217_1705_PPT-Factory_恢复接收候选包验收记录.md"
   },
   "latest_host_trial": {
     "id": "budget_story_joint_20261217",
