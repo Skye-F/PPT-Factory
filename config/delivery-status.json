@@ -153,6 +153,14 @@
       "status": "software_verified_receiver_separate",
       "evidence": "docs/implementation/20261217_1705_PPT-Factory_恢复接收候选包验收记录.md",
       "limits": "核验可信manifest及登记文件；不检查未登记额外文件、不代表环境就绪或干净接收机通过"
+    },
+    {
+      "id": "employee-local-portal",
+      "name": "员工本地设计资源展台",
+      "entry": "scripts/employee_portal/build.py",
+      "status": "software_and_moved_zip_verified_receiver_separate",
+      "evidence": "docs/implementation/20261217_1910_PPT-Factory_员工入口发布与接续.md",
+      "limits": "无需安装可浏览下载；AI制作依赖已有宿主和环境，34HTML为参考，视频播放/用户审美/独立/真实宿主到新稿/同事仍待"
     }
   ],
   "installed_skills": [
@@ -234,5 +242,23 @@
     "evidence": "docs/implementation/20261217_1608_PPT-Factory_真实宿主联合交付核验.md",
     "limits": "one source-workspace scenario; operator partial visual review, independent/receiver/full matrix pending"
   },
-  "candidate_metadata_policy": "Candidate fields are historical publication metadata; an installed package must use its own MANIFEST.json source_commit and file hashes"
+  "candidate_metadata_policy": "Candidate fields are historical publication metadata; an installed package must use its own MANIFEST.json source_commit and file hashes",
+  "employee_local_edition": {
+    "name": "PPT-Factory-员工体验版-v3.zip",
+    "zip_sha256": "1b14d06adac46b512805c06731417f583ccf6b697afcff3d51fad550880ebd6c",
+    "bytes": 30864225,
+    "builder_public_commit": "fc1bac537d07c1566fa71845ad63c1b521a6e5d1",
+    "distribution": "local_deliverable_not_uploaded; user can copy for authorized employee trial",
+    "resources": {
+      "groups": 72,
+      "ppt_series": 11,
+      "actual_ppt_source_versions": 22,
+      "html_forms_one_design": 3,
+      "html_design_references": 34,
+      "component_classes": 24
+    },
+    "evidence": "docs/implementation/20261217_1905_PPT-Factory_员工本地展台与移动包验收.md",
+    "colleague": "not_run",
+    "workbuddy_new_dialog": "user_testing_no_result_received"
+  }
 }
