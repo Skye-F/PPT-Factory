@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "project": "PPT-Factory",
   "target_release": "PPT-Factory Expert 1.0.0-rc.1",
   "target_release_status": "planned_not_delivered",
@@ -159,8 +159,8 @@
       "name": "员工本地设计资源展台",
       "entry": "scripts/employee_portal/build.py",
       "status": "software_and_moved_zip_verified_receiver_separate",
-      "evidence": "docs/implementation/20261217_1910_PPT-Factory_员工入口发布与接续.md",
-      "limits": "无需安装可浏览下载；AI制作依赖已有宿主和环境，34HTML为参考，视频播放/用户审美/独立/真实宿主到新稿/同事仍待"
+      "evidence": "docs/implementation/20261218_1200_PPT-Factory_员工包与首发证据核对.md",
+      "limits": "v4.7 从全新解压位置验证 PPT、HTML、导航与下载。制作依赖可用宿主和已就绪环境，同事独立接收和本版本真实 WorkBuddy 验收待完成"
     }
   ],
   "installed_skills": [
@@ -228,13 +228,13 @@
   },
   "current_package_source_semantics": "R01 historical installed Skill baseline; not the latest candidate ZIP",
   "latest_candidate": {
-    "name": "PPT-Factory-2.0.0-preview.6.zip",
-    "source_commit": "d8ccf5ec02307abb3769635c1b1848c6ee378dc0",
-    "sha256": "f5a20ed34058e9f4a72459bcfbe524cf2bc6650b99641fcabf32986393e6b0e3",
-    "manifest_sha256": "90d3a4c58004e95401506337bb483f4083521340e2b28975462d976e48d09b2c",
+    "name": "PPT-Factory-2.0.0-preview.7.zip",
+    "source_commit": "1b42031370e912d05caccc88e2160fb6461ddb81",
+    "sha256": "0dc111ece53f377c87981b8907ec54279eaad387dcd153477d5725f28034f5ec",
+    "manifest_sha256": "dc773a58a4c91753ddc4fabff39964be15adb2f06c33c6682cee0954514a8afd",
     "status": "source_locked_software_verified_not_final_expert",
-    "files": 300,
-    "evidence": "docs/implementation/20261217_1705_PPT-Factory_恢复接收候选包验收记录.md"
+    "files": 314,
+    "evidence": "docs/implementation/20261218_1200_PPT-Factory_员工包与首发证据核对.md"
   },
   "latest_host_trial": {
     "id": "budget_story_joint_20261217",
@@ -244,20 +244,25 @@
   },
   "candidate_metadata_policy": "Candidate fields are historical publication metadata; an installed package must use its own MANIFEST.json source_commit and file hashes",
   "employee_local_edition": {
-    "name": "PPT-Factory-员工体验版-v3.zip",
-    "zip_sha256": "1b14d06adac46b512805c06731417f583ccf6b697afcff3d51fad550880ebd6c",
-    "bytes": 30864225,
-    "builder_public_commit": "fc1bac537d07c1566fa71845ad63c1b521a6e5d1",
+    "name": "PPT-Factory-员工体验版-v4.7.zip",
+    "zip_sha256": "d8a958b7f84c6c8aa1dfb558c9b177695fb7b443aee38ac1af6ef30abf738393",
+    "bytes": 90372935,
+    "builder_public_commit": "b43f559aaf08b90d6f8598de71c448070a323182",
+    "embedded_engine_source": "1b42031370e912d05caccc88e2160fb6461ddb81",
     "distribution": "local_deliverable_not_uploaded; user can copy for authorized employee trial",
     "resources": {
-      "groups": 72,
-      "ppt_series": 11,
-      "actual_ppt_source_versions": 22,
-      "html_forms_one_design": 3,
-      "html_design_references": 34,
-      "component_classes": 24
+      "groups": 92,
+      "ppt_series": 19,
+      "actual_ppt_source_versions": 35,
+      "html_deliveries": 17,
+      "html_design_references": 20,
+      "ppt_visual_references": 12,
+      "component_classes": 24,
+      "official_entries_also_indexed": 42,
+      "raw_ppt_files_also_indexed": 126,
+      "raw_html_source_packages_also_indexed": 34
     },
-    "evidence": "docs/implementation/20261217_1905_PPT-Factory_员工本地展台与移动包验收.md",
+    "evidence": "docs/implementation/20261218_1200_PPT-Factory_员工包与首发证据核对.md",
     "colleague": "not_run",
     "workbuddy_new_dialog": "user_testing_no_result_received"
   }
