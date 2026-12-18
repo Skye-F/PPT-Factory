@@ -77,10 +77,12 @@ def export_image(value, target):
 
 
 def validate(spec):
-    if not isinstance(spec, dict) or set(spec) - {'source_libraries','include_official_examples','official_previews'} != {'schema_version', 'title', 'assets', 'licenses', 'tool_package'} or spec['schema_version'] != 1:
+    if not isinstance(spec, dict) or set(spec) - {'source_libraries','include_official_examples','official_previews','browse_libraries'} != {'schema_version', 'title', 'assets', 'licenses', 'tool_package'} or spec['schema_version'] != 1:
         raise ValueError('Invalid employee manifest')
     if type(spec.get('include_official_examples', False)) is not bool:
         raise ValueError('Official examples flag must be boolean')
+    if type(spec.get('browse_libraries', False)) is not bool:
+        raise ValueError('Library browsing flag must be boolean')
     text(spec['title'], 100)
     if not isinstance(spec['assets'], list) or not spec['assets'] or len(spec['assets']) > 500:
         raise ValueError('Use 1—500 explicit asset groups')
@@ -199,6 +201,8 @@ def validate(spec):
                 suffix = {'pptx':'.pptx','html':'.html'}.get(library['kind'])
                 if suffix and sum(m.filename.lower().endswith(suffix) for m in members) != library['count']:
                     raise ValueError('Source count differs from actual archive members')
+    if spec.get('browse_libraries') and not {'slide-forge','beautiful-html'} <= {item['id'] for item in sources if item['archive']}:
+        raise ValueError('Template browsing requires both reviewed original archives')
     originals = spec.get('official_previews', {})
     if not isinstance(originals, dict) or (originals and not spec.get('include_official_examples')):
         raise ValueError('Original previews require an enabled official catalogue')
@@ -331,7 +335,10 @@ def build(manifest_path, output):
                 saved.append(jpeg.relative_to(output).as_posix())
             original_previews[identity] = {**item, 'images': saved}
         official = load_module('employee_official_examples', ROOT/'scripts/employee_portal/official_examples.py').merge(assets, original_previews)
-    catalog = {'schema_version': 1, 'title': spec['title'], 'assets': assets + official, 'tool_package': tool,
+    browsable = []
+    if spec.get('browse_libraries'):
+        browsable = load_module('employee_library_catalog', ROOT/'scripts/employee_portal/library_catalog.py').expand(output, libraries, assets)
+    catalog = {'schema_version': 1, 'title': spec['title'], 'assets': assets + official + browsable, 'tool_package': tool,
                'tool_metadata':tool_metadata, 'source_libraries':libraries,
                'policy': 'offline_browsing_and_download; AI_generation_requires_existing_host_and_environment'}
     template = (ROOT / 'web/employee_portal/index.html').read_text(encoding='utf-8')
@@ -357,6 +364,9 @@ def build(manifest_path, output):
                'raw_source_libraries': len(libraries),
                'official_entries': len(official),
                'official_originals': sum(a.get('preview_origin') == 'original' for a in official),
+               'indexed_ppt_scenarios': len(browsable),
+               'indexed_ppt_files': sum(len(a['variants']) for a in browsable),
+               'indexed_html_source_packages': sum(bool(a.get('original_archive')) for a in assets),
                'component_classes': sum(a['kind'] == 'component' for a in assets),
                'manifest_sha256': hashlib.sha256(raw).hexdigest(), 'build_tool_sha256': sha(Path(__file__)),
                'ui_source_sha256': {name: sha(ROOT/'web/employee_portal'/name) for name in ('index.html', 'app.css', 'app.js')},
