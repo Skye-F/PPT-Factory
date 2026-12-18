@@ -137,5 +137,20 @@ class EmployeePortal(unittest.TestCase):
         self.assertEqual(Path(second['zip']).name,'employee-v4.1.zip')
         self.assertEqual(Path(first['zip']).read_bytes(),before)
 
+    def test_original_preview_allowlist_and_duplicate_page_rejection(self):
+        image = self.spec['assets'][0]['variants'][0]['previews'][0]
+        preview = {'license':'MIT','license_url':'https://example.test/license',
+                   'source_url':'https://example.test/preview','credit':'fixture',
+                   'pages':[image,image],'labels':['首页','内容页']}
+        self.spec['include_official_examples'] = True
+        self.spec['official_previews'] = {'sg-business':preview}
+        with self.assertRaisesRegex(ValueError,'not cleared'):
+            self.build('restricted-original')
+        self.assertFalse((self.base/'restricted-original').exists())
+        self.spec['official_previews'] = {'reveal-themes':preview}
+        with self.assertRaisesRegex(ValueError,'must be distinct'):
+            self.build('duplicate-original')
+        self.assertFalse((self.base/'duplicate-original').exists())
+
 
 if __name__=='__main__':unittest.main()

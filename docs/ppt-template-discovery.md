@@ -4,6 +4,8 @@ Codex 和 WorkBuddy 都可以先打开同一份模板发现页。按用途找经
 
 员工体验版 v4.3 也可直接从 `开始使用.html` 进入。PPT 与 HTML 页都包含本地资源和对应官网入口，使用「官网入口」可快速过滤。每张官网卡片主图下方靠右有三张可直接切换的缩略图。「本地同类示例」显示包内类似表达，「同源选编示例」取自该官网来源中已收录的开放许可样板。官网预览与使用按钮跳转提供方页面，实际模板以官网展示为准。
 
+员工 v4.4 提供「有原版预览」筛选。38 个 PPT 官网入口中 8 个提供原版预览，4 个 HTML 官网入口均有原版预览。Velis 是作者示例 PDF，SlideForge 与 Minimal Elegant 是原始 PPTX 的渲染，reveal.js 的三张图分别是三个官方主题，Strata 和 Stellar 是同名网页样例，Beautiful HTML 样例是官方 Raw Grid。卡片详情列出署名和许可。其余入口继续显示同类案例，官网按钮可打开原站逐页预览。
+
 需要新建发现页时，使用 `scripts/catalog/ppt_discovery.py --output projects/<任务>/preview/PPT模板发现.html`。入口来自 `config/ppt-discovery.json`。静态页面本身可离线打开，官网链接由使用者主动打开。Slidesgo 和 SlidesCarnival 的原版按各自条件从官网获取。开放许可源文件也应保留许可记录。
 
 ## 从同一模板衍生不同演示

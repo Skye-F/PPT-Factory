@@ -61,8 +61,23 @@ def text(value, limit=1200):
     return value
 
 
+def image_file(value):
+    path = entry(value)
+    with Image.open(path) as image:
+        if image.format not in ('PNG','JPEG','WEBP') or image.width * image.height > 25_000_000:
+            raise ValueError('Preview must be a bounded raster image')
+    return path
+
+
+def export_image(value, target):
+    with Image.open(entry(value)) as image:
+        img = image.convert('RGB')
+        img.thumbnail((1600, 1000))
+        img.save(target, quality=88, optimize=True)
+
+
 def validate(spec):
-    if not isinstance(spec, dict) or set(spec) - {'source_libraries','include_official_examples'} != {'schema_version', 'title', 'assets', 'licenses', 'tool_package'} or spec['schema_version'] != 1:
+    if not isinstance(spec, dict) or set(spec) - {'source_libraries','include_official_examples','official_previews'} != {'schema_version', 'title', 'assets', 'licenses', 'tool_package'} or spec['schema_version'] != 1:
         raise ValueError('Invalid employee manifest')
     if type(spec.get('include_official_examples', False)) is not bool:
         raise ValueError('Official examples flag must be boolean')
@@ -184,6 +199,28 @@ def validate(spec):
                 suffix = {'pptx':'.pptx','html':'.html'}.get(library['kind'])
                 if suffix and sum(m.filename.lower().endswith(suffix) for m in members) != library['count']:
                     raise ValueError('Source count differs from actual archive members')
+    originals = spec.get('official_previews', {})
+    if not isinstance(originals, dict) or (originals and not spec.get('include_official_examples')):
+        raise ValueError('Original previews require an enabled official catalogue')
+    if originals:
+        preview_module = load_module('employee_official_previews', ROOT/'scripts/employee_portal/official_examples.py')
+        for identity, original in originals.items():
+            if not isinstance(original, dict) or set(original) != {'license','license_url','credit','source_url','pages','labels'}:
+                raise ValueError('Original preview requires rights, source and page metadata')
+            if identity not in preview_module.PREVIEW_LICENSES or original['license'] != preview_module.PREVIEW_LICENSES[identity]:
+                raise ValueError('Original preview source is not cleared for the shared library')
+            for key in ('license_url','source_url'):
+                parsed = urlsplit(text(original[key]))
+                if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
+                    raise ValueError('Preview provenance requires HTTPS links')
+            text(original['credit'], 160)
+            if not isinstance(original['pages'], list) or not isinstance(original['labels'], list) or len(original['pages']) != len(original['labels']) or not 2 <= len(original['pages']) <= 6:
+                raise ValueError('Choose two to six labelled original preview images')
+            for label, image in zip(original['labels'], original['pages']):
+                text(label, 100)
+                files.append(image_file(image))
+            if len({value['sha256'] for value in original['pages']}) != len(original['pages']):
+                raise ValueError('Original preview images must be distinct')
     if sum(p.stat().st_size for p in files) > 600 * 1024 * 1024:
         raise ValueError('Split an oversized employee library')
 
@@ -223,10 +260,7 @@ def build(manifest_path, output):
                         raise ValueError('Actual PPT page count differs from manifest')
                     current['dimensions'] = f'{prs.slide_width/360000:.2f} × {prs.slide_height/360000:.2f} cm'
             for i, preview in enumerate(variant['previews']):
-                source = entry(preview)
-                with Image.open(source) as image:
-                    img = image.convert('RGB'); img.thumbnail((1600, 1000))
-                    img.save(target / f'page-{i+1}.jpg', quality=88, optimize=True)
+                export_image(preview, target / f'page-{i+1}.jpg')
                 current['images'].append((target / f'page-{i+1}.jpg').relative_to(output).as_posix())
             public['variants'].append(current)
         assets.append(public)
@@ -286,7 +320,17 @@ def build(manifest_path, output):
         tool = tool.relative_to(output).as_posix()
     official = []
     if spec.get('include_official_examples'):
-        official = load_module('employee_official_examples', ROOT/'scripts/employee_portal/official_examples.py').merge(assets)
+        original_previews = {}
+        for identity, item in spec.get('official_previews', {}).items():
+            destination = output/'official-previews'/identity
+            destination.mkdir(parents=True)
+            saved = []
+            for i, preview in enumerate(item['pages'], 1):
+                jpeg = destination/f'page-{i}.jpg'
+                export_image(preview, jpeg)
+                saved.append(jpeg.relative_to(output).as_posix())
+            original_previews[identity] = {**item, 'images': saved}
+        official = load_module('employee_official_examples', ROOT/'scripts/employee_portal/official_examples.py').merge(assets, original_previews)
     catalog = {'schema_version': 1, 'title': spec['title'], 'assets': assets + official, 'tool_package': tool,
                'tool_metadata':tool_metadata, 'source_libraries':libraries,
                'policy': 'offline_browsing_and_download; AI_generation_requires_existing_host_and_environment'}
@@ -297,7 +341,7 @@ def build(manifest_path, output):
     (output / '开始使用.html').write_text(template.replace('__CATALOG__', encoded), encoding='utf-8')
     for name in ('app.css', 'app.js'):
         shutil.copyfile(ROOT / 'web/employee_portal' / name, output / name)
-    (output / 'README.txt').write_text('解压整个目录后双击“开始使用.html”。浏览/预览/下载无需安装。AI制作需现有WorkBuddy/Codex与对应运行环境，不能只凭此页面自动生成。私人材料不要上传。所有样例为合成或占位；许可见licenses和详情。保留完整目录，不只拷贝HTML。\n', encoding='utf-8')
+    (output / 'README.txt').write_text('解压整个目录后双击“开始使用.html”。浏览与本地下载无需安装。官网链接在主动打开时联网。官网原版预览、同源选编和本地同类案例均在卡片注明出处，许可见licenses和详情。AI制作依赖WorkBuddy/Codex及对应运行环境。保留完整目录。\n', encoding='utf-8')
     # Recheck the explicit input boundary; never scan personal library directories.
     if manifest_path.read_bytes() != raw:
         raise ValueError('Manifest changed during build')
@@ -312,6 +356,7 @@ def build(manifest_path, output):
                'ppt_visual_references': sum(a['kind'] == 'ppt_reference' for a in assets),
                'raw_source_libraries': len(libraries),
                'official_entries': len(official),
+               'official_originals': sum(a.get('preview_origin') == 'original' for a in official),
                'component_classes': sum(a['kind'] == 'component' for a in assets),
                'manifest_sha256': hashlib.sha256(raw).hexdigest(), 'build_tool_sha256': sha(Path(__file__)),
                'ui_source_sha256': {name: sha(ROOT/'web/employee_portal'/name) for name in ('index.html', 'app.css', 'app.js')},

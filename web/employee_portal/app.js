@@ -23,6 +23,7 @@ function filtered() {
     download: asset => asset.variants.some(variant => variant.file),
     reference: asset => ['reference','ppt_reference'].includes(asset.kind),
     official: isOfficial,
+    original: asset => asset.preview_origin === 'original',
   };
   const rows = assets.filter(asset =>
     (state.section === 'all' || kinds[state.section].includes(asset.kind)) &&
@@ -46,7 +47,7 @@ function officialLink(asset, label) {
   return link;
 }
 
-const sourceButtons = [['show-mixed', ''], ['show-local', 'download'], ['show-official', 'official']];
+const sourceButtons = [['show-mixed', ''], ['show-local', 'download'], ['show-official', 'official'], ['show-original', 'original']];
 function syncSourceButtons() {
   for (const [id, value] of sourceButtons) {
     $(id).setAttribute('aria-pressed', String(state.availability === value));
@@ -72,7 +73,11 @@ function officialCard(asset) {
   heart.setAttribute('aria-label', `收藏 ${asset.name}`);
   heart.setAttribute('aria-pressed', String(favorites.has(asset.id)));
   const header = el('div', undefined, 'official-header');
-  header.append(el('span', `${asset.provider} / ${asset.official_kind}`), heart);
+  const label = el('span', `${asset.provider} / ${asset.official_kind}`);
+  if (asset.preview_origin === 'original') {
+    label.append(el('span', '原版', 'original-badge'));
+  }
+  header.append(label, heart);
   body.append(header, heading);
 
   const preview = el('div', undefined, 'official-preview');
