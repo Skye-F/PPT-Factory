@@ -1,0 +1,42 @@
+{
+  "providers": {
+    "Slidesgo": {"hosts": ["slidesgo.com"], "terms": "https://slidesgo.com/terms-conditions", "use": "在官网预览和下载，按所选模板条件使用，免费版保留署名页。"},
+    "SlidesCarnival": {"hosts": ["www.slidescarnival.com"], "terms": "https://www.slidescarnival.com/terms-of-use", "use": "在官网预览和下载，使用时加自己的内容并保留相应署名。"},
+    "Microsoft": {"hosts": ["powerpoint.cloud.microsoft"], "terms": null, "use": "在微软官方模板页选择，经官方入口使用或导出。"},
+    "GitHub 开源": {"hosts": ["github.com"], "terms": null, "use": "查看仓库许可及文件。优先选择可编辑源，原件分发遵守各自许可证。"}
+  },
+  "entries": [
+    {"id":"sg-business","provider":"Slidesgo","kind":"整套目录","name":"商务与企业汇报","url":"https://slidesgo.com/business","purpose":"经营汇报","industry":"企业商务"},
+    {"id":"sg-education","provider":"Slidesgo","kind":"整套目录","name":"教育与学习","url":"https://slidesgo.com/education","purpose":"培训教学","industry":"教育"},
+    {"id":"sg-marketing","provider":"Slidesgo","kind":"整套目录","name":"市场营销与推广","url":"https://slidesgo.com/marketing","purpose":"营销与发布","industry":"市场营销"},
+    {"id":"sg-technology","provider":"Slidesgo","kind":"整套目录","name":"科技与产品","url":"https://slidesgo.com/technology","purpose":"产品与提案","industry":"科技"},
+    {"id":"sg-medical","provider":"Slidesgo","kind":"整套目录","name":"医疗与健康","url":"https://slidesgo.com/medical","purpose":"专业交流","industry":"医疗健康"},
+    {"id":"sg-research","provider":"Slidesgo","kind":"整套目录","name":"研究报告与答辩","url":"https://slidesgo.com/research","purpose":"研究答辩","industry":"学术研究"},
+    {"id":"sg-portfolio","provider":"Slidesgo","kind":"整套目录","name":"创意作品集","url":"https://slidesgo.com/portfolio","purpose":"作品与案例","industry":"设计创意"},
+    {"id":"sg-project","provider":"Slidesgo","kind":"整套目录","name":"项目管理与计划","url":"https://slidesgo.com/project-management","purpose":"项目推进","industry":"企业商务"},
+    {"id":"sg-minimal","provider":"Slidesgo","kind":"整套目录","name":"简约风格","url":"https://slidesgo.com/minimalist","style":"简约留白"},
+    {"id":"sg-blue","provider":"Slidesgo","kind":"整套目录","name":"蓝色风格合集","url":"https://slidesgo.com/blue","color":"蓝色"},
+    {"id":"sg-info","provider":"Slidesgo","kind":"信息图目录","name":"信息图与图表","url":"https://slidesgo.com/infographics","purpose":"数据与关系"},
+    {"id":"sg-timeline","provider":"Slidesgo","kind":"整套模板","name":"项目计划时间轴","url":"https://slidesgo.com/theme/project-plan-timeline","purpose":"项目推进","industry":"企业商务","canvas":"16:9","pages":40},
+    {"id":"sg-toolbox","provider":"Slidesgo","kind":"整套模板","name":"项目管理工具箱","url":"https://slidesgo.com/theme/project-management-toolbox","purpose":"项目推进","industry":"企业商务","style":"几何现代","color":"黑色","canvas":"16:9","pages":35},
+    {"id":"sg-project-infographics","provider":"Slidesgo","kind":"信息图套件","name":"项目管理信息图","url":"https://slidesgo.com/theme/project-management-infographics-aesthetic","purpose":"数据与关系","industry":"企业商务"},
+    {"id":"sg-architecture","provider":"Slidesgo","kind":"整套模板","name":"建筑作品集","url":"https://slidesgo.com/theme/architecture-portfolio","purpose":"作品与案例","industry":"设计创意"},
+    {"id":"sg-design-portfolio","provider":"Slidesgo","kind":"整套模板","name":"创意设计作品集","url":"https://slidesgo.com/theme/design-inspiration-portfolio","purpose":"作品与案例","industry":"设计创意"},
+    {"id":"sg-workshop","provider":"Slidesgo","kind":"整套模板","name":"互动工作坊","url":"https://slidesgo.com/theme/workshop-for-everyone","purpose":"培训教学","industry":"教育"},
+    {"id":"sg-thesis","provider":"Slidesgo","kind":"整套模板","name":"硕士论文答辩","url":"https://slidesgo.com/theme/masters-thesis?page=2","purpose":"研究答辩","industry":"学术研究"},
+    {"id":"sg-summer-marketing","provider":"Slidesgo","kind":"整套模板","name":"夏日主题营销计划","url":"https://slidesgo.com/theme/summer-vibes-marketing-plan?page=2","purpose":"营销与发布","industry":"市场营销"},
+    {"id":"sg-clinical","provider":"Slidesgo","kind":"整套模板","name":"临床病例分享","url":"https://slidesgo.com/theme/clinical-case-07-2019","purpose":"专业交流","industry":"医疗健康","style":"简约留白","color":"紫色"},
+    {"id":"sg-learning-info","provider":"Slidesgo","kind":"信息图套件","name":"教学工作坊信息图","url":"https://slidesgo.com/theme/educational-workshop-learning-situation-infographics","purpose":"数据与关系","industry":"教育"},
+    {"id":"sg-medical-thesis","provider":"Slidesgo","kind":"整套模板","name":"医学研究答辩","url":"https://slidesgo.com/theme/medical-thesis?page=2","purpose":"研究答辩","industry":"医疗健康"},
+    {"id":"sc-business","provider":"SlidesCarnival","kind":"整套目录","name":"商务演示","url":"https://www.slidescarnival.com/tag/business","purpose":"经营汇报","industry":"企业商务"},
+    {"id":"sc-education","provider":"SlidesCarnival","kind":"整套目录","name":"教学与培训","url":"https://www.slidescarnival.com/tag/education","purpose":"培训教学","industry":"教育"},
+    {"id":"sc-portfolio","provider":"SlidesCarnival","kind":"整套目录","name":"作品集与案例","url":"https://www.slidescarnival.com/tag/portfolio","purpose":"作品与案例","industry":"设计创意"},
+    {"id":"sc-research","provider":"SlidesCarnival","kind":"整套目录","name":"研究与成果展示","url":"https://www.slidescarnival.com/tag/research","purpose":"研究答辩","industry":"学术研究"},
+    {"id":"sc-info","provider":"SlidesCarnival","kind":"信息图目录","name":"流程、比较与漏斗","url":"https://www.slidescarnival.com/tag/infographic","purpose":"数据与关系"},
+    {"id":"sc-roadmap","provider":"SlidesCarnival","kind":"整套模板","name":"项目路线图","url":"https://www.slidescarnival.com/template/project-roadmap/19487/","purpose":"项目推进","industry":"企业商务","style":"几何现代","color":"黄色"},
+    {"id":"sc-emilia","provider":"SlidesCarnival","kind":"整套模板","name":"Emilia 商务提案","url":"https://www.slidescarnival.com/template/emilia-free-presentation-template/1577","purpose":"产品与提案","industry":"企业商务","style":"简约留白","color":"黄色"},
+    {"id":"ms-powerpoint","provider":"Microsoft","kind":"整套目录","name":"PowerPoint 官方模板","url":"https://powerpoint.cloud.microsoft/create/en/templates/?source=create_flow"},
+    {"id":"gh-velis","provider":"GitHub 开源","kind":"母版主题","name":"Velis · CC0 可编辑母版","url":"https://github.com/lrkrol/powerpoint","style":"简约留白","purpose":"品牌与通用"},
+    {"id":"gh-minimal","provider":"GitHub 开源","kind":"整套模板","name":"绿白留白 · MIT 可编辑模板","url":"https://github.com/sky-awe/minimal-elegant-ppt-skill","style":"简约留白","purpose":"品牌与通用","color":"绿色","pages":12}
+  ]
+}

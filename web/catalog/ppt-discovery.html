@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT-Factory · 模板发现</title>
+<style>
+:root{color-scheme:light;--ink:#172d32;--muted:#455d60;--paper:#f3f5ed;--line:#ccd5ca;--accent:#28634d}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,'Microsoft YaHei',sans-serif}main{max-width:1330px;margin:auto;padding:0 clamp(18px,5vw,70px) 58px}header{padding:19px 0;border-bottom:1px solid var(--line);font-weight:700}.hero{padding:clamp(36px,7vw,86px) 0 30px}.hero h1{font-size:clamp(37px,6vw,74px);line-height:1.03;letter-spacing:-.04em;margin:0 0 18px}.hero p,.help p{max-width:740px;line-height:1.8;color:var(--muted)}.help{margin-bottom:28px;border-left:3px solid var(--accent);padding:1px 15px;background:#e9eee2}.help summary{padding:11px 0;cursor:pointer;font-weight:700}.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px}.filters label{display:block;font-size:13px;font-weight:700;margin-bottom:13px}.filters input,.filters select{display:block;width:100%;margin-top:5px;min-height:42px;border:1px solid var(--line);background:white;border-radius:6px;color:var(--ink);padding:7px;font:inherit}.result-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.result-bar p{margin:0;font-size:14px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{display:flex;flex-direction:column;gap:10px;background:white;border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}.card h2{font-size:19px;margin:0;line-height:1.45}.eyebrow,.meta{color:var(--muted);font-size:12px;line-height:1.55}.card .meta{min-height:23px}.actions{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.actions a,.actions button,button{font:inherit;font-size:13px;padding:8px 11px;border-radius:6px;border:1px solid var(--line);color:var(--ink);background:white;cursor:pointer;min-height:40px}.actions a{color:white;background:var(--accent);text-decoration:none;border-color:var(--accent)}.card a.terms{font-size:12px;color:var(--muted)}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3769a6;outline-offset:2px}dialog{max-width:min(610px,95vw);border:1px solid var(--line);border-radius:9px}textarea{width:100%;min-height:15em;resize:vertical;padding:10px;font:inherit;line-height:1.55}dialog p{color:var(--muted);line-height:1.6}dialog::backdrop{background:#142b2dc2}@media(max-width:940px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.layout{display:block}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.filters label:first-child{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+</style>
+<style>.card-preview{display:block}.card-preview img{display:block;aspect-ratio:16/9;object-fit:contain;width:100%;background:#edf0e8;border-radius:6px}.card-preview span{display:block;margin-top:5px;font-size:12px;color:var(--accent)}</style>
+</head>
+<body><main>
+<header>PPT-Factory / PowerPoint 模板</header>
+<section class="hero"><h1>找适合这一次的模板</h1><p>先按用途和行业缩小范围，再挑风格。打开官网查看各页、实际颜色版本和下载条件。也可以让 AI 根据内容从零设计。</p></section>
+<details class="help"><summary>下载以后怎么用</summary><p>把下载好的 PPTX 和原始页面链接交给 Codex 或 WorkBuddy。想保留原版布局时选择原稿定向编辑。想让 AI 重新编排时选择风格参考，让每页的文字、配图、图标和图表跟随内容。</p><button id="free" type="button">复制自由设计需求</button><p>颜色筛选指原站风格标签。实际可选配色、画布及页数以下载版本为准。</p></details>
+<section class="layout">
+<aside class="filters" aria-label="筛选模板来源">
+<label>搜索<input id="search" placeholder="如 项目、研究、Slidesgo" type="search"></label>
+<label>用途<select data-key="purpose"></select></label><label>行业<select data-key="industry"></select></label><label>风格<select data-key="style"></select></label><label>颜色标签<select data-key="color"></select></label><label>资源类型<select data-key="kind"></select></label><label>来源<select data-key="provider"></select></label>
+</aside>
+<div><div class="result-bar"><p id="count" role="status"></p><button id="reset" type="button">清除筛选</button></div><div id="grid" class="grid"></div></div>
+</section></main>
+<dialog id="handoff" aria-labelledby="handoff-title"><h2 id="handoff-title">制作需求</h2><p>复制到当前 Codex 或 WorkBuddy 对话。若选了模板，同时附上下载的 PPTX。</p><textarea id="prompt" aria-label="制作需求" readonly></textarea><p id="copy-status" role="status"></p><form method="dialog"><button id="copy" type="button">复制</button> <button>关闭</button></form></dialog>
+<script type="application/json" id="catalog">__PPT_DISCOVERY__</script>
+<script>
+'use strict';
+const catalog = JSON.parse(document.querySelector('#catalog').textContent);
+const search = document.querySelector('#search');
+const filters = [...document.querySelectorAll('[data-key]')];
+const grid = document.querySelector('#grid');
+const dialog = document.querySelector('#handoff');
+const prompt = document.querySelector('#prompt');
+const copyStatus = document.querySelector('#copy-status');
+
+function element(tag, text, css) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (css) node.className = css;
+  return node;
+}
+
+function officialLink(label, url, css) {
+  const link = element('a', label, css);
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function handoff(entry) {
+  const choice = entry ? `参考 ${entry.provider} 的「${entry.name}」\n官方入口 ${entry.url}\n我会附上从官网取得的 PPTX，请检查原稿并登记使用来源。只继承我确认的风格规则，按这次材料重新编排。` : '请按这次任务自由设计。结合受众、内容和素材确定整稿视觉风格。';
+  prompt.value = `使用 PPT-Factory 制作新稿。\n${choice}\n请先根据我提供的真实材料定每页结论，再自主选择截图大图、照片或概念插画、必要的图标及合适的可编辑图表。数据图表使用已核实数据，实物、软件操作与成果用真实材料。需要素材时标明缺口和建议。\n给我内容提纲和代表页，再按项目的预览确认流程继续。`;
+  copyStatus.textContent = '';
+  dialog.showModal();
+  prompt.focus();
+  prompt.select();
+}
+
+for (const select of filters) {
+  select.add(new Option('全部', ''));
+  const values = new Set(catalog.entries.map(entry => entry[select.dataset.key]).filter(Boolean));
+  for (const value of values) select.add(new Option(value, value));
+  select.addEventListener('change', render);
+}
+
+function render() {
+  const query = search.value.trim().toLowerCase();
+  const shown = catalog.entries.filter(entry => filters.every(select => !select.value || entry[select.dataset.key] === select.value) &&
+    Object.values(entry).join(' ').toLowerCase().includes(query));
+  document.querySelector('#count').textContent = `${shown.length} 个官网入口`;
+  grid.replaceChildren();
+  if (!shown.length) grid.append(element('p', '没有匹配入口，试试减少筛选条件。'));
+  for (const entry of shown) {
+    const card = element('article', null, 'card');
+    const provider = catalog.providers[entry.provider];
+    card.dataset.id = entry.id;
+    card.append(element('div', `${entry.provider} / ${entry.kind}`, 'eyebrow'), element('h2', entry.name));
+    if (entry.local) {
+      const preview = element('a', null, 'card-preview');
+      preview.href = entry.local.page;
+      const cover = element('img');
+      cover.src = entry.local.image;
+      cover.alt = `${entry.name}原稿首页`;
+      cover.loading = 'lazy';
+      preview.append(cover, element('span', `预览已下载版本 · ${entry.local.pages} 页`));
+      card.append(preview);
+    }
+    card.append(element('div', [entry.purpose, entry.industry, entry.style, entry.color, entry.canvas, entry.pages && `${entry.pages} 页`].filter(Boolean).join(' · '), 'meta'));
+    const actions = element('div', null, 'actions');
+    actions.append(officialLink('官网预览与使用 ↗', entry.url));
+    const pick = element('button', '选为参考');
+    pick.addEventListener('click', () => handoff(entry));
+    actions.append(pick);
+    card.append(actions, element('small', provider.use, 'meta'));
+    if (provider.terms) card.append(officialLink('来源使用条件', provider.terms, 'terms'));
+    grid.append(card);
+  }
+}
+search.addEventListener('input', render);
+document.querySelector('#copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(prompt.value);
+    copyStatus.textContent = '已复制制作需求。';
+  } catch {
+    prompt.focus();
+    prompt.select();
+    copyStatus.textContent = '已选中文本，请按 Ctrl+C 复制。';
+  }
+});
+document.querySelector('#free').addEventListener('click', () => handoff(null));
+document.querySelector('#reset').addEventListener('click', () => {
+  search.value = '';
+  for (const select of filters) select.value = '';
+  render();
+});
+render();
+</script></body></html>
