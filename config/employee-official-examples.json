@@ -1,0 +1,42 @@
+{
+  "ppt_examples": {
+    "sg-business": ["open-17-editorial", 1, 8, 12],
+    "sg-education": ["workshop-training", 1, 3, 6],
+    "sg-marketing": ["open-20-brockmann", 1, 6, 15],
+    "sg-technology": ["mirror-product", 1, 3, 4],
+    "sg-medical": ["evidence-review", 1, 2, 5],
+    "sg-research": ["open-14-corporate", 1, 5, 11],
+    "sg-portfolio": ["open-03-retropixel", 1, 5, 10],
+    "sg-project": ["orbit-project", 1, 2, 4],
+    "sg-minimal": ["open-minimal-elegant", 1, 4, 8],
+    "sg-blue": ["common-foundation", 1, 3, 5],
+    "sg-info": ["budget-story", 1, 3, 5],
+    "sg-timeline": ["orbit-project", 2, 4, 5],
+    "sg-toolbox": ["orbit-project", 3, 5, 6],
+    "sg-project-infographics": ["evidence-review", 2, 3, 4],
+    "sg-architecture": ["mirror-product", 3, 4, 6],
+    "sg-design-portfolio": ["open-03-retropixel", 4, 7, 11],
+    "sg-workshop": ["workshop-training", 2, 4, 6],
+    "sg-thesis": ["open-01-academic", 1, 4, 17],
+    "sg-summer-marketing": ["open-10-vaporwave", 1, 5, 14],
+    "sg-clinical": ["evidence-review", 2, 4, 6],
+    "sg-learning-info": ["workshop-training", 2, 3, 5],
+    "sg-medical-thesis": ["open-14-corporate", 2, 9, 18],
+    "sc-business": ["budget-story", 1, 4, 6],
+    "sc-education": ["open-01-takram", 1, 5, 12],
+    "sc-portfolio": ["open-07-build", 1, 4, 13],
+    "sc-research": ["open-01-academic", 2, 10, 15],
+    "sc-info": ["open-09-gradient", 1, 8, 16],
+    "sc-roadmap": ["orbit-project", 1, 4, 6],
+    "sc-emilia": ["mirror-product", 1, 2, 5],
+    "ms-powerpoint": ["common-foundation", 1, 2, 5],
+    "gh-velis": ["open-minimal-elegant", 1, 2, 9],
+    "gh-minimal": ["open-minimal-elegant", 1, 6, 12]
+  },
+  "html_entries": [
+    {"id":"beautiful-html","name":"Beautiful HTML 演示模板库","provider":"Beautiful HTML Templates","url":"https://github.com/zarazhangrui/beautiful-html-templates","kind":"网页演示源码","purpose":"网页版PPT汇报","style":"编辑排版","example":["html-broadside",1,4,8],"same_source":true},
+    {"id":"reveal-themes","name":"reveal.js 演示主题","provider":"reveal.js","url":"https://revealjs.com/themes/","kind":"网页版PPT主题","purpose":"网页版PPT汇报","style":"简约专业","example":["html-blue-professional",1,3,7]},
+    {"id":"html5up-portfolio","name":"HTML5 UP 响应式作品集","provider":"HTML5 UP","url":"https://html5up.net/","kind":"响应式网页模板","purpose":"个人作品集与简历","style":"创意展示","example":["html-studio",1,4,8]},
+    {"id":"html5up-landing","name":"HTML5 UP 产品落地页","provider":"HTML5 UP","url":"https://html5up.net/","kind":"响应式网页模板","purpose":"项目展示落地页","style":"开放排版","example":["html-raw-grid",1,4,8]}
+  ]
+}

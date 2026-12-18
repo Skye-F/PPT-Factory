@@ -62,8 +62,10 @@ def text(value, limit=1200):
 
 
 def validate(spec):
-    if not isinstance(spec, dict) or set(spec) - {'source_libraries'} != {'schema_version', 'title', 'assets', 'licenses', 'tool_package'} or spec['schema_version'] != 1:
+    if not isinstance(spec, dict) or set(spec) - {'source_libraries','include_official_examples'} != {'schema_version', 'title', 'assets', 'licenses', 'tool_package'} or spec['schema_version'] != 1:
         raise ValueError('Invalid employee manifest')
+    if type(spec.get('include_official_examples', False)) is not bool:
+        raise ValueError('Official examples flag must be boolean')
     text(spec['title'], 100)
     if not isinstance(spec['assets'], list) or not spec['assets'] or len(spec['assets']) > 500:
         raise ValueError('Use 1—500 explicit asset groups')
@@ -282,7 +284,10 @@ def build(manifest_path, output):
                  '存在性ready不代表PowerPoint/视觉/真实宿主已通过。原始库与已验选编分开，不运行上游安装脚本。\n')
         (output/'AI工具/开始制作.md').write_text(guide, encoding='utf-8')
         tool = tool.relative_to(output).as_posix()
-    catalog = {'schema_version': 1, 'title': spec['title'], 'assets': assets, 'tool_package': tool,
+    official = []
+    if spec.get('include_official_examples'):
+        official = load_module('employee_official_examples', ROOT/'scripts/employee_portal/official_examples.py').merge(assets)
+    catalog = {'schema_version': 1, 'title': spec['title'], 'assets': assets + official, 'tool_package': tool,
                'tool_metadata':tool_metadata, 'source_libraries':libraries,
                'policy': 'offline_browsing_and_download; AI_generation_requires_existing_host_and_environment'}
     template = (ROOT / 'web/employee_portal/index.html').read_text(encoding='utf-8')
@@ -306,6 +311,7 @@ def build(manifest_path, output):
                'html_references': sum(a['kind'] == 'reference' for a in assets),
                'ppt_visual_references': sum(a['kind'] == 'ppt_reference' for a in assets),
                'raw_source_libraries': len(libraries),
+               'official_entries': len(official),
                'component_classes': sum(a['kind'] == 'component' for a in assets),
                'manifest_sha256': hashlib.sha256(raw).hexdigest(), 'build_tool_sha256': sha(Path(__file__)),
                'ui_source_sha256': {name: sha(ROOT/'web/employee_portal'/name) for name in ('index.html', 'app.css', 'app.js')},
