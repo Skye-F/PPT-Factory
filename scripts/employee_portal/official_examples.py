@@ -21,7 +21,7 @@ def merge(packaged, original_previews=None):
         provider = discovered['providers'][source['provider']]
         entries.append({**source, 'example': examples['ppt_examples'][source['id']], 'section': 'ppt',
                         'same_source': source['id'] == 'gh-minimal', 'terms': provider['terms'],
-                        'hosts': provider['hosts']})
+                        'hosts': provider['hosts'], 'ai_use': provider.get('ai_use')})
     html_hosts = {'github.com', 'revealjs.com', 'html5up.net'}
     entries.extend({**source, 'section': 'ppt', 'terms': 'https://github.com/fanquanpp/slide-forge/blob/4d6bf3ea06e883ffb4956148b82c633310d8e02e/LICENSE',
                     'hosts': {'github.com'}} for source in examples.get('ppt_entries', [])
@@ -47,7 +47,7 @@ def merge(packaged, original_previews=None):
             raise ValueError('Choose distinct saved preview pages')
         attribution = '同源选编示例' if source.get('same_source') else '本地同类示例'
         card = {'id': identity, 'name': source['name'], 'kind': 'official_'+source['section'],
-                       'provider': source['provider'], 'official_url': source['url'], 'terms': source['terms'],
+                       'provider': source['provider'], 'official_url': source['url'], 'terms': source['terms'], 'ai_use': source.get('ai_use'),
                        'official_kind': source['kind'], 'color_label': source.get('color'), 'canvas': source.get('canvas'),
                        'sample_name': sample['name'], 'sample_attribution': attribution,
                        'description': f"{attribution} · {sample['name']}", 'source_url': source['url'],

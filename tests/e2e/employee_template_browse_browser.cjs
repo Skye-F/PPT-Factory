@@ -28,6 +28,14 @@ async function main() {
     const mineTab = page.getByRole('button',{name:'我的模板',exact:true});
     const reset = page.locator('#reset');
     await ppt.click();
+    assert.equal(await page.locator('#browse-facet').isVisible(), false);
+    assert.equal(await allTab.locator('..').getByRole('button',{name:'我的模板',exact:true}).count(), 1);
+    await allTab.click();
+    await page.locator('#browse-facet').getByRole('button',{name:'项目推进',exact:true}).click();
+    await page.locator('#search').fill('轨道');
+    assert.ok(await page.locator('[data-asset-id=orbit-project]').isVisible());
+    await reset.click();
+    assert.equal(await page.locator('#gallery-filters :is(#purpose,#color,#style)').count(),0);
     await page.locator('#provider').selectOption('Slidesgo');
     await page.locator('#industry').selectOption('企业商务');
     await page.locator('#search').fill('时间轴');
@@ -37,8 +45,45 @@ async function main() {
     await page.locator('#provider').selectOption('Slidesgo');
     await colorTab.click();
     await page.locator('#browse-facet').getByRole('button',{name:'黑色',exact:true}).click();
-    assert.ok(await page.locator('[data-asset-id=official-sg-toolbox]').isVisible());
-    assert.equal(await page.locator('#color').inputValue(),'黑色');
+    assert.equal(await page.locator('[data-asset-id=official-sg-toolbox]').count(),0);
+    assert.equal(await page.locator('#more-source').getAttribute('href'),'https://slidesgo.com/black');
+    await page.getByRole('button',{name:'清除 黑色 筛选'}).click();
+    await page.locator('#search').fill('项目管理工具箱');
+    const slidesgo = page.locator('[data-asset-id=official-sg-toolbox]');
+    assert.equal(await slidesgo.getByRole('link',{name:/官网预览/}).getAttribute('href'),
+      'https://slidesgo.com/theme/project-management-toolbox');
+    const hero = slidesgo.locator('.official-hero img');
+    const cover = await hero.getAttribute('src');
+    await slidesgo.locator('.official-thumbs button').nth(1).click();
+    assert.notEqual(await hero.getAttribute('src'), cover);
+    await slidesgo.getByRole('button',{name:'使用步骤'}).click();
+    assert.match(await page.locator('#handoff-steps').innerText(),/PowerPoint 手工套版/);
+    assert.equal(await page.locator('#handoff-mode').isVisible(),false);
+    const detail = page.locator('#detail');
+    await detail.evaluate(dialog=>{dialog.scrollTop=0;});
+    await detail.screenshot({path:path.join(evidence,'ppt-slidesgo-handoff.png')});
+    const detailBounds = await detail.boundingBox();
+    assert.ok(detailBounds.y >= 0 && detailBounds.y+detailBounds.height <= 1001);
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+    await page.locator('#copy-prompt').click();
+    assert.match(await page.locator('#prompt-text').inputValue(),/自有资料.+独立设计/);
+    assert.doesNotMatch(await page.locator('#prompt-text').inputValue(),/project-management-toolbox|附上/);
+    await page.locator('#close-detail').click();
+    await reset.click();
+    await page.locator('#search').fill('轨道');
+    await page.locator('#browse-facet').getByRole('button',{name:'蓝色',exact:true}).click();
+    assert.equal(await page.locator('#more-source').getAttribute('href'),'https://slidesgo.com/blue');
+    const orbit = page.locator('[data-asset-id=orbit-project]');
+    assert.equal(await orbit.getAttribute('data-preview-color'),'蓝色');
+    await page.screenshot({path:path.join(evidence,'ppt-blue-desktop.png')});
+    await orbit.locator('h3 button').click();
+    await page.locator('#copy-prompt').click();
+    assert.match(await page.locator('#prompt-text').inputValue(),/orbit-project\/original\/template\.pptx/);
+    assert.match(await page.locator('#prompt-text').inputValue(),/原生可编辑图表、图标与配图/);
+    await page.locator('#handoff-mode').selectOption('style');
+    await page.locator('#copy-prompt').click();
+    assert.match(await page.locator('#prompt-text').inputValue(),/重新设计内容/);
+    await page.locator('#close-detail').click();
     await reset.click();
     await page.locator('#show-archive').click();
     await page.locator('#provider').selectOption('SlideForge');
@@ -78,10 +123,11 @@ async function main() {
     await page.locator('#provider').selectOption('Beautiful HTML');
     assert.match(await page.locator('#count').innerText(),/^34/);
     await colorTab.click();
-    await page.locator('#browse-facet').getByRole('button',{name:'蓝色',exact:true}).click();
+    await page.locator('#browse-facet').getByRole('button',{name:'白色',exact:true}).click();
     await page.locator('#search').fill('Blue Professional');
     const blue = page.locator('[data-asset-id=html-blue-professional]');
     assert.ok(await blue.isVisible());
+    assert.equal(await blue.getAttribute('data-preview-color'),'白色');
     await blue.getByRole('button',{name:/^收藏/}).click();
     await blue.locator('h3 button').click();
     const downloadHtml = page.waitForEvent('download');
@@ -112,9 +158,11 @@ async function main() {
     await disclosure.click();
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({path:path.join(evidence,'html-color-mobile.png')});
+    await page.locator('.card').first().scrollIntoViewIfNeeded();
+    await page.screenshot({path:path.join(evidence,'html-card-mobile.png')});
     assert.deepEqual(errors,[]);
     assert.deepEqual(requests,[]);
-    fs.writeFileSync(path.join(evidence,'browse.json'),JSON.stringify({status:'passed',slidesgoFilter:true,forge:126,beautifulHtml:34,personalReload:true,requests,errors},null,2));
+    fs.writeFileSync(path.join(evidence,'browse.json'),JSON.stringify({status:'passed',slidesgoManualHandoff:true,displayedCoverColor:true,forge:126,beautifulHtml:34,personalReload:true,requests,errors},null,2));
   } finally {await browser.close();}
 }
 

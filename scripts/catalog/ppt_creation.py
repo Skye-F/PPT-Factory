@@ -25,9 +25,12 @@ def write_json(path, value):
 
 
 def import_template(source, output, source_id):
-    entry = next((row for row in read_catalog()['entries'] if row['id'] == source_id), None)
+    catalogue = read_catalog()
+    entry = next((row for row in catalogue['entries'] if row['id'] == source_id), None)
     if entry is None:
         raise ValueError('Select a source from the official catalog')
+    if catalogue['providers'][entry['provider']].get('ai_use') == 'manual_only':
+        raise ValueError('Use this provider in PowerPoint under its terms. For AI import, choose a template permitted for this use.')
     source = Path(source).absolute()
     if source.suffix.lower() != '.pptx' or not source.is_file() or source.stat().st_size > 64*1024*1024:
         raise ValueError('Choose one downloaded PPTX up to 64 MiB')

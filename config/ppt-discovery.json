@@ -1,6 +1,6 @@
 {
   "providers": {
-    "Slidesgo": {"hosts": ["slidesgo.com"], "terms": "https://slidesgo.com/terms-conditions", "use": "在官网预览和下载，按所选模板条件使用，免费版保留署名页。"},
+    "Slidesgo": {"hosts": ["slidesgo.com"], "terms": "https://slidesgo.com/terms-conditions", "ai_use":"manual_only", "use": "在官网下载后按许可在 PowerPoint 编辑，免费版保留署名。官网条款限制将模板用于 AI。"},
     "SlidesCarnival": {"hosts": ["www.slidescarnival.com"], "terms": "https://www.slidescarnival.com/terms-of-use", "use": "在官网预览和下载，使用时加自己的内容并保留相应署名。"},
     "Microsoft": {"hosts": ["powerpoint.cloud.microsoft"], "terms": null, "use": "在微软官方模板页选择，经官方入口使用或导出。"},
     "GitHub 开源": {"hosts": ["github.com"], "terms": null, "use": "查看仓库许可及文件。优先选择可编辑源，原件分发遵守各自许可证。"}

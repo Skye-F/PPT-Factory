@@ -309,7 +309,10 @@ def build(manifest_path, output):
                 target.write_bytes(archive.read('factory/packaging/workbuddy/'+name))
         guide = ('# 第一次使用制作引擎\n\n模板首页是素材库，不是AI引擎。浏览和下载无需安装。\n\n'
                  '配套源码版本：'+tool_metadata['source_commit']+'\n\n工具ZIP SHA256：'+tool_metadata['sha256']+'\n\n'
-                 '在WorkBuddy关联完整素材目录。复制制作指令后，明确让专家读取本说明，不能静默调用旧f917464。\n\n'
+                 '在 WorkBuddy 关联完整素材目录。复制制作指令后，明确让专家读取本说明并检查引擎版本。浏览器收藏不会传送源文件。\n\n'
+                 '将已获准用于 AI 的实际 PPTX 放到关联文件夹，指定文件名或绝对路径。'
+                 '保留母版时先在原稿副本中核对可继承对象；参考风格时可按真实内容重新设计全部页面。'
+                 'Slidesgo 下载模板在 PowerPoint 手工套版，WorkBuddy 可根据自有资料独立生成文案、图表建议或新稿。\n\n'
                  '已有可用PPT-Factory工作区时，明确选择其根目录和Python，先只读检查。不要重复安装。\n\n'
                  '没有工作区时，用本机已有Python在AI工具目录执行以下命令，仅建立全新副本：\n\n'
                  '    python 接续工具/employee_workspace.py create --package PPT-Factory-Skill.zip --expected-sha256 '
@@ -338,6 +341,7 @@ def build(manifest_path, output):
     browsable = []
     if spec.get('browse_libraries'):
         browsable = load_module('employee_library_catalog', ROOT/'scripts/employee_portal/library_catalog.py').expand(output, libraries, assets)
+    load_module('employee_preview_color', ROOT/'scripts/employee_portal/preview_color.py').classify(output, assets + official + browsable)
     catalog = {'schema_version': 1, 'title': spec['title'], 'assets': assets + official + browsable, 'tool_package': tool,
                'tool_metadata':tool_metadata, 'source_libraries':libraries,
                'policy': 'offline_browsing_and_download; AI_generation_requires_existing_host_and_environment'}

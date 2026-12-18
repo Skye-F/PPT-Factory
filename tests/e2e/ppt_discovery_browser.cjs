@@ -28,9 +28,9 @@ async function main() {
     assert.equal(await page.locator('.card').count(), 2);
     const timeline = page.locator('[data-id=sg-timeline]');
     assert.equal(await timeline.getByRole('link', { name: /官网预览/ }).getAttribute('href'), 'https://slidesgo.com/theme/project-plan-timeline');
-    await timeline.getByRole('button', { name: '选为参考' }).click();
-    assert.match(await page.locator('#prompt').inputValue(), /project-plan-timeline/);
-    assert.match(await page.locator('#prompt').inputValue(), /重新编排/);
+    await timeline.getByRole('button', { name: '复制独立制作需求' }).click();
+    assert.doesNotMatch(await page.locator('#prompt').inputValue(), /project-plan-timeline|附上/);
+    assert.match(await page.locator('#prompt').inputValue(), /自己的资料.+独立制作/);
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }));
     await page.getByRole('button', { name: '复制', exact: true }).click();
     assert.match(await page.locator('#copy-status').innerText(), /Ctrl\+C/);

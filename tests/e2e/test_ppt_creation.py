@@ -14,6 +14,13 @@ from catalog.ppt_creation import creation_draft, import_template
 
 
 class PptCreation(unittest.TestCase):
+    def test_manual_only_provider_is_rejected_before_creating_a_workspace(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/'projects') as temp:
+            root = Path(temp)
+            with self.assertRaisesRegex(ValueError, 'choose a template permitted'):
+                import_template(root/'unread.pptx', root/'inputs', 'sg-timeline')
+            self.assertEqual(list(root.iterdir()), [])
+
     def test_same_template_supports_distinct_content_and_native_media_choices(self):
         deck = json.loads((ROOT/'examples/modular-ui/showcase/content.json').read_bytes())['deck']
         chart = copy.deepcopy(next(slide for slide in deck['slides'] if slide['id'] == 'data-chart-bar'))

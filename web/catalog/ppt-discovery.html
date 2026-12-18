@@ -20,7 +20,7 @@
 </aside>
 <div><div class="result-bar"><p id="count" role="status"></p><button id="reset" type="button">清除筛选</button></div><div id="grid" class="grid"></div></div>
 </section></main>
-<dialog id="handoff" aria-labelledby="handoff-title"><h2 id="handoff-title">制作需求</h2><p>复制到当前 Codex 或 WorkBuddy 对话。若选了模板，同时附上下载的 PPTX。</p><textarea id="prompt" aria-label="制作需求" readonly></textarea><p id="copy-status" role="status"></p><form method="dialog"><button id="copy" type="button">复制</button> <button>关闭</button></form></dialog>
+<dialog id="handoff" aria-labelledby="handoff-title"><h2 id="handoff-title">制作需求</h2><p>复制到当前 Codex 或 WorkBuddy 对话。只有来源准许用于 AI 的模板，才把实际 PPTX 交给专家。Slidesgo 模板在 PowerPoint 手工编辑。</p><textarea id="prompt" aria-label="制作需求" readonly></textarea><p id="copy-status" role="status"></p><form method="dialog"><button id="copy" type="button">复制</button> <button>关闭</button></form></dialog>
 <script type="application/json" id="catalog">__PPT_DISCOVERY__</script>
 <script>
 'use strict';
@@ -48,7 +48,8 @@ function officialLink(label, url, css) {
 }
 
 function handoff(entry) {
-  const choice = entry ? `参考 ${entry.provider} 的「${entry.name}」\n官方入口 ${entry.url}\n我会附上从官网取得的 PPTX，请检查原稿并登记使用来源。只继承我确认的风格规则，按这次材料重新编排。` : '请按这次任务自由设计。结合受众、内容和素材确定整稿视觉风格。';
+  const manual = entry && catalog.providers[entry.provider].ai_use === 'manual_only';
+  const choice = manual ? '请仅使用我自己的资料和自述风格独立制作。Slidesgo 原稿由我在 PowerPoint 编辑。' : entry ? `参考 ${entry.provider} 的「${entry.name}」\n官方入口 ${entry.url}\n我会附上从官网取得且许可本次 AI 使用的 PPTX，请检查原稿并登记使用来源。只继承我确认的风格规则，按这次材料重新编排。` : '请按这次任务自由设计。结合受众、内容和素材确定整稿视觉风格。';
   prompt.value = `使用 PPT-Factory 制作新稿。\n${choice}\n请先根据我提供的真实材料定每页结论，再自主选择截图大图、照片或概念插画、必要的图标及合适的可编辑图表。数据图表使用已核实数据，实物、软件操作与成果用真实材料。需要素材时标明缺口和建议。\n给我内容提纲和代表页，再按项目的预览确认流程继续。`;
   copyStatus.textContent = '';
   dialog.showModal();
@@ -88,7 +89,7 @@ function render() {
     card.append(element('div', [entry.purpose, entry.industry, entry.style, entry.color, entry.canvas, entry.pages && `${entry.pages} 页`].filter(Boolean).join(' · '), 'meta'));
     const actions = element('div', null, 'actions');
     actions.append(officialLink('官网预览与使用 ↗', entry.url));
-    const pick = element('button', '选为参考');
+    const pick = element('button', provider.ai_use === 'manual_only' ? '复制独立制作需求' : '选为参考');
     pick.addEventListener('click', () => handoff(entry));
     actions.append(pick);
     card.append(actions, element('small', provider.use, 'meta'));
