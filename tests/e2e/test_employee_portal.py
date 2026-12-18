@@ -102,5 +102,40 @@ class EmployeePortal(unittest.TestCase):
         with ZipFile(output/'html/example.zip') as archive:
             self.assertTrue({'deck.html','analysis.html','report.html','licenses/1-LICENSE.txt'}<=set(archive.namelist()))
 
+    def test_source_archive_count_and_boundary_are_checked(self):
+        archive=self.base/'sources.zip'
+        with ZipFile(archive,'w') as out:
+            out.writestr('first/template.html','<!doctype html><p>example</p>')
+            out.writestr('LICENSE.txt','MIT fixture')
+        library={'id':'example-source','name':'原始库','kind':'html','license':'MIT','attribution':'fixture',
+                 'count':1,'commit':'a'*40,'source_url':'https://example.test/source',
+                 'status':'原始源码待适配','archive':{'path':archive.relative_to(ROOT).as_posix(),'sha256':builder.sha(archive)}}
+        self.spec['source_libraries']=[library]
+        result=self.build('with-library');out=Path(result['output'])
+        self.assertEqual(builder.sha(out/'开源原始库/example-source.zip'),library['archive']['sha256'])
+        self.assertEqual(result['raw_source_libraries'],1)
+        library['count']=2
+        with self.assertRaisesRegex(ValueError,'count'):self.build('incorrect-count')
+        library['count']=1
+        with ZipFile(archive,'a') as out:out.writestr('../escape.html','bad')
+        library['archive']['sha256']=builder.sha(archive)
+        with self.assertRaisesRegex(ValueError,'Unsafe'):self.build('unsafe-source')
+
+    def test_picture_only_ppt_cannot_be_called_editable(self):
+        prs=Presentation();slide=prs.slides.add_slide(prs.slide_layouts[6])
+        slide.shapes.add_picture(str(self.base/'preview.png'),0,0,width=prs.slide_width,height=prs.slide_height)
+        prs.save(self.base/'flattened.pptx')
+        self.spec['assets'][0]['variants'][0]['file']={'path':(self.base/'flattened.pptx').relative_to(ROOT).as_posix(),'sha256':builder.sha(self.base/'flattened.pptx')}
+        with self.assertRaisesRegex(ValueError,'Flattened'):self.build('flat')
+        self.spec['assets'][0].update(kind='ppt_reference',status='整页图片，仅作视觉参考')
+        self.spec['assets'][0]['variants'][0]['file']=None
+        self.assertEqual(self.build('reference-only')['ppt_families'],0)
+
+    def test_dotted_version_preserves_previous_package(self):
+        first=self.build('employee-v4');before=Path(first['zip']).read_bytes()
+        second=self.build('employee-v4.1')
+        self.assertEqual(Path(second['zip']).name,'employee-v4.1.zip')
+        self.assertEqual(Path(first['zip']).read_bytes(),before)
+
 
 if __name__=='__main__':unittest.main()

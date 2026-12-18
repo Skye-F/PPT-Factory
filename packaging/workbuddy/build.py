@@ -17,6 +17,7 @@ PUBLIC_DOCS.update({'docs/2.0-assets.md','docs/2.0-design-profile.md','docs/2.0-
 PUBLIC_DOCS.add('docs/workbuddy-receiver-runbook.md')
 PUBLIC_DOCS.add('docs/employee-local-edition.md')
 PUBLIC_DOCS.add('docs/employee-engine-startup.md')
+PUBLIC_DOCS.add('docs/employee-template-sources.md')
 # Exact public dependency closure; never include a user's gallery registry or templates.
 PUBLIC_DESIGN={f'design-systems/modular-ui/{name}' for name in ('README.md','components.json','foundation.json','layouts.json','roadmap.json','theme.json')}
 PUBLIC_DESIGN.add('examples/modular-ui/showcase/content.json')

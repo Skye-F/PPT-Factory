@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "policy": "Explicit data-only download; no installation or execution; license and native/editability/render checks precede gallery admission",
+  "sources": [
+    {"id":"slide-forge","repository":"fanquanpp/slide-forge","commit":"4d6bf3ea06e883ffb4956148b82c633310d8e02e","license":"MIT","kind":"pptx","reported_files":126,"count_scope":"Original files, not independent content/layout families"},
+    {"id":"minimal-elegant","repository":"sky-awe/minimal-elegant-ppt-skill","commit":"ad62d688bc5e417293899e97be0a8dd23a9e3236","license":"MIT","kind":"pptx","reported_files":1,"count_scope":"Only the template data; do not install the upstream Skill"},
+    {"id":"beautiful-html","repository":"zarazhangrui/beautiful-html-templates","commit":"e5e204fb1f3b06290846e7dcd7aceddabeceec8c","license":"MIT","kind":"html","reported_files":34,"count_scope":"Original source designs; external fonts/chart dependencies may require adaptation"},
+    {"id":"ppttemplate-catalog","repository":"ai-ppt-template/free-ppt-template","commit":"79d9ac6a472b4c4cddac056c675fb7e2f33f581d","license":"CC-BY-4.0","kind":"catalog","reported_files":595,"count_scope":"Catalog entries only; 12 downloaded samples/99 pages were flattened picture decks, not editable templates"}
+  ]
+}
